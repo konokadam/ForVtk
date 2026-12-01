@@ -8,6 +8,19 @@ English | [Türkçe](docs/README_TR.md)
 
 Fortran object-oriented bindings for VTK 9.6. Native VTK class and method names are preferred; ForVtk-prefixed helpers are project-specific. [Türkçe](docs/README_TR.md).
 
+## About VTK
+
+ForVtk is an independent Fortran binding for the Visualization Toolkit (VTK), an open-source library for scientific visualization, image processing, and computational geometry. It is not an official component of VTK or Kitware.
+
+- [Official website](https://vtk.org/)
+- [Source code repository](https://gitlab.kitware.com/vtk/vtk)
+- [Downloads](https://vtk.org/download/)
+- [Documentation](https://docs.vtk.org/)
+- [C++ API reference (nightly)](https://vtk.org/doc/nightly/html/)
+- [Examples](https://examples.vtk.org/)
+
+The nightly API reference may differ from the validated VTK 9.6 release.
+
 ## Features
 
 - Object-oriented Fortran API, prioritizing native VTK class and method names.

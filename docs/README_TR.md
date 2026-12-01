@@ -8,6 +8,19 @@
 
 VTK 9.6 için nesne yönelimli Fortran binding. Native VTK isimleri önceliklidir; ForVtk önekli yardımcılar projeye özgüdür.
 
+## VTK Hakkında
+
+ForVtk, bilimsel görselleştirme, görüntü işleme ve hesaplamalı geometri için geliştirilmiş açık kaynaklı Visualization Toolkit (VTK) kütüphanesinin bağımsız bir Fortran binding projesidir. VTK veya Kitware’in resmî bir bileşeni değildir.
+
+- [Resmî web sitesi](https://vtk.org/)
+- [Kaynak kodu deposu](https://gitlab.kitware.com/vtk/vtk)
+- [İndirme sayfası](https://vtk.org/download/)
+- [Dokümantasyon](https://docs.vtk.org/)
+- [C++ API referansı (nightly)](https://vtk.org/doc/nightly/html/)
+- [Örnekler](https://examples.vtk.org/)
+
+Nightly API referansı, doğrulanan VTK 9.6 sürümünden farklılık gösterebilir.
+
 ## Yetenekler
 
 - VTK 9.6 için nesne yönelimli Fortran API; özgün VTK sınıf ve metot adlarına öncelik.
