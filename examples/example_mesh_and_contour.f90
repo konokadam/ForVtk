@@ -8,10 +8,11 @@ program example_mesh_and_contour
  use vtkContourFilter_m, only: vtkContourFilter
  use vtkPolyData_m, only: vtkPolyData
  use vtkDataSetMapper_m, only: vtkDataSetMapper
+ use vtkMapper_m, only: VTK_SCALAR_MODE_USE_POINT_FIELD_DATA, VTK_COLOR_MODE_MAP_SCALARS
  use vtkLookupTable_m, only: vtkLookupTable
  use vtkScalarBarActor_m, only: vtkScalarBarActor
  use vtkActor_m, only: vtkActor
- use vtkProperty_m, only: vtkProperty
+ use vtkProperty_m, only: vtkProperty, VTK_WIREFRAME, VTK_SURFACE
  use vtkRenderer_m, only: vtkRenderer
  use vtkRenderWindow_m, only: vtkRenderWindow
  use vtkRenderWindowInteractor_m, only: vtkRenderWindowInteractor
@@ -125,8 +126,8 @@ program example_mesh_and_contour
  call mapper%ScalarVisibilityOn()
  call mapper%SetScalarModeToUsePointFieldData()
  call mapper%SetColorModeToMapScalars()
- if(mapper%ForVtkGetScalarMode()/=3) error stop 'scalar mode'
- if(mapper%ForVtkGetColorMode()/=1) error stop 'color mode'
+ if(mapper%ForVtkGetScalarMode()/= VTK_SCALAR_MODE_USE_POINT_FIELD_DATA) error stop 'scalar mode'
+ if(mapper%ForVtkGetColorMode()/= VTK_COLOR_MODE_MAP_SCALARS) error stop 'color mode'
  call contour%New()
  call contour%SetInputData(grid)
  do step=step,step
@@ -176,7 +177,8 @@ program example_mesh_and_contour
   call mapper%SetScalarRange(lo,hi)
   call mapper%ForVtkGetScalarRange(mapper_range)
   if(any(abs(mapper_range-[lo,hi])>tol)) error stop 'mapper range'
-  if(mapper%ForVtkGetScalarMode()/=3.or.mapper%ForVtkGetColorMode()/=1) &
+  if(mapper%ForVtkGetScalarMode()/= VTK_SCALAR_MODE_USE_POINT_FIELD_DATA .or. &
+      mapper%ForVtkGetColorMode()/= VTK_COLOR_MODE_MAP_SCALARS) &
    error stop 'mapper state lost'
   if(mapper%ForVtkGetInputNumberOfPoints()/=out%GetNumberOfPoints()) error stop 'mapper input mismatch'
   if(.not.mapper%ForVtkIsColorArraySelected(trim(color_name))) &
@@ -245,9 +247,9 @@ program example_mesh_and_contour
   call mesh_property%SetEdgeColor([0.10_real64,0.10_real64,0.10_real64])
  end select
  if(display_mode==2) then
-  if(mesh_property%GetRepresentation()/=1) error stop 'Wireframe state mismatch'
+  if(mesh_property%GetRepresentation()/= VTK_WIREFRAME) error stop 'Wireframe state mismatch'
  else
-  if(mesh_property%GetRepresentation()/=2) error stop 'Surface state mismatch'
+  if(mesh_property%GetRepresentation()/= VTK_SURFACE) error stop 'Surface state mismatch'
  endif
  if(mesh_property%GetEdgeVisibility().neqv.(display_mode==3)) &
   error stop 'Edge visibility state mismatch'

@@ -4,7 +4,7 @@ program example_offscreen_render
     use vtkUnstructuredGrid_m, only: vtkUnstructuredGrid
     use vtkDataSetMapper_m, only: vtkDataSetMapper
     use vtkActor_m, only: vtkActor
-    use vtkProperty_m, only: vtkProperty
+    use vtkProperty_m, only: vtkProperty, VTK_POINTS, VTK_WIREFRAME, VTK_SURFACE
     use vtkRenderer_m, only: vtkRenderer
     use vtkRenderWindow_m, only: vtkRenderWindow
     implicit none
@@ -49,20 +49,20 @@ program example_offscreen_render
         case (1)
             call property%SetRepresentationToSurface()
             call property%SetEdgeVisibility(.false.)
-            call check(property%GetRepresentation() == 2, 'Surface property')
+            call check(property%GetRepresentation() == VTK_SURFACE, 'Surface property')
         case (2)
             call property%SetRepresentationToWireframe()
             call property%SetEdgeVisibility(.false.)
-            call check(property%GetRepresentation() == 1, 'Wireframe property')
+            call check(property%GetRepresentation() == VTK_WIREFRAME, 'Wireframe property')
         case (3)
             call property%SetRepresentationToSurface()
             call property%SetEdgeVisibility(.true.)
-            call check(property%GetRepresentation() == 2 .and. property%GetEdgeVisibility(), &
+            call check(property%GetRepresentation() == VTK_SURFACE .and. property%GetEdgeVisibility(), &
                 'Surface with Edges property')
         case (4)
             call property%SetRepresentationToPoints()
             call property%SetEdgeVisibility(.false.)
-            call check(property%GetRepresentation() == 0, 'Points property')
+            call check(property%GetRepresentation() == VTK_POINTS, 'Points property')
         end select
         print *, 'BEGIN Render mode ', mode
         flush(6)

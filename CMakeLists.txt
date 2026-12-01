@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 cmake_policy(SET CMP0131 NEW)
-project(forvtk VERSION 0.1.1 LANGUAGES CXX Fortran)
-set(FORVTK_RELEASE_VERSION "0.1.1-beta")
+project(forvtk VERSION 0.1.2 LANGUAGES CXX Fortran)
+set(FORVTK_RELEASE_VERSION "0.1.2-beta")
 find_package(VTK 9.0 REQUIRED COMPONENTS
   CommonCore CommonDataModel CommonExecutionModel IOXML IOParallelXML
   IOLegacy IOGeometry RenderingCore RenderingOpenGL2 RenderingUI
@@ -133,6 +133,11 @@ add_library(forvtk_fortran STATIC
   src/vtk_vector_fixture_abi_m.f90
   src/ForVtkVectorFixture_m.f90
   src/vtk_precision_m.f90
+  src/vtkCellType_m.f90
+  src/vtkMapper_m.f90
+  src/vtkType_m.f90
+  src/vtkDataObject_m.f90
+  src/vtkDataSetAttributes_m.f90
   src/vtkDataExtraction_m.f90
   src/vtkStructuredExtraction_m.f90
   src/ForVtkPrecision_m.f90
@@ -283,6 +288,16 @@ if(FORVTK_BUILD_XML_REGRESSION)
 endif()
 if(FORVTK_BUILD_XML_REGRESSION)
   include(cmake/XmlRegression.cmake)
+  add_executable(test_cell_types tests/test_cell_types.f90)
+  target_link_libraries(test_cell_types PRIVATE forvtk_fortran)
+  set_target_properties(test_cell_types PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_cell_types COMMAND $<TARGET_FILE:test_cell_types>)
+  add_library(forvtk_native_enum_test STATIC tests/native_enum_values.cpp)
+  target_link_libraries(forvtk_native_enum_test PRIVATE VTK::CommonCore VTK::CommonDataModel VTK::RenderingCore)
+  add_executable(test_native_enum_values tests/test_native_enum_values.f90)
+  target_link_libraries(test_native_enum_values PRIVATE forvtk_fortran forvtk_native_enum_test)
+  set_target_properties(test_native_enum_values PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_native_enum_values COMMAND $<TARGET_FILE:test_native_enum_values>)
   add_executable(test_getter_ownership tests/test_getter_ownership.f90)
   target_link_libraries(test_getter_ownership PRIVATE forvtk_fortran forvtk)
   set_target_properties(test_getter_ownership PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")

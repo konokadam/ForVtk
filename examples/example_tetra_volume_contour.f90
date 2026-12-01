@@ -1,5 +1,6 @@
 program example_tetra_volume_contour
  use iso_fortran_env, only: real64,int64
+ use vtkCellType_m, only: VTK_TETRA
  use vtkPoints_m, only: vtkPoints
  use vtkDoubleArray_m, only: vtkDoubleArray
  use vtkDataArray_m, only: vtkDataArray
@@ -8,10 +9,11 @@ program example_tetra_volume_contour
  use vtkContourFilter_m, only: vtkContourFilter
  use vtkPolyData_m, only: vtkPolyData
  use vtkDataSetMapper_m, only: vtkDataSetMapper
+ use vtkMapper_m, only: VTK_SCALAR_MODE_USE_POINT_FIELD_DATA, VTK_COLOR_MODE_MAP_SCALARS
  use vtkLookupTable_m, only: vtkLookupTable
  use vtkScalarBarActor_m, only: vtkScalarBarActor
  use vtkActor_m, only: vtkActor
- use vtkProperty_m, only: vtkProperty
+ use vtkProperty_m, only: vtkProperty, VTK_WIREFRAME, VTK_SURFACE
  use vtkRenderer_m, only: vtkRenderer
  use vtkRenderWindow_m, only: vtkRenderWindow
  use vtkRenderWindowInteractor_m, only: vtkRenderWindowInteractor
@@ -34,7 +36,7 @@ program example_tetra_volume_contour
  character(11) :: color_name
  integer(int64) :: id,i,j,kz,n0,n1,n2,n3,n4,n5,n6,n7
  integer :: mode,step,color_choice,bar_choice,range_choice,ios,k,display_mode
- integer,parameter :: ncolors=256, nx=9, ny=9, nz=9, vtk_tetra=10
+ integer,parameter :: ncolors=256, nx=9, ny=9, nz=9
  logical :: ok
  real(real64) :: xyz(3),tv,pv,rgba(4),lut_range(2),mapper_range(2),lo,hi,t
  real(real64),parameter :: tol=1.e-9_real64, pi=acos(-1._real64)
@@ -80,17 +82,17 @@ program example_tetra_volume_contour
     n5=n4+1_int64
     n6=n4+int(nx,int64)
     n7=n6+1_int64
-    id=grid%InsertNextCell(vtk_tetra,[n0,n1,n3,n7])
+    id=grid%InsertNextCell(VTK_TETRA,[n0,n1,n3,n7])
     if(id<0) error stop 'Tetra 1 insertion failed'
-    id=grid%InsertNextCell(vtk_tetra,[n0,n3,n2,n7])
+    id=grid%InsertNextCell(VTK_TETRA,[n0,n3,n2,n7])
     if(id<0) error stop 'Tetra 2 insertion failed'
-    id=grid%InsertNextCell(vtk_tetra,[n0,n2,n6,n7])
+    id=grid%InsertNextCell(VTK_TETRA,[n0,n2,n6,n7])
     if(id<0) error stop 'Tetra 3 insertion failed'
-    id=grid%InsertNextCell(vtk_tetra,[n0,n6,n4,n7])
+    id=grid%InsertNextCell(VTK_TETRA,[n0,n6,n4,n7])
     if(id<0) error stop 'Tetra 4 insertion failed'
-    id=grid%InsertNextCell(vtk_tetra,[n0,n4,n5,n7])
+    id=grid%InsertNextCell(VTK_TETRA,[n0,n4,n5,n7])
     if(id<0) error stop 'Tetra 5 insertion failed'
-    id=grid%InsertNextCell(vtk_tetra,[n0,n5,n1,n7])
+    id=grid%InsertNextCell(VTK_TETRA,[n0,n5,n1,n7])
     if(id<0) error stop 'Tetra 6 insertion failed'
    enddo
   enddo
@@ -153,8 +155,8 @@ program example_tetra_volume_contour
  call mapper%ScalarVisibilityOn()
  call mapper%SetScalarModeToUsePointFieldData()
  call mapper%SetColorModeToMapScalars()
- if(mapper%ForVtkGetScalarMode()/=3) error stop 'scalar mode'
- if(mapper%ForVtkGetColorMode()/=1) error stop 'color mode'
+ if(mapper%ForVtkGetScalarMode()/= VTK_SCALAR_MODE_USE_POINT_FIELD_DATA) error stop 'scalar mode'
+ if(mapper%ForVtkGetColorMode()/= VTK_COLOR_MODE_MAP_SCALARS) error stop 'color mode'
  call contour%New()
  call contour%SetInputData(grid)
  do step=step,step
@@ -204,7 +206,8 @@ program example_tetra_volume_contour
   call mapper%SetScalarRange(lo,hi)
   call mapper%ForVtkGetScalarRange(mapper_range)
   if(any(abs(mapper_range-[lo,hi])>tol)) error stop 'mapper range'
-  if(mapper%ForVtkGetScalarMode()/=3.or.mapper%ForVtkGetColorMode()/=1) &
+  if(mapper%ForVtkGetScalarMode()/= VTK_SCALAR_MODE_USE_POINT_FIELD_DATA .or. &
+      mapper%ForVtkGetColorMode()/= VTK_COLOR_MODE_MAP_SCALARS) &
    error stop 'mapper state lost'
   if(mapper%ForVtkGetInputNumberOfPoints()/=out%GetNumberOfPoints()) error stop 'mapper input mismatch'
   if(.not.mapper%ForVtkIsColorArraySelected(trim(color_name))) &
@@ -273,13 +276,13 @@ program example_tetra_volume_contour
   call mesh_property%SetEdgeColor([0.10_real64,0.10_real64,0.10_real64])
  end select
  if(display_mode==2) then
-  if(mesh_property%GetRepresentation()/=1) error stop 'Wireframe state mismatch'
+  if(mesh_property%GetRepresentation()/= VTK_WIREFRAME) error stop 'Wireframe state mismatch'
  else
-  if(mesh_property%GetRepresentation()/=2) error stop 'Surface state mismatch'
+  if(mesh_property%GetRepresentation()/= VTK_SURFACE) error stop 'Surface state mismatch'
  endif
  if(mesh_property%GetEdgeVisibility().neqv.(display_mode==3)) &
   error stop 'Edge visibility state mismatch'
- print *, 'original mesh=',nx*ny,' points,',6*(nx-1)*(ny-1)*(nz-1),' tetrahedra'
+ print *, 'original mesh=',nx*ny*nz,' points,',6*(nx-1)*(ny-1)*(nz-1),' tetrahedra'
  call actor%New()
  call actor%SetMapper(mapper)
  call renderer%New()

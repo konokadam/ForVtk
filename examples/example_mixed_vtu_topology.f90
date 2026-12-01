@@ -1,5 +1,6 @@
 program example_mixed_vtu_topology
 
+    use vtkCellType_m, only: VTK_LINE, VTK_TRIANGLE, VTK_QUAD, VTK_TETRA, VTK_HEXAHEDRON
     use vtk_precision_m, only: rp, id
     use vtkDataExtraction_m, only: GetPointsArray, GetUnstructuredGridTopology
     use vtkPoints_m, only: vtkPoints
@@ -12,7 +13,8 @@ program example_mixed_vtu_topology
     integer :: i, j, first, last
     integer, parameter :: nPoints = 21
     integer, parameter :: nCells = 5
-    integer, parameter :: expectedTypes(nCells) = [3, 5, 9, 10, 12]
+    integer, parameter :: expectedTypes(nCells) =  &
+        [VTK_LINE, VTK_TRIANGLE, VTK_QUAD, VTK_TETRA, VTK_HEXAHEDRON]
     integer(id), parameter :: expectedOffsets(0:nCells) = [0_id, 2_id, 5_id, 9_id, 13_id, 21_id]
     integer(id), parameter :: expectedConnectivity(nPoints) = [(int(i, id), i = 0, nPoints - 1)]
 

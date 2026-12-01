@@ -5,6 +5,21 @@ module vtkProperty_m
     private
     public :: vtkProperty
 
+    ! Native vtkProperty.h constants (VTK 9.6).
+    integer(c_int), parameter, public :: VTK_FLAT = 0_c_int
+    integer(c_int), parameter, public :: VTK_GOURAUD = 1_c_int
+    integer(c_int), parameter, public :: VTK_PHONG = 2_c_int
+    integer(c_int), parameter, public :: VTK_PBR = 3_c_int
+    integer(c_int), parameter, public :: VTK_POINTS = 0_c_int
+    integer(c_int), parameter, public :: VTK_WIREFRAME = 1_c_int
+    integer(c_int), parameter, public :: VTK_SURFACE = 2_c_int
+    integer(c_int), parameter, public :: Point2DShapeType_Round = 0_c_int
+    integer(c_int), parameter, public :: Point2DShapeType_Square = 1_c_int
+    integer(c_int), parameter, public :: LineJoinType_RoundCapRoundJoin = 0_c_int
+    integer(c_int), parameter, public :: LineJoinType_MiterJoin = 1_c_int
+    integer(c_int), parameter, public :: LineJoinType_NoJoin = 2_c_int
+
+
     type, extends(vtkObjectHandle) :: vtkProperty
     contains
         procedure :: New => property_new
@@ -88,15 +103,15 @@ contains
     end subroutine
     subroutine property_surface(this)
         class(vtkProperty), intent(inout) :: this
-        if (c_associated(this%GetInternalHandle())) call property_rep_c(this%GetInternalHandle(), 2_c_int)
+        if (c_associated(this%GetInternalHandle())) call property_rep_c(this%GetInternalHandle(), VTK_SURFACE)
     end subroutine
     subroutine property_wireframe(this)
         class(vtkProperty), intent(inout) :: this
-        if (c_associated(this%GetInternalHandle())) call property_rep_c(this%GetInternalHandle(), 1_c_int)
+        if (c_associated(this%GetInternalHandle())) call property_rep_c(this%GetInternalHandle(), VTK_WIREFRAME)
     end subroutine
     subroutine property_points(this)
         class(vtkProperty), intent(inout) :: this
-        if (c_associated(this%GetInternalHandle())) call property_rep_c(this%GetInternalHandle(), 0_c_int)
+        if (c_associated(this%GetInternalHandle())) call property_rep_c(this%GetInternalHandle(), VTK_POINTS)
     end subroutine
     function property_get_representation(this) result(mode)
         class(vtkProperty), intent(in) :: this

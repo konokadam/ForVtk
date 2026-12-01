@@ -1,3 +1,11 @@
 # Local CMake build directories
 /build/
 /build_*/
+
+# Local development evidence and generated example output
+/ENUM_02A_BUILD_LOG.txt
+/ENUM_04A_BUILD_LOG.txt
+/ForVtk_ENUM_INVENTORY.txt
+/ForVtk_HISTORICAL_CELL_TYPES.txt
+/ForVtk_NATIVE_ENUM_HEADERS.zip
+/pvd_interactive.pvd

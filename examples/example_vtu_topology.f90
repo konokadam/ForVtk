@@ -1,5 +1,6 @@
 program example_vtu_topology
 
+    use vtkCellType_m, only: VTK_TRIANGLE
     use vtk_precision_m, only: rp, id
     use vtkDataExtraction_m, only: GetPointsArray, GetScalarArray, GetValuesArray, &
         GetUnstructuredGridTopology
@@ -110,7 +111,7 @@ program example_vtu_topology
     call GetUnstructuredGridTopology(loadedGrid, offsets, connectivity, cellTypes)
     if (any(offsets /= [0_id, 3_id])) error stop 'offsets'
     if (any(connectivity /= [0_id, 1_id, 2_id])) error stop 'connectivity'
-    if (any(cellTypes /= [5])) error stop 'cell type'
+    if (any(cellTypes /= [VTK_TRIANGLE])) error stop 'cell type'
     print *, 'PASS VTU topology extraction (triangle)'
 
 

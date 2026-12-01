@@ -4,7 +4,7 @@
 
 English | [Türkçe](docs/README_TR.md)
 
-# ForVtk v0.1.1-beta
+# ForVtk v0.1.2-beta
 
 Fortran object-oriented bindings for VTK 9.6. Native VTK class and method names are preferred; ForVtk-prefixed helpers are project-specific. [Türkçe](docs/README_TR.md).
 
@@ -29,6 +29,27 @@ The nightly API reference may differ from the validated VTK 9.6 release.
 - Mesh, contour, scalar bar, lookup table, interactive visualization and PVD time-series examples.
 - 24 main example targets and one independent SDK consumer.
 
+## VTK named constants
+
+Six modules expose 231 VTK 9.6 constants as public Fortran integer parameters. Their values have been checked against native C++ headers and through the installed SDK.
+
+| Module | Constants |
+|---|---:|
+| `vtkCellType_m` | 67 |
+| `vtkType_m` | 86 |
+| `vtkDataObject_m` | 20 |
+| `vtkDataSetAttributes_m` | 28 |
+| `vtkMapper_m` | 18 |
+| `vtkProperty_m` | 12 |
+
+```fortran
+use vtkCellType_m, only: VTK_TETRA
+use vtkMapper_m, only: VTK_SCALAR_MODE_USE_POINT_FIELD_DATA
+use vtkProperty_m, only: VTK_SURFACE
+```
+
+See [VTK constants](docs/VTK_CONSTANTS.md) for details. Use selective `use, only:` imports to avoid name collisions. This list does not represent complete VTK enum or method coverage.
+
 ## Library architecture
 
 The Fortran application uses the compiler-specific `forvtk_fortran.lib` static library and `.mod` files. The C++ bridge uses `forvtk.dll` and its import library to access separately installed VTK libraries. The validated configuration is CMake + Visual Studio + Intel ifx, Release x64.
@@ -41,7 +62,7 @@ Windows x64, Visual Studio 2022 with C++ tools, Intel ifx 2025.2.x, CMake 3.24+,
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DVTK_DIR="C:/Program Files (x86)/VTK/lib/cmake/vtk-9.6" -T "fortran=ifx" -DFORVTK_ENABLE_RELEASE_INSTALL=ON
 cmake --build build --config Release
 $env:Path = "$PWD\build\bin\Release;C:\Program Files (x86)\VTK\bin;" + $env:Path
-ctest --test-dir build -C Release -R '^xml_' --output-on-failure
+ctest --test-dir build -C Release --output-on-failure
 .\build\bin\Release\example_unstructured_grid.exe examples/tutorials/data/unstructured_grid.vtu output.vtu nogui
 cmake --install build --config Release --prefix "$PWD/sdk"
 cmake -S examples/sdk_consumer -B consumer-build -G "Visual Studio 17 2022" -A x64 -T "fortran=ifx" -DCMAKE_PREFIX_PATH="$PWD/sdk"
