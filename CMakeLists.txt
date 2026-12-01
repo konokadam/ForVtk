@@ -1,0 +1,313 @@
+cmake_minimum_required(VERSION 3.24)
+cmake_policy(SET CMP0131 NEW)
+project(forvtk VERSION 0.1.0 LANGUAGES CXX Fortran)
+set(FORVTK_RELEASE_VERSION "0.1.0-beta")
+find_package(VTK 9.0 REQUIRED COMPONENTS
+  CommonCore CommonDataModel CommonExecutionModel IOXML IOParallelXML
+  IOLegacy IOGeometry RenderingCore RenderingOpenGL2 RenderingUI
+  InteractionStyle FiltersCore IOExodus IOPLY IOExport IOEnSight RenderingAnnotation)
+add_library(forvtk SHARED
+  src/ForVtk_exodus_link_anchor.cpp
+  src/vtkPoints_bridge.cpp
+  src/vtkDoubleArray_bridge.cpp
+  src/vtkUnstructuredGrid_bridge.cpp
+  src/vtkXMLUnstructuredGridReader_bridge.cpp
+  src/vtkXMLUnstructuredGridWriter_bridge.cpp
+  src/vtkPolyData_bridge.cpp
+  src/vtkXMLPolyDataReader_bridge.cpp
+  src/vtkXMLPolyDataWriter_bridge.cpp
+  src/vtkRectilinearGrid_bridge.cpp
+  src/ForVtkStructuredData_bridge.cpp
+  src/ForVtkXMLStructuredReader_bridge.cpp
+  src/ForVtkXMLStructuredWriter_bridge.cpp
+  src/vtkMultiBlockDataSet_bridge.cpp
+  src/vtkXMLMultiBlockDataReader_bridge.cpp
+  src/vtkXMLMultiBlockDataWriter_bridge.cpp
+  src/ForVtkDataSetAttributes_bridge.cpp
+  src/vtkContourFilter_bridge.cpp
+  src/vtkActor_bridge.cpp
+  src/vtkDataSetMapper_bridge.cpp
+  src/vtkRenderer_bridge.cpp
+  src/vtkRenderWindow_bridge.cpp
+  src/vtkRenderWindowInteractor_bridge.cpp
+  src/vtkScalarBarActor_bridge.cpp
+  src/vtkLookupTable_bridge.cpp
+  src/vtkDataSet_bridge.cpp
+  src/vtkDataArray_bridge.cpp
+  src/vtkFieldData_bridge.cpp
+  src/ForVtkXMLParallelReader_bridge.cpp
+  src/ForVtkXMLParallelStructuredReader_bridge.cpp
+  src/ForVtkXMLParallelWriter_bridge.cpp
+  src/ForVtkXMLParallelStructuredWriter_bridge.cpp
+  src/vtkSTLReader_bridge.cpp
+  src/vtkSTLWriter_bridge.cpp
+  src/vtkPLYReader_bridge.cpp
+  src/vtkPLYWriter_bridge.cpp
+  src/vtkOBJReader_bridge.cpp
+  src/vtkDataSetReader_bridge.cpp
+  src/vtkDataSetWriter_bridge.cpp
+  src/vtkEnSightGoldReader_bridge.cpp
+  src/vtkPLYRGB_bridge.cpp
+  src/vtkOBJExporter_bridge.cpp
+  src/ForVtkVectorFixture_bridge.cpp
+  src/ForVtkDemoScalars_bridge.cpp
+  src/vtkPointData_bridge.cpp
+  src/ForVtkParallelPiecePipeline_bridge.cpp
+  src/ForVtkDisplayHotkeys_bridge.cpp
+  src/ForVtkScalarHotkeys_bridge.cpp
+  src/ForVtkContourDiagnostics_bridge.cpp
+  src/ForVtkPVDSeriesViewer_bridge.cpp
+  src/ForVtkObjectLifecycle_bridge.cpp
+  src/vtkPolyDataMapper_bridge.cpp
+  src/vtkStringArray_bridge.cpp
+  src/vtkProbeFilter_bridge.cpp
+  src/vtkCellDataToPointData_bridge.cpp
+  src/vtkProperty_bridge.cpp
+)
+add_library(forvtk_fortran STATIC
+  src/vtkStringArray_m.f90
+  src/vtkAbstractArray_m.f90
+  src/vtkObjectHandle_m.f90
+  src/vtkPoints_m.f90
+  src/vtkDoubleArray_m.f90
+  src/vtkPointData_m.f90
+  src/vtkCellData_m.f90
+  src/vtk_structured_common_m.f90
+  src/vtkImageData_m.f90
+  src/vtkRectilinearGrid_m.f90
+  src/vtkStructuredGrid_m.f90
+  src/vtkXMLImageDataReader_m.f90
+  src/vtkXMLImageDataWriter_m.f90
+  src/vtkXMLRectilinearGridReader_m.f90
+  src/vtkXMLRectilinearGridWriter_m.f90
+  src/vtkXMLStructuredGridReader_m.f90
+  src/vtkXMLStructuredGridWriter_m.f90
+  src/vtkUnstructuredGrid_m.f90
+  src/vtkPolyData_m.f90
+  src/vtkXMLPolyDataReader_m.f90
+  src/vtkXMLPolyDataWriter_m.f90
+  src/vtkXMLUnstructuredGridReader_m.f90
+  src/vtkXMLUnstructuredGridWriter_m.f90
+  src/vtk_parallel_structured_abi_m.f90
+  src/vtkXMLPImageDataReader_m.f90
+  src/vtkXMLPRectilinearGridReader_m.f90
+  src/vtkXMLPStructuredGridReader_m.f90
+  src/vtk_parallel_xml_abi_m.f90
+  src/vtkXMLPUnstructuredGridReader_m.f90
+  src/vtkXMLPPolyDataReader_m.f90
+  src/vtk_multiblock_abi_m.f90
+  src/vtkMultiBlockDataSet_m.f90
+  src/vtkXMLMultiBlockDataReader_m.f90
+  src/vtkXMLMultiBlockDataWriter_m.f90
+  src/vtkProbeFilter_m.f90
+  src/vtk_parallel_writer_abi_m.f90
+  src/vtkXMLPUnstructuredGridWriter_m.f90
+  src/vtkXMLPPolyDataWriter_m.f90
+  src/vtk_parallel_structured_writer_abi_m.f90
+  src/vtkXMLPImageDataWriter_m.f90
+  src/vtkXMLPRectilinearGridWriter_m.f90
+  src/vtkXMLPStructuredGridWriter_m.f90
+  src/vtk_legacy_abi_m.f90
+  src/vtkDataSetReader_m.f90
+  src/vtkDataSetWriter_m.f90
+  src/vtk_stl_abi_m.f90
+  src/vtkSTLReader_m.f90
+  src/vtkSTLWriter_m.f90
+  src/vtk_ply_abi_m.f90
+  src/vtkPLYReader_m.f90
+  src/vtkPLYWriter_m.f90
+  src/vtk_ply_rgb_abi_m.f90
+  src/ForVtkPLYRGB_m.f90
+  src/vtk_obj_abi_m.f90
+  src/vtkOBJReader_m.f90
+  src/vtk_obj_export_abi_m.f90
+  src/vtkOBJExporter_m.f90
+  src/vtk_ensight_abi_m.f90
+  src/vtkEnSightGoldReader_m.f90
+  src/vtk_ensight_variables_abi_m.f90
+  src/ForVtkEnSightGoldVariables_m.f90
+  src/vtk_dataset_access_abi_m.f90
+  src/vtkDataSet_m.f90
+  src/vtk_generic_array_abi_m.f90
+  src/vtkDataArray_m.f90
+  src/vtk_vector_fixture_abi_m.f90
+  src/ForVtkVectorFixture_m.f90
+  src/vtk_precision_m.f90
+  src/vtkDataExtraction_m.f90
+  src/vtkStructuredExtraction_m.f90
+  src/ForVtkPrecision_m.f90
+  src/ForVtkDataExtraction_m.f90
+  src/ForVtkStructuredExtraction_m.f90
+  src/ForVtkStructuredFields_m.f90
+  src/vtkProperty_m.f90
+  src/vtkDataSetMapper_m.f90
+  src/vtkPolyDataMapper_m.f90
+  src/vtkActor_m.f90
+  src/vtkRenderer_m.f90
+  src/vtkRenderWindow_m.f90
+  src/vtkRenderWindowInteractor_m.f90
+  src/ForVtkDisplayHotkeys_m.f90
+  src/ForVtkLifecycleDiagnostics_m.f90
+  src/ForVtkDemoScalars_m.f90
+  src/vtkLookupTable_m.f90
+  src/vtkScalarBarActor_m.f90
+  src/ForVtkScalarHotkeys_m.f90
+  src/vtkContourFilter_m.f90
+  src/vtkCellDataToPointData_m.f90
+)
+target_compile_features(forvtk PRIVATE cxx_std_17)
+target_link_libraries(forvtk PRIVATE ${VTK_LIBRARIES})
+vtk_module_autoinit(TARGETS forvtk MODULES ${VTK_LIBRARIES})
+set_target_properties(forvtk PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+add_library(forvtk_pvd_collection STATIC src/ForVtkPVDCollection_m.f90)
+set_target_properties(forvtk_pvd_collection PROPERTIES Fortran_MODULE_DIRECTORY "${CMAKE_BINARY_DIR}/forvtk_pvd_mod")
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/forvtk_pvd_mod")
+target_include_directories(forvtk_pvd_collection INTERFACE "${CMAKE_BINARY_DIR}/forvtk_pvd_mod")
+add_library(forvtk_pvd_viewer_api STATIC src/ForVtkPVDSeriesViewer_m.f90)
+target_link_libraries(forvtk_pvd_viewer_api PUBLIC forvtk_pvd_collection forvtk_fortran forvtk)
+option(FORVTK_BUILD_TUTORIALS "Build curated examples" ON)
+option(FORVTK_BUILD_XML_REGRESSION "Build XML and ownership regression tests" ON)
+option(FORVTK_ENABLE_RELEASE_INSTALL "Install core SDK" OFF)
+if(FORVTK_BUILD_TUTORIALS)
+  add_subdirectory(examples/tutorials)
+  add_executable(example_scalar_bar examples/example_scalar_bar.f90)
+  target_link_libraries(example_scalar_bar PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_scalar_bar PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_mesh_and_contour examples/example_mesh_and_contour.f90)
+  target_link_libraries(example_mesh_and_contour PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_mesh_and_contour PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_tetra_volume_contour examples/example_tetra_volume_contour.f90)
+  target_link_libraries(example_tetra_volume_contour PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_tetra_volume_contour PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_vtu_topology examples/example_vtu_topology.f90)
+  target_link_libraries(example_vtu_topology PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_vtu_topology PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_mixed_vtu_topology examples/example_mixed_vtu_topology.f90)
+  target_link_libraries(example_mixed_vtu_topology PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_mixed_vtu_topology PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_structured_vectors_cells examples/example_structured_vectors_cells.f90)
+  target_link_libraries(example_structured_vectors_cells PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_structured_vectors_cells PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_offscreen_render examples/example_offscreen_render.f90)
+  target_link_libraries(example_offscreen_render PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_offscreen_render PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_interactive_hotkeys examples/example_interactive_hotkeys.f90)
+  target_link_libraries(example_interactive_hotkeys PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_interactive_hotkeys PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_point_cell_coloring examples/example_point_cell_coloring.f90)
+  target_link_libraries(example_point_cell_coloring PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_point_cell_coloring PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_lookup_table examples/example_lookup_table.f90)
+  target_link_libraries(example_lookup_table PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_lookup_table PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_array_metadata examples/example_array_metadata.f90)
+  target_link_libraries(example_array_metadata PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_array_metadata PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_cell_contour_gui examples/example_cell_contour_gui.f90)
+  target_link_libraries(example_cell_contour_gui PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_cell_contour_gui PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_multicomponent_dataarray examples/example_multicomponent_dataarray.f90)
+  target_link_libraries(example_multicomponent_dataarray PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_multicomponent_dataarray PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_pvd_arrays examples/example_pvd_arrays.f90)
+  target_link_libraries(example_pvd_arrays PRIVATE forvtk_fortran forvtk forvtk_pvd_collection)
+  set_target_properties(example_pvd_arrays PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_pvd_interactive_gui examples/example_pvd_interactive_gui.f90)
+  target_link_libraries(example_pvd_interactive_gui PRIVATE forvtk_fortran forvtk forvtk_pvd_collection)
+  set_target_properties(example_pvd_interactive_gui PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_fbs_classes examples/example_fbs_classes.f90)
+  target_link_libraries(example_fbs_classes PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_fbs_classes PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_standard_arrays examples/example_standard_arrays.f90)
+  target_link_libraries(example_standard_arrays PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_standard_arrays PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_cell_to_point examples/example_cell_to_point.f90)
+  target_link_libraries(example_cell_to_point PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_cell_to_point PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_custom_target(forvtk_release_examples DEPENDS
+    example_image_data
+    example_multiblock
+    example_polydata
+    example_rectilinear_grid
+    example_structured_grid
+    example_unstructured_grid
+    example_scalar_bar
+    example_mesh_and_contour
+    example_tetra_volume_contour
+    example_vtu_topology
+    example_mixed_vtu_topology
+    example_structured_vectors_cells
+    example_offscreen_render
+    example_interactive_hotkeys
+    example_point_cell_coloring
+    example_lookup_table
+    example_array_metadata
+    example_cell_contour_gui
+    example_multicomponent_dataarray
+    example_pvd_arrays
+    example_pvd_interactive_gui
+    example_fbs_classes
+    example_standard_arrays
+    example_cell_to_point
+  )
+endif()
+if(FORVTK_BUILD_XML_REGRESSION)
+  add_library(forvtk_test_support SHARED
+    tests/vtm_roundtrip_test.cpp
+    tests/vtp_roundtrip_compare.cpp
+    tests/vtr_roundtrip_compare.cpp
+    tests/vts_roundtrip_compare.cpp
+    tests/vtu_roundtrip_compare.cpp
+    tests/vti_roundtrip_compare.cpp)
+  target_compile_features(forvtk_test_support PRIVATE cxx_std_17)
+  target_link_libraries(forvtk_test_support PRIVATE VTK::CommonCore VTK::CommonDataModel VTK::CommonMath VTK::IOXML)
+  set_target_properties(forvtk_test_support PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(test_vti_roundtrip tests/test_vti_roundtrip.f90)
+  target_link_libraries(test_vti_roundtrip PRIVATE forvtk_fortran forvtk forvtk_test_support)
+  set_target_properties(test_vti_roundtrip PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(test_vtu_roundtrip tests/test_vtu_roundtrip.f90)
+  target_link_libraries(test_vtu_roundtrip PRIVATE forvtk_fortran forvtk forvtk_test_support)
+  set_target_properties(test_vtu_roundtrip PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(test_vtp_roundtrip tests/test_vtp_roundtrip.f90)
+  target_link_libraries(test_vtp_roundtrip PRIVATE forvtk_fortran forvtk forvtk_test_support)
+  set_target_properties(test_vtp_roundtrip PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(test_vtr_roundtrip tests/test_vtr_roundtrip.f90)
+  target_link_libraries(test_vtr_roundtrip PRIVATE forvtk_fortran forvtk forvtk_test_support)
+  set_target_properties(test_vtr_roundtrip PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(test_vts_roundtrip tests/test_vts_roundtrip.f90)
+  target_link_libraries(test_vts_roundtrip PRIVATE forvtk_fortran forvtk forvtk_test_support)
+  set_target_properties(test_vts_roundtrip PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(test_vtm_roundtrip tests/test_vtm_roundtrip.f90)
+  target_link_libraries(test_vtm_roundtrip PRIVATE forvtk_fortran forvtk forvtk_test_support)
+  set_target_properties(test_vtm_roundtrip PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+endif()
+if(FORVTK_BUILD_XML_REGRESSION)
+  include(cmake/XmlRegression.cmake)
+  add_executable(test_getter_ownership tests/test_getter_ownership.f90)
+  target_link_libraries(test_getter_ownership PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_getter_ownership PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_getter_ownership COMMAND $<TARGET_FILE:test_getter_ownership>)
+  add_executable(test_reference_ownership tests/test_reference_ownership.f90)
+  target_link_libraries(test_reference_ownership PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_reference_ownership PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_reference_ownership COMMAND $<TARGET_FILE:test_reference_ownership>)
+  add_executable(test_assignment_hierarchy tests/test_assignment_hierarchy.f90)
+  target_link_libraries(test_assignment_hierarchy PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_assignment_hierarchy PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_assignment_hierarchy COMMAND $<TARGET_FILE:test_assignment_hierarchy>)
+  add_executable(test_assignment_stress tests/test_assignment_stress.f90)
+  target_link_libraries(test_assignment_stress PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_assignment_stress PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_assignment_stress COMMAND $<TARGET_FILE:test_assignment_stress>)
+  add_executable(test_defined_assignment tests/test_defined_assignment.f90)
+  target_link_libraries(test_defined_assignment PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_defined_assignment PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_defined_assignment COMMAND $<TARGET_FILE:test_defined_assignment>)
+  add_executable(test_derived_assignment_lifetime tests/test_derived_assignment_lifetime.f90)
+  target_link_libraries(test_derived_assignment_lifetime PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_derived_assignment_lifetime PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_derived_assignment_lifetime COMMAND $<TARGET_FILE:test_derived_assignment_lifetime>)
+endif()
+if(FORVTK_ENABLE_RELEASE_INSTALL)
+  include(cmake/ForVtkReleaseInstall.cmake)
+endif()

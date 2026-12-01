@@ -1,0 +1,11 @@
+<VTKFile type="vtkMultiBlockDataSet" version="1.0" byte_order="LittleEndian"><vtkMultiBlockDataSet>
+<Block index="0" name="Unstructured">
+<DataSet index="0" name="VTU" file="unstructured_grid.vtu"/>
+<DataSet index="1" name="VTP" file="polydata.vtp"/>
+</Block>
+<Block index="1" name="Structured">
+<DataSet index="0" name="VTR" file="rectilinear_grid.vtr"/>
+<DataSet index="1" name="VTS" file="structured_grid.vts"/>
+<DataSet index="2" name="VTI" file="image_data.vti"/>
+</Block>
+</vtkMultiBlockDataSet></VTKFile>

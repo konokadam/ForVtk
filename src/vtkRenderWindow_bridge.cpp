@@ -1,0 +1,14 @@
+// Native vtkRenderWindow ABI and compatibility helpers.
+#include <vtkRenderWindow.h>
+#include <vtkRenderer.h>
+#include <vtkRendererCollection.h>
+
+extern "C" {
+__declspec(dllexport) void* fv_render_window_new() { return vtkRenderWindow::New(); }
+__declspec(dllexport) void fv_render_window_add_renderer(void* w, void* r) { if(w && r) static_cast<vtkRenderWindow*>(w)->AddRenderer(static_cast<vtkRenderer*>(r)); }
+__declspec(dllexport) int fv_render_window_renderer_count(void* w) { return w ? static_cast<vtkRenderWindow*>(w)->GetRenderers()->GetNumberOfItems() : -1; }
+__declspec(dllexport) void fv_render_window_offscreen(void* w, int on) { if(w) static_cast<vtkRenderWindow*>(w)->SetOffScreenRendering(on); }
+__declspec(dllexport) void fv_render_window_render(void* w) { if(w) static_cast<vtkRenderWindow*>(w)->Render(); }
+__declspec(dllexport) void fv_rc3b7_window_size(void* w,int x,int y) { if(w) static_cast<vtkRenderWindow*>(w)->SetSize(x,y); }
+__declspec(dllexport) void fv_rc3b7_window_name(void* w,const char* s) { if(w && s) static_cast<vtkRenderWindow*>(w)->SetWindowName(s); }
+}

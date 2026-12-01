@@ -1,0 +1,46 @@
+<p align="center">
+  <img src="../assets/ForVtk.webp" alt="ForVtk logo" width="720">
+</p>
+
+[English](../README.md) | Türkçe
+
+# ForVtk v0.1.0-beta
+
+VTK 9.6 için nesne yönelimli Fortran binding. Native VTK isimleri önceliklidir; ForVtk önekli yardımcılar projeye özgüdür.
+
+## Yetenekler
+
+- VTK 9.6 için nesne yönelimli Fortran API; özgün VTK sınıf ve metot adlarına öncelik.
+- VTU, VTP, VTR, VTS, VTI ve VTM seri XML okuma/yazma.
+- Geometri, topoloji, PointData ve CellData erişimi; seçili alanların Fortran dizilerine aktarılması ve bağımsız veri setlerinin oluşturulması.
+- Mesh, kontur, scalar bar, lookup table, etkileşimli görüntüleme ve PVD zaman serisi örnekleri.
+- 24 ana örnek hedefi ve bir bağımsız SDK örneği.
+
+## Kütüphane mimarisi
+
+Fortran uygulaması, derleyiciye özgü `forvtk_fortran.lib` static library ve `.mod` dosyalarını kullanır. C++ köprüsü `forvtk.dll` ve import library üzerinden ayrı kurulan VTK kütüphanelerine bağlanır. Bu sürümde doğrulanmış yol CMake + Visual Studio + Intel ifx Release x64 yapılandırmasıdır.
+
+## Kurulum ve derleme
+
+Windows x64, Visual Studio 2022 C++ araçları, Intel ifx 2025.2.x, CMake 3.24+ ve uyumlu MSVC ile derlenmiş VTK 9.6 gerekir. Intel/Visual Studio ortamını başlatın; yolları kurulumunuza göre değiştirin. Komutları kaynak kökünde çalıştırın. VTK ve derleyici çalışma zamanı DLL dosyaları ayrıca edinilmelidir.
+
+```powershell
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DVTK_DIR="C:/Program Files (x86)/VTK/lib/cmake/vtk-9.6" -DCMAKE_Fortran_COMPILER="C:/Program Files (x86)/Intel/oneAPI/compiler/latest/bin/ifx.exe" -DFORVTK_ENABLE_RELEASE_INSTALL=ON
+cmake --build build --config Release
+$env:Path = "$PWD\build\bin\Release;C:\Program Files (x86)\VTK\bin;" + $env:Path
+ctest --test-dir build -C Release -R '^xml_' --output-on-failure
+.\build\bin\Release\example_unstructured_grid.exe examples/tutorials/data/unstructured_grid.vtu output.vtu nogui
+cmake --install build --config Release --prefix "$PWD/sdk"
+cmake -S examples/sdk_consumer -B consumer-build -G "Visual Studio 17 2022" -A x64 -DCMAKE_Fortran_COMPILER="C:/Program Files (x86)/Intel/oneAPI/compiler/latest/bin/ifx.exe" -DCMAKE_PREFIX_PATH="$PWD/sdk"
+cmake --build consumer-build --config Release
+$env:Path = "$PWD\sdk\bin;C:\Program Files (x86)\VTK\bin;" + $env:Path
+.\consumer-build\Release\forvtk_installed_sdk_smoke.exe
+```
+
+## Kapsam
+
+VTU, VTP, VTR, VTS, VTI, VTM seri XML okuma/yazma. Altı öğretici örnek seçili dizileri Fortran'a aktarır, bağımsız nesne oluşturur, yazar ve yeniden okur. Görselleştirme için `gui` kullanın. [Örnekler](EXAMPLES.md), [sınıf envanteri](CLASS_METHOD_MATRIX_TR_EN.md), [doğrulama](VALIDATION.md). SDK Windows Release ve derleyiciye özgüdür; uyumlu ifx modülleri gerekir. Linux/GFortran doğrulanmadı. Legacy ve paralel formatlar doğrulanmış yayın kapsamı dışındadır. VTK indeksleri sıfır tabanlıdır. Özgün ForVtk katkıları MIT lisanslıdır.
+
+## Teşekkür ve yapay zekâ destekli geliştirme
+
+ForVtk, ChatGPT (OpenAI) yardımıyla geliştirilmiştir. ChatGPT; mimari, Fortran binding’leri, C++ birlikte çalışabilirliği, kod üretimi, hata giderme, test ve dokümantasyon süreçlerine katkı sağlamıştır. Proje geliştiricisi hedefleri, tasarım kararlarını, teknik gereksinimleri, doğrulama ve yayın yönetimini yönlendirir.

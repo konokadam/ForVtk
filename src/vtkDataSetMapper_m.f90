@@ -1,0 +1,209 @@
+module vtkDataSetMapper_m
+    use iso_c_binding, only: c_ptr, c_int64_t, c_associated, c_double, c_null_char, c_char, c_int
+    use vtkObjectHandle_m, only: vtkObjectHandle
+    use vtkUnstructuredGrid_m, only: vtkUnstructuredGrid
+    use vtkPolyData_m, only: vtkPolyData
+    use vtkRectilinearGrid_m, only: vtkRectilinearGrid
+    use vtkImageData_m, only: vtkImageData
+    use vtkStructuredGrid_m, only: vtkStructuredGrid
+    use vtkLookupTable_m, only: vtkLookupTable
+    implicit none
+    private
+    public :: vtkDataSetMapper
+    type, extends(vtkObjectHandle) :: vtkDataSetMapper
+    contains
+        procedure :: New => mapper_new
+        procedure, private :: mapper_input
+        procedure, private :: mapper_input_poly
+        procedure, private :: mapper_input_rect
+        procedure, private :: mapper_input_struct
+        procedure, private :: mapper_input_image
+        generic :: SetInputData => mapper_input, mapper_input_poly, mapper_input_rect, mapper_input_struct, mapper_input_image
+        procedure :: ForVtkIsColorArraySelected => mapper_color_selected
+        procedure :: SetColorModeToMapScalars => mapper_map_scalars
+        procedure :: ForVtkGetColorMode => mapper_color_mode
+        procedure :: ForVtkGetScalarMode => mapper_scalar_mode
+        procedure :: ForVtkGetScalarRange => mapper_get_range
+        procedure :: ScalarVisibilityOn => scalar_on
+        procedure :: ScalarVisibilityOff => scalar_off
+        procedure :: SetScalarModeToUsePointFieldData => point_field
+        procedure :: SetScalarModeToUseCellFieldData => cell_field
+        procedure :: SelectColorArray => select_array
+        procedure :: SetLookupTable => mapper_lut
+        procedure :: SetScalarRange => scalar_range
+        procedure :: ForVtkGetInputNumberOfPoints => mapper_input_points
+    end type
+    interface
+        function selected_c(m,name) bind(c,name="fv_rc3d7_mapper_color_selected") result(ok)
+            import c_ptr,c_char,c_int
+            type(c_ptr),value :: m
+            character(c_char),intent(in) :: name(*)
+            integer(c_int) :: ok
+        end function
+        function new_c() bind(c, name='fv_dataset_mapper_new') result(p)
+            import c_ptr
+            type(c_ptr) :: p
+        end function
+        subroutine input_c(m, d) bind(c, name='fv_dataset_mapper_input')
+            import c_ptr
+            type(c_ptr), value :: m, d
+        end subroutine
+        function count_c(m) bind(c, name='fv_dataset_mapper_input_points') result(n)
+            import c_ptr, c_int64_t
+            type(c_ptr), value :: m
+            integer(c_int64_t) :: n
+        end function
+        subroutine scalar_on_c(m) bind(c,name='fv_rc3c1_mapper_scalar_on')
+            import c_ptr
+            type(c_ptr), value :: m
+        end subroutine
+        subroutine scalar_off_c(m) bind(c, name='vtkDataSetMapper_ScalarVisibilityOff')
+            import :: c_ptr
+            type(c_ptr), value :: m
+        end subroutine
+
+        subroutine point_field_c(m) bind(c,name='fv_rc3c1_mapper_point_field')
+            import c_ptr
+            type(c_ptr), value :: m
+        end subroutine
+        subroutine cell_field_c(m) bind(c,name='fv_rc3c7_mapper_cell_field')
+            import c_ptr
+            type(c_ptr), value :: m
+        end subroutine
+        subroutine select_array_c(m,name) bind(c,name='fv_rc3c1_mapper_select_array')
+            import c_ptr,c_char
+            type(c_ptr), value :: m
+            character(c_char), intent(in) :: name(*)
+        end subroutine
+        subroutine scalar_range_c(m,lo,hi) bind(c,name='fv_rc3c1_mapper_range')
+            import c_ptr,c_double
+            type(c_ptr), value :: m
+            real(c_double), value :: lo,hi
+        end subroutine
+        subroutine lut_c(m,l) bind(c,name='fv_c2_mapper_lut')
+            import c_ptr
+            type(c_ptr),value :: m,l
+        end subroutine
+        subroutine map_scalars_c(m) bind(c,name='fv_rc3d8_mapper_map_scalars')
+            import c_ptr
+            type(c_ptr),value :: m
+        end subroutine
+        function color_mode_c(m) bind(c,name='fv_rc3d8_mapper_color_mode') result(v)
+            import c_ptr,c_int
+            type(c_ptr),value :: m
+            integer(c_int) :: v
+        end function
+        function scalar_mode_c(m) bind(c,name='fv_rc3d8_mapper_scalar_mode') result(v)
+            import c_ptr,c_int
+            type(c_ptr),value :: m
+            integer(c_int) :: v
+        end function
+        subroutine get_range_c(m,rng) bind(c,name='fv_rc3d8_mapper_range')
+            import c_ptr,c_double
+            type(c_ptr),value :: m
+            real(c_double),intent(out) :: rng(2)
+        end subroutine
+    end interface
+contains
+    subroutine mapper_new(this)
+        class(vtkDataSetMapper), intent(inout) :: this
+        call this%AdoptInternalHandle(new_c())
+    end subroutine
+    subroutine mapper_input(this, data)
+        class(vtkDataSetMapper), intent(inout) :: this
+        type(vtkUnstructuredGrid), intent(in) :: data
+        if (c_associated(this%GetInternalHandle()) .and. c_associated(data%GetInternalHandle())) &
+            call input_c(this%GetInternalHandle(), data%GetInternalHandle())
+    end subroutine
+    subroutine mapper_input_poly(this,data)
+        class(vtkDataSetMapper),intent(inout) :: this
+        type(vtkPolyData),intent(in) :: data
+        if(c_associated(this%GetInternalHandle()).and.c_associated(data%GetInternalHandle())) &
+            call input_c(this%GetInternalHandle(),data%GetInternalHandle())
+    end subroutine
+    subroutine mapper_input_rect(this,data)
+        class(vtkDataSetMapper),intent(inout) :: this
+        type(vtkRectilinearGrid),intent(in) :: data
+        if(c_associated(this%GetInternalHandle()).and.c_associated(data%GetInternalHandle())) &
+            call input_c(this%GetInternalHandle(),data%GetInternalHandle())
+    end subroutine
+    subroutine mapper_input_struct(this,data)
+        class(vtkDataSetMapper),intent(inout) :: this
+        type(vtkStructuredGrid),intent(in) :: data
+        if(c_associated(this%GetInternalHandle()).and.c_associated(data%GetInternalHandle())) &
+            call input_c(this%GetInternalHandle(),data%GetInternalHandle())
+    end subroutine
+    subroutine mapper_input_image(this,data)
+        class(vtkDataSetMapper),intent(inout) :: this
+        type(vtkImageData),intent(in) :: data
+        if(c_associated(this%GetInternalHandle()).and.c_associated(data%GetInternalHandle())) &
+            call input_c(this%GetInternalHandle(),data%GetInternalHandle())
+    end subroutine
+    logical function mapper_color_selected(this,name) result(ok)
+        class(vtkDataSetMapper),intent(in) :: this
+        character(*),intent(in) :: name
+        ok=.false.
+        if(c_associated(this%GetInternalHandle())) ok=selected_c(this%GetInternalHandle(),trim(name)//c_null_char)/=0
+    end function
+    function mapper_input_points(this) result(n)
+        class(vtkDataSetMapper), intent(in) :: this
+        integer(c_int64_t) :: n
+        n = -1
+        if (c_associated(this%GetInternalHandle())) n = count_c(this%GetInternalHandle())
+    end function
+    subroutine scalar_off(this)
+        class(vtkDataSetMapper), intent(inout) :: this
+
+        if (c_associated(this%GetInternalHandle())) then
+            call scalar_off_c(this%GetInternalHandle())
+        end if
+    end subroutine scalar_off
+
+    subroutine scalar_on(this)
+        class(vtkDataSetMapper), intent(inout) :: this
+        if(c_associated(this%GetInternalHandle())) call scalar_on_c(this%GetInternalHandle())
+    end subroutine
+    subroutine point_field(this)
+        class(vtkDataSetMapper), intent(inout) :: this
+        if(c_associated(this%GetInternalHandle())) call point_field_c(this%GetInternalHandle())
+    end subroutine
+    subroutine cell_field(this)
+        class(vtkDataSetMapper), intent(inout) :: this
+        if(c_associated(this%GetInternalHandle())) call cell_field_c(this%GetInternalHandle())
+    end subroutine
+    subroutine select_array(this,name)
+        class(vtkDataSetMapper), intent(inout) :: this
+        character(*), intent(in) :: name
+        if(c_associated(this%GetInternalHandle())) call select_array_c(this%GetInternalHandle(),trim(name)//c_null_char)
+    end subroutine
+    subroutine scalar_range(this,lo,hi)
+        class(vtkDataSetMapper), intent(inout) :: this
+        real(c_double), intent(in) :: lo,hi
+        if(c_associated(this%GetInternalHandle())) call scalar_range_c(this%GetInternalHandle(),lo,hi)
+    end subroutine
+    subroutine mapper_lut(this,lut)
+        class(vtkDataSetMapper),intent(inout) :: this
+        type(vtkLookupTable),intent(in) :: lut
+        if(c_associated(this%GetInternalHandle())) call lut_c(this%GetInternalHandle(),lut%GetInternalHandle())
+    end subroutine
+    subroutine mapper_map_scalars(this)
+        class(vtkDataSetMapper),intent(inout) :: this
+        if(c_associated(this%GetInternalHandle())) call map_scalars_c(this%GetInternalHandle())
+    end subroutine
+    integer function mapper_color_mode(this) result(v)
+        class(vtkDataSetMapper),intent(in) :: this
+        v=-1
+        if(c_associated(this%GetInternalHandle())) v=color_mode_c(this%GetInternalHandle())
+    end function
+    integer function mapper_scalar_mode(this) result(v)
+        class(vtkDataSetMapper),intent(in) :: this
+        v=-1
+        if(c_associated(this%GetInternalHandle())) v=scalar_mode_c(this%GetInternalHandle())
+    end function
+    subroutine mapper_get_range(this,rng)
+        class(vtkDataSetMapper),intent(in) :: this
+        real(c_double),intent(out) :: rng(2)
+        rng=-huge(1.0_c_double)
+        if(c_associated(this%GetInternalHandle())) call get_range_c(this%GetInternalHandle(),rng)
+    end subroutine
+end module

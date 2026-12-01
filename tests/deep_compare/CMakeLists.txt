@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.22)
+project(ForVtkDeepCompare LANGUAGES CXX)
+find_package(VTK 9 REQUIRED COMPONENTS CommonCore CommonDataModel IOXML IOParallelXML)
+add_executable(forvtk_deep_compare deep_compare.cpp)
+target_compile_features(forvtk_deep_compare PRIVATE cxx_std_17)
+target_link_libraries(forvtk_deep_compare PRIVATE ${VTK_LIBRARIES})
+vtk_module_autoinit(TARGETS forvtk_deep_compare MODULES ${VTK_LIBRARIES})

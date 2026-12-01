@@ -1,0 +1,87 @@
+module vtkRenderWindow_m
+    use iso_c_binding, only: c_ptr, c_int, c_char, c_null_char, c_associated
+    use vtkObjectHandle_m, only: vtkObjectHandle
+    use vtkRenderer_m, only: vtkRenderer
+    implicit none
+    private
+    public :: vtkRenderWindow
+    type, extends(vtkObjectHandle) :: vtkRenderWindow
+    contains
+        procedure :: New => make
+        procedure :: AddRenderer => add
+        procedure :: ForVtkGetRendererCount => count
+        procedure :: SetOffScreenRendering => offscreen
+        procedure :: Render => render
+        procedure :: SetSize => rc3b7_set_size
+        procedure :: SetWindowName => rc3b7_set_window_name
+    end type
+    interface
+        function make_c() bind(c,name='fv_render_window_new') result(p)
+            import c_ptr
+            type(c_ptr) :: p
+        end function
+        subroutine add_c(w,r) bind(c,name='fv_render_window_add_renderer')
+            import c_ptr
+            type(c_ptr), value :: w,r
+        end subroutine
+        function count_c(w) bind(c,name='fv_render_window_renderer_count') result(n)
+            import c_ptr,c_int
+            type(c_ptr), value :: w
+            integer(c_int) :: n
+        end function
+        subroutine offscreen_c(w,on) bind(c,name='fv_render_window_offscreen')
+            import c_ptr,c_int
+            type(c_ptr), value :: w
+            integer(c_int), value :: on
+        end subroutine
+        subroutine render_c(w) bind(c,name='fv_render_window_render')
+            import c_ptr
+            type(c_ptr), value :: w
+        end subroutine
+        subroutine rc3b7_size_c(w,x,y) bind(c,name='fv_rc3b7_window_size')
+            import c_ptr,c_int
+            type(c_ptr), value :: w
+            integer(c_int), value :: x,y
+        end subroutine
+        subroutine rc3b7_name_c(w,s) bind(c,name='fv_rc3b7_window_name')
+            import c_ptr,c_char
+            type(c_ptr), value :: w
+            character(c_char), intent(in) :: s(*)
+        end subroutine
+    end interface
+contains
+    subroutine make(this)
+        class(vtkRenderWindow), intent(inout) :: this
+        call this%AdoptInternalHandle(make_c())
+    end subroutine
+    subroutine add(this, renderer)
+        class(vtkRenderWindow), intent(inout) :: this
+        type(vtkRenderer), intent(in) :: renderer
+        if (c_associated(this%GetInternalHandle()) .and. c_associated(renderer%GetInternalHandle())) &
+            call add_c(this%GetInternalHandle(), renderer%GetInternalHandle())
+    end subroutine
+    integer function count(this)
+        class(vtkRenderWindow), intent(in) :: this
+        count = -1
+        if (c_associated(this%GetInternalHandle())) count = count_c(this%GetInternalHandle())
+    end function
+    subroutine offscreen(this, enabled)
+        class(vtkRenderWindow), intent(inout) :: this
+        logical, intent(in) :: enabled
+        if (c_associated(this%GetInternalHandle())) call offscreen_c(this%GetInternalHandle(), merge(1,0,enabled))
+    end subroutine
+    subroutine render(this)
+        class(vtkRenderWindow), intent(inout) :: this
+        if (c_associated(this%GetInternalHandle())) call render_c(this%GetInternalHandle())
+    end subroutine
+    subroutine rc3b7_set_size(this,width,height)
+        class(vtkRenderWindow), intent(inout) :: this
+        integer, intent(in) :: width,height
+        if (c_associated(this%GetInternalHandle())) call rc3b7_size_c(this%GetInternalHandle(),int(width,c_int),int(height,c_int))
+    end subroutine
+    subroutine rc3b7_set_window_name(this,name)
+        class(vtkRenderWindow), intent(inout) :: this
+        character(*), intent(in) :: name
+        if (c_associated(this%GetInternalHandle())) call rc3b7_name_c(this%GetInternalHandle(),name//c_null_char)
+    end subroutine
+end module

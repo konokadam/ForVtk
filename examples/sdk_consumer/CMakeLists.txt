@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.24)
+project(ForVtkInstalledSDKConsumer LANGUAGES Fortran)
+find_package(ForVtk 0.1 CONFIG REQUIRED)
+add_executable(forvtk_installed_sdk_smoke main.f90)
+target_link_libraries(forvtk_installed_sdk_smoke PRIVATE ForVtk::fortran)
