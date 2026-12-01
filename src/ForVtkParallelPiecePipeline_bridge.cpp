@@ -35,8 +35,7 @@
 
 #define API __declspec(dllexport)
 
-// BEGIN inlined: #include "rc2gd4_piece_pipeline.inc"
-// RC2G-D4 Fix3: piece-aware pipeline source for existing distinct .vtu/.vtp files.
+// piece-aware pipeline source for existing distinct .vtu/.vtp files.
 // Include in bridge.cpp OUTSIDE any existing extern "C" scope.
 #include <vtkAlgorithm.h>
 #include <vtkUnstructuredGridAlgorithm.h>
@@ -135,4 +134,3 @@ extern "C" __declspec(dllexport) void fv_pw_piece_files(void* p,int k,const char
   static_cast<vtkXMLPPolyDataWriter*>(p)->SetInputConnection(source->GetOutputPort());
  }
 }
-// END inlined: src/rc2gd4_piece_pipeline.inc

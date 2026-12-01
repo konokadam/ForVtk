@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 cmake_policy(SET CMP0131 NEW)
-project(forvtk VERSION 0.1.0 LANGUAGES CXX Fortran)
-set(FORVTK_RELEASE_VERSION "0.1.0-beta")
+project(forvtk VERSION 0.1.1 LANGUAGES CXX Fortran)
+set(FORVTK_RELEASE_VERSION "0.1.1-beta")
 find_package(VTK 9.0 REQUIRED COMPONENTS
   CommonCore CommonDataModel CommonExecutionModel IOXML IOParallelXML
   IOLegacy IOGeometry RenderingCore RenderingOpenGL2 RenderingUI

@@ -44,7 +44,7 @@ program example_cell_contour_gui
  real(rp) :: bounds(2),lo,hi,u
  character(:),allocatable :: name
  logical :: ok
- print *, 'RC3-D17C CellData contour with original mesh overlay'
+ print *, 'CellData contour with original mesh overlay'
  print *, 'VTU file path (Enter for included tetra sample):'
  read(*,'(A)',iostat=ios) filename
  if(ios/=0) error stop 'Could not read path'
@@ -177,7 +177,7 @@ program example_cell_contour_gui
  call interactor%SetRenderWindow(window)
  call interactor%Initialize()
  call window%Render()
- print *, 'RC3-D17C GUI READY; close window to finish'
+ print *, 'GUI READY; close window to finish'
  call interactor%Start()
  print *, 'VTU CELL CONTOUR GUI RETURNED'
  call interactor%Delete()

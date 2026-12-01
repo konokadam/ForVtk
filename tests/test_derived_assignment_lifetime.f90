@@ -20,7 +20,7 @@ program test_derived_assignment_lifetime
 
     call survivor%Delete()
     call grid_survivor%Delete()
-    print '(A)', 'RC4_DERIVED_ASSIGNMENT_LIFETIME_PASS'
+    print '(A)', 'DERIVED_ASSIGNMENT_LIFETIME_PASS'
 
 contains
 

@@ -1,4 +1,4 @@
-program fbs_classes
+program example_fbs_classes
 use vtkPoints_m
 use vtkUnstructuredGrid_m
 use vtkXMLUnstructuredGridReader_m
@@ -21,11 +21,11 @@ call g%SetPoints(pts)
 id=g%ForVtkInsertNextTriangle(a,b,c)
 if(id<0)error stop "triangle"
 call writer%New()
-call writer%SetFileName("rc2b.vtu")
+call writer%SetFileName("fbs_classes.vtu")
 call writer%SetInputData(g)
 if(writer%Write()/=1)error stop "writer"
 call reader%New()
-call reader%SetFileName("rc2b.vtu")
+call reader%SetFileName("fbs_classes.vtu")
 call reader%Update(ok)
 if(.not.ok)error stop "reader"
 call reader%GetOutput(readback)
@@ -36,8 +36,8 @@ if(.not.ok.or.abs(x(1)-1._real64)>1.e-12_real64)error stop "GetPoint"
 call copypts%SetPoint(1_int64,[2._real64,0._real64,0._real64],ok)
 if(.not.ok)error stop "SetPoint"
 call readback%SetPoints(copypts)
-call writer%SetFileName("rc2b_modified.vtu")
+call writer%SetFileName("fbs_classes_modified.vtu")
 call writer%SetInputData(readback)
 if(writer%Write()/=1)error stop "modified write"
-print *,"RC2B FBS CLASS / DATA / ROUNDTRIP PASS"
+print *,"Class and data round-trip completed successfully."
 end program

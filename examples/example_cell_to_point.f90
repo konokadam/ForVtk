@@ -20,7 +20,7 @@ program example_cell_to_point
  integer::i,idx,ios
  logical::ok
  real(rp)::level
- print *, 'RC3-D17B: VTU file path:'
+ print *, 'VTU file path:'
  read(*,'(A)',iostat=ios) path
  if(ios/=0.or.len_trim(path)==0) error stop 'VTU path required'
  call reader%New()
@@ -57,7 +57,7 @@ program example_cell_to_point
  print *, 'CONTOUR=',name,' LEVEL=',level
  print *, 'CONTOUR POINTS=',surface%GetNumberOfPoints(),' CELLS=',surface%GetNumberOfCells()
  if(surface%GetNumberOfCells()<=0) error stop 'Empty contour; choose a level inside field range'
- print *, 'RC3-D17B CELL TO POINT CONTOUR PASS'
+ print *, 'Cell-to-point contour completed successfully.'
  call surface%Delete()
  call contour%Delete()
  call pd%Delete()

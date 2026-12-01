@@ -1,4 +1,4 @@
-// Stage14K20EG: native VTK OOP bridge for cell-to-point interpolation.
+// native VTK OOP bridge for cell-to-point interpolation.
 // Returned output owns an extra reference, released by the Fortran wrapper.
 #include <vtkCellDataToPointData.h>
 #include <vtkUnstructuredGrid.h>
@@ -33,21 +33,21 @@ FORVTK_EG_API void* vtkCellDataToPointData_GetOutput(void* p) {
 
 
 // Native filter and existing PolyData convenience bridge.
-// RC3-D17B: native vtkCellDataToPointData bridge; reference ownership explicit.
+// native vtkCellDataToPointData bridge; reference ownership explicit.
 #include <vtkCellDataToPointData.h>
 #include <vtkUnstructuredGrid.h>
 extern "C" {
-__declspec(dllexport) void* fv_rc3d17b_c2p_new() {return vtkCellDataToPointData::New();}
-__declspec(dllexport) void fv_rc3d17b_c2p_input(void* p,void* g) {
+__declspec(dllexport) void* vtkCellDataToPointData_New_Legacy() {return vtkCellDataToPointData::New();}
+__declspec(dllexport) void vtkCellDataToPointData_SetInputData_UnstructuredGrid(void* p,void* g) {
  if(p&&g) static_cast<vtkCellDataToPointData*>(p)->SetInputData(static_cast<vtkUnstructuredGrid*>(g));
 }
-__declspec(dllexport) void fv_rc3d17b_c2p_pass(void* p,int enabled) {
+__declspec(dllexport) void vtkCellDataToPointData_SetPassCellData(void* p,int enabled) {
  if(p) static_cast<vtkCellDataToPointData*>(p)->SetPassCellData(enabled!=0);
 }
-__declspec(dllexport) void fv_rc3d17b_c2p_update(void* p) {
+__declspec(dllexport) void vtkCellDataToPointData_Update_Legacy(void* p) {
  if(p) static_cast<vtkCellDataToPointData*>(p)->Update();
 }
-__declspec(dllexport) void* fv_rc3d17b_c2p_output(void* p) {
+__declspec(dllexport) void* vtkCellDataToPointData_GetOutput_UnstructuredGrid(void* p) {
  if(!p) return nullptr;
  auto* g=vtkUnstructuredGrid::SafeDownCast(static_cast<vtkCellDataToPointData*>(p)->GetOutput());
  if(g) g->Register(nullptr); // caller releases with vtkUnstructuredGrid%Delete()
@@ -55,13 +55,13 @@ __declspec(dllexport) void* fv_rc3d17b_c2p_output(void* p) {
 }
 }
 
-// RC3-D19C: PolyData contour and CellData-to-PointData support.
+// PolyData contour and CellData-to-PointData support.
 #include <vtkContourFilter.h>
 #include <vtkCellDataToPointData.h>
 #include <vtkPolyData.h>
 extern "C" {
 
-__declspec(dllexport) void* fv_rc3d19c_c2p_poly(void* d) {
+__declspec(dllexport) void* vtkCellDataToPointData_ForVtkConvertPolyData(void* d) {
  if(!d)return nullptr;
  auto* f=vtkCellDataToPointData::New();
  f->SetInputData(static_cast<vtkPolyData*>(d));

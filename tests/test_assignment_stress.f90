@@ -11,7 +11,7 @@ program test_assignment_stress
         call exercise_grid(iteration)
     end do
 
-    print '(A)', 'RC4_ASSIGNMENT_STRESS_PASS'
+    print '(A)', 'ASSIGNMENT_STRESS_PASS'
 
 contains
 

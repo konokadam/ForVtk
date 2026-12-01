@@ -19,5 +19,5 @@ program test_reference_ownership
     call second%Delete()
     call second%Delete()
 
-    print '(A)', 'RC4_REFERENCE_OWNERSHIP_PASS'
+    print '(A)', 'REFERENCE_OWNERSHIP_PASS'
 end program test_reference_ownership

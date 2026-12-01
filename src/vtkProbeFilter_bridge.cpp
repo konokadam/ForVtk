@@ -1,4 +1,4 @@
-// Stage14K20DS: native vtkProbeFilter bridge, exported separately from bridge.cpp.
+// Native vtkProbeFilter bridge.
 // GetOutput returns a new reference; the Fortran vtkObjectHandle owns that reference.
 #include <vtkProbeFilter.h>
 #include <vtkPolyData.h>

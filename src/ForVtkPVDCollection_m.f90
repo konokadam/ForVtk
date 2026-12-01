@@ -1,5 +1,5 @@
 ! ForVtk-specific helper, NOT a native VTK class/API.
-! Stage14E: PVD collection metadata read/write (not dataset payload I/O).
+! PVD collection metadata read/write (not dataset payload I/O).
 module ForVtkPVDCollection_m
   implicit none
   private

@@ -8,7 +8,7 @@ module vtkRenderer_m
     public :: vtkRenderer
     type, extends(vtkObjectHandle) :: vtkRenderer
     contains
-        procedure :: SetBackground => rc3b7_background
+        procedure :: SetBackground => set_background
         procedure :: New => make
         procedure :: AddActor2D => add_bar
         procedure :: AddActor => add
@@ -33,7 +33,7 @@ module vtkRenderer_m
             import c_ptr
             type(c_ptr), value :: r
         end subroutine
-        subroutine rc3b7_background_c(r,x,y,z) bind(c,name='fv_rc3b7_renderer_background')
+        subroutine set_background_c(r,x,y,z) bind(c,name='vtkRenderer_SetBackground')
             import c_ptr,c_double
             type(c_ptr), value :: r
             real(c_double), value :: x,y,z
@@ -63,10 +63,10 @@ contains
         class(vtkRenderer), intent(inout) :: this
         if (c_associated(this%GetInternalHandle())) call reset_camera_c(this%GetInternalHandle())
     end subroutine
-    subroutine rc3b7_background(this,r,g,b)
+    subroutine set_background(this,r,g,b)
         class(vtkRenderer), intent(inout) :: this
         real(c_double), intent(in) :: r,g,b
-        if (c_associated(this%GetInternalHandle())) call rc3b7_background_c(this%GetInternalHandle(),r,g,b)
+        if (c_associated(this%GetInternalHandle())) call set_background_c(this%GetInternalHandle(),r,g,b)
     end subroutine
     subroutine add_bar(this,bar)
         class(vtkRenderer),intent(inout) :: this

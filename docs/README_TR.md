@@ -4,7 +4,7 @@
 
 [English](../README.md) | Türkçe
 
-# ForVtk v0.1.0-beta
+# ForVtk v0.1.1-beta
 
 VTK 9.6 için nesne yönelimli Fortran binding. Native VTK isimleri önceliklidir; ForVtk önekli yardımcılar projeye özgüdür.
 
@@ -25,13 +25,13 @@ Fortran uygulaması, derleyiciye özgü `forvtk_fortran.lib` static library ve `
 Windows x64, Visual Studio 2022 C++ araçları, Intel ifx 2025.2.x, CMake 3.24+ ve uyumlu MSVC ile derlenmiş VTK 9.6 gerekir. Intel/Visual Studio ortamını başlatın; yolları kurulumunuza göre değiştirin. Komutları kaynak kökünde çalıştırın. VTK ve derleyici çalışma zamanı DLL dosyaları ayrıca edinilmelidir.
 
 ```powershell
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DVTK_DIR="C:/Program Files (x86)/VTK/lib/cmake/vtk-9.6" -DCMAKE_Fortran_COMPILER="C:/Program Files (x86)/Intel/oneAPI/compiler/latest/bin/ifx.exe" -DFORVTK_ENABLE_RELEASE_INSTALL=ON
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DVTK_DIR="C:/Program Files (x86)/VTK/lib/cmake/vtk-9.6" -T "fortran=ifx" -DFORVTK_ENABLE_RELEASE_INSTALL=ON
 cmake --build build --config Release
 $env:Path = "$PWD\build\bin\Release;C:\Program Files (x86)\VTK\bin;" + $env:Path
 ctest --test-dir build -C Release -R '^xml_' --output-on-failure
 .\build\bin\Release\example_unstructured_grid.exe examples/tutorials/data/unstructured_grid.vtu output.vtu nogui
 cmake --install build --config Release --prefix "$PWD/sdk"
-cmake -S examples/sdk_consumer -B consumer-build -G "Visual Studio 17 2022" -A x64 -DCMAKE_Fortran_COMPILER="C:/Program Files (x86)/Intel/oneAPI/compiler/latest/bin/ifx.exe" -DCMAKE_PREFIX_PATH="$PWD/sdk"
+cmake -S examples/sdk_consumer -B consumer-build -G "Visual Studio 17 2022" -A x64 -T "fortran=ifx" -DCMAKE_PREFIX_PATH="$PWD/sdk"
 cmake --build consumer-build --config Release
 $env:Path = "$PWD\sdk\bin;C:\Program Files (x86)\VTK\bin;" + $env:Path
 .\consumer-build\Release\forvtk_installed_sdk_smoke.exe
@@ -40,6 +40,12 @@ $env:Path = "$PWD\sdk\bin;C:\Program Files (x86)\VTK\bin;" + $env:Path
 ## Kapsam
 
 VTU, VTP, VTR, VTS, VTI, VTM seri XML okuma/yazma. Altı öğretici örnek seçili dizileri Fortran'a aktarır, bağımsız nesne oluşturur, yazar ve yeniden okur. Görselleştirme için `gui` kullanın. [Örnekler](EXAMPLES.md), [sınıf envanteri](CLASS_METHOD_MATRIX_TR_EN.md), [doğrulama](VALIDATION.md). SDK Windows Release ve derleyiciye özgüdür; uyumlu ifx modülleri gerekir. Linux/GFortran doğrulanmadı. Legacy ve paralel formatlar doğrulanmış yayın kapsamı dışındadır. VTK indeksleri sıfır tabanlıdır. Özgün ForVtk katkıları MIT lisanslıdır.
+
+## Fortran Binding Standard (FBS-1.0)
+
+ForVtk, C ve C++ kütüphaneleri için tutarlı ve özgün API semantiğine sadık Fortran binding'leri geliştirmeyi amaçlayan **Fortran Binding Standard (FBS-1.0)** taslağına mümkün olduğunca uyularak geliştirilmiştir. Standart; özgün API isimlendirmesini, nesne yönelimli tasarımı, birlikte çalışabilirliği, nesne sahipliğini ve yaşam süresi semantiğini önceliklendirir.
+
+[FBS-1.0 spesifikasyonu](FBS-1.0_SPECIFICATION.md), diğer Fortran binding geliştiricilerine açık bir teknik başvuru kaynağı olarak sunulmaktadır. ForVtk ve FBS-1.0 gelişmeye devam etmektedir; taslağın tüm hükümlerine tam uyumluluk iddia edilmemektedir.
 
 ## Teşekkür ve yapay zekâ destekli geliştirme
 

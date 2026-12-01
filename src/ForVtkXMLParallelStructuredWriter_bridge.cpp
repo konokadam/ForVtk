@@ -1,4 +1,4 @@
-// RC2G-D2: structured Parallel XML writers; include OUTSIDE existing extern "C".
+// structured Parallel XML writers; include OUTSIDE existing extern "C".
 #include <vtkXMLPImageDataWriter.h>
 #include <vtkXMLPRectilinearGridWriter.h>
 #include <vtkXMLPStructuredGridWriter.h>

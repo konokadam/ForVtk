@@ -32,5 +32,5 @@ program test_getter_ownership
     if (retained%GetNumberOfPoints() /= 1_c_long_long) error stop 15
     call retained%Delete()
 
-    print '(A)', 'RC4_GETTER_OWNERSHIP_PASS'
+    print '(A)', 'GETTER_OWNERSHIP_PASS'
 end program test_getter_ownership

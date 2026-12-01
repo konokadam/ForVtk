@@ -23,7 +23,7 @@ __declspec(dllexport) int fv_ps_reader_update(void* p,int k){
     const char* filename = r->GetFileName();
 
     std::fprintf(stderr,
-        "[RC2G-C3] PVTI filename: %s\n",
+        "[Parallel XML reader] PVTI filename: %s\n",
         filename ? filename : "(null)");
 
     if (!filename)
@@ -32,7 +32,7 @@ __declspec(dllexport) int fv_ps_reader_update(void* p,int k){
     const int canRead = r->CanReadFile(filename);
 
     std::fprintf(stderr,
-        "[RC2G-C3] CanReadFile: %d\n",
+        "[Parallel XML reader] CanReadFile: %d\n",
         canRead);
 
     if (!canRead)
@@ -43,12 +43,12 @@ __declspec(dllexport) int fv_ps_reader_update(void* p,int k){
     auto* output = r->GetOutput();
 
     std::fprintf(stderr,
-        "[RC2G-C3] Output: %p\n",
+        "[Parallel XML reader] Output: %p\n",
         static_cast<void*>(output));
 
     if (output) {
         std::fprintf(stderr,
-            "[RC2G-C3] Points: %lld, Cells: %lld\n",
+            "[Parallel XML reader] Points: %lld, Cells: %lld\n",
             static_cast<long long>(output->GetNumberOfPoints()),
             static_cast<long long>(output->GetNumberOfCells()));
     }
@@ -59,13 +59,13 @@ __declspec(dllexport) int fv_ps_reader_update(void* p,int k){
     auto* r = static_cast<vtkXMLPRectilinearGridReader*>(p);
     const char* filename = r->GetFileName();
 
-    std::fprintf(stderr, "[RC2G-C3] PVTR filename: %s\n",
+    std::fprintf(stderr, "[Parallel XML reader] PVTR filename: %s\n",
                  filename ? filename : "(null)");
 
     if (!filename) return 0;
 
     int canRead = r->CanReadFile(filename);
-    std::fprintf(stderr, "[RC2G-C3] PVTR CanReadFile: %d\n", canRead);
+    std::fprintf(stderr, "[Parallel XML reader] PVTR CanReadFile: %d\n", canRead);
 
     if (!canRead) return 0;
 
@@ -73,11 +73,11 @@ __declspec(dllexport) int fv_ps_reader_update(void* p,int k){
 
     auto* output = r->GetOutput();
 
-    std::fprintf(stderr, "[RC2G-C3] PVTR Output: %p\n",
+    std::fprintf(stderr, "[Parallel XML reader] PVTR Output: %p\n",
                  static_cast<void*>(output));
 
     if (output) {
-        std::fprintf(stderr, "[RC2G-C3] PVTR Points: %lld, Cells: %lld\n",
+        std::fprintf(stderr, "[Parallel XML reader] PVTR Points: %lld, Cells: %lld\n",
                      static_cast<long long>(output->GetNumberOfPoints()),
                      static_cast<long long>(output->GetNumberOfCells()));
     }
@@ -88,7 +88,7 @@ __declspec(dllexport) int fv_ps_reader_update(void* p,int k){
     auto* r = static_cast<vtkXMLPStructuredGridReader*>(p);
     const char* filename = r->GetFileName();
 
-    std::fprintf(stderr, "[RC2G-C3] PVTS filename: %s\n",
+    std::fprintf(stderr, "[Parallel XML reader] PVTS filename: %s\n",
                  filename ? filename : "(null)");
 
     if (!filename) return 0;
@@ -96,7 +96,7 @@ __declspec(dllexport) int fv_ps_reader_update(void* p,int k){
     int canRead = r->CanReadFile(filename);
 
     std::fprintf(stderr,
-                 "[RC2G-C3] PVTS CanReadFile: %d\n", canRead);
+                 "[Parallel XML reader] PVTS CanReadFile: %d\n", canRead);
 
     if (!canRead) return 0;
 
@@ -104,12 +104,12 @@ __declspec(dllexport) int fv_ps_reader_update(void* p,int k){
 
     auto* output = r->GetOutput();
 
-    std::fprintf(stderr, "[RC2G-C3] PVTS Output: %p\n",
+    std::fprintf(stderr, "[Parallel XML reader] PVTS Output: %p\n",
                  static_cast<void*>(output));
 
     if (output) {
         std::fprintf(stderr,
-                     "[RC2G-C3] PVTS Points: %lld, Cells: %lld\n",
+                     "[Parallel XML reader] PVTS Points: %lld, Cells: %lld\n",
                      static_cast<long long>(output->GetNumberOfPoints()),
                      static_cast<long long>(output->GetNumberOfCells()));
     }

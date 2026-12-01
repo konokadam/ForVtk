@@ -28,7 +28,7 @@ API long long fv_grid_triangle(void* g,long long a,long long b,long long c){
  if(a<0||b<0||c<0||a>=n||b>=n||c>=n)return -1;
  vtkIdType ids[3]={a,b,c};return p->InsertNextCell(VTK_TRIANGLE,3,ids);
 }
-// RC3-A4: read vtkUnstructuredGrid cells in global cell order.
+// read vtkUnstructuredGrid cells in global cell order.
 API long long fv_grid_cell_size(void* grid, long long cellId) {
     if (!grid || cellId < 0) return -1;
     auto* g = static_cast<vtkUnstructuredGrid*>(grid);

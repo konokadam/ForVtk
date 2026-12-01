@@ -1,5 +1,5 @@
 ! Stage 14K1: two PVD steps, sequential interactive windows, point scalar coloring.
-program stage14k3_pvd_interactive_gui
+program example_pvd_interactive_gui
  use, intrinsic :: iso_fortran_env, only: real64,int64
  use ForVtkPVDCollection_m, only: ForVtkPVDEntry,ForVtkPVDRead,ForVtkPVDWrite
  use vtkXMLUnstructuredGridReader_m, only: vtkXMLUnstructuredGridReader
@@ -26,26 +26,26 @@ program stage14k3_pvd_interactive_gui
  character(1024) :: path(2)
  integer :: i,ierr
  logical :: exists,ok
- if(command_argument_count()/=2) error stop 'USAGE: stage14k1_pvd_color_gui <step0.vtu> <step1.vtu>'
+ if(command_argument_count()/=2) error stop 'USAGE: example_pvd_interactive_gui <step0.vtu> <step1.vtu>'
  do i=1,2
    call get_command_argument(i,path(i))
    inquire(file=trim(path(i)),exist=exists)
-   if(.not.exists) error stop 'STAGE14K3 INPUT MISSING'
+   if(.not.exists) error stop 'INPUT MISSING'
    entries(i)%timestep=real(i-1,real64)
    entries(i)%part=0
    entries(i)%file=trim(path(i))
  enddo
- if(trim(path(1))==trim(path(2))) error stop 'STAGE14K3 DISTINCT INPUTS REQUIRED'
- call ForVtkPVDWrite('stage14k1_gui.pvd',entries,ierr)
- if(ierr/=0) error stop 'STAGE14K3 PVD WRITE'
- call ForVtkPVDRead('stage14k1_gui.pvd',loaded,ierr)
- if(ierr/=0.or.size(loaded)/=2) error stop 'STAGE14K3 PVD READ'
+ if(trim(path(1))==trim(path(2))) error stop 'DISTINCT INPUTS REQUIRED'
+ call ForVtkPVDWrite('pvd_interactive.pvd',entries,ierr)
+ if(ierr/=0) error stop 'PVD WRITE'
+ call ForVtkPVDRead('pvd_interactive.pvd',loaded,ierr)
+ if(ierr/=0.or.size(loaded)/=2) error stop 'PVD READ'
  call reader%New()
  call reader%SetFileName(trim(loaded(1)%file))
  call reader%Update(ok)
- if(.not.ok) error stop 'STAGE14K3 VTU READ'
+ if(.not.ok) error stop 'VTU READ'
  call reader%GetOutput(grid)
- if(grid%GetNumberOfPoints()<=0_int64) error stop 'STAGE14K3 EMPTY DATA'
+ if(grid%GetNumberOfPoints()<=0_int64) error stop 'EMPTY DATA'
  call mapper%New()
  call mapper%SetInputData(grid)
  call mapper%ScalarVisibilityOn()
@@ -75,7 +75,7 @@ program stage14k3_pvd_interactive_gui
  call interactor%New()
  call interactor%SetRenderWindow(window)
  ok=interactor%ForVtkEnablePVDHotkeys(mapper,trim(loaded(1)%file),trim(loaded(2)%file))
- if(.not.ok) error stop 'STAGE14K3 HOTKEY INSTALL FAILED'
+ if(.not.ok) error stop 'HOTKEY INSTALL FAILED'
  print '(a)', 'Use Left / Right arrow keys in ONE VTK window. Close window to finish.'
  call interactor%Initialize()
  call window%Render()
@@ -88,5 +88,5 @@ program stage14k3_pvd_interactive_gui
  call mapper%Delete()
  call lut%Delete()
  call reader%Delete()
- print '(a)', 'STAGE14K3 ONE-WINDOW PVD GUI COMPLETED'
+ print '(a)', 'ONE-WINDOW PVD GUI COMPLETED'
 end program

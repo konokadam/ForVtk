@@ -451,7 +451,7 @@ interface
  integer(c_int)::ok
  end function
 
- ! Stage14K20P: read-only cell topology C interfaces, existing C++ bridge.
+ ! read-only cell topology C interfaces, existing C++ bridge.
  function c_grid_cell_size(p,id) bind(c,name="fv_grid_cell_size") result(n)
  import c_ptr,c_long_long
  type(c_ptr),value::p

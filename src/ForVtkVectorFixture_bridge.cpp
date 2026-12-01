@@ -1,4 +1,4 @@
-// Include OUTSIDE existing extern "C" blocks, after RC2L-D2 bridge.
+// Native bridge implementation.
 #include <vtkDoubleArray.h>
 extern "C" __declspec(dllexport) void* fv_ld3_make_velocity_array(){
  auto* a=vtkDoubleArray::New();

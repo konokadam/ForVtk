@@ -13,7 +13,7 @@ program test_assignment_hierarchy
     call check_structured()
     call check_multiblock()
 
-    print '(A)', 'RC4_ASSIGNMENT_HIERARCHY_PASS'
+    print '(A)', 'ASSIGNMENT_HIERARCHY_PASS'
 
 contains
 
@@ -25,7 +25,7 @@ contains
         call source%Delete()
         if (copy%GetNumberOfPoints() /= 0_c_long_long) error stop 11
         call copy%Delete()
-        print '(A)', 'RC4_HIERARCHY_POLYDATA_PASS'
+        print '(A)', 'HIERARCHY_POLYDATA_PASS'
     end subroutine
 
     subroutine check_image()
@@ -40,7 +40,7 @@ contains
         if (any(dimensions /= [3_c_int, 4_c_int, 2_c_int])) error stop 21
         if (copy%GetNumberOfPoints() /= 24_c_long_long) error stop 22
         call copy%Delete()
-        print '(A)', 'RC4_HIERARCHY_IMAGE_PASS'
+        print '(A)', 'HIERARCHY_IMAGE_PASS'
     end subroutine
 
     subroutine check_rectilinear()
@@ -54,7 +54,7 @@ contains
         call copy%GetDimensions(dimensions)
         if (any(dimensions /= [3_c_int, 2_c_int, 2_c_int])) error stop 31
         call copy%Delete()
-        print '(A)', 'RC4_HIERARCHY_RECTILINEAR_PASS'
+        print '(A)', 'HIERARCHY_RECTILINEAR_PASS'
     end subroutine
 
     subroutine check_structured()
@@ -68,7 +68,7 @@ contains
         call copy%GetDimensions(dimensions)
         if (any(dimensions /= [2_c_int, 3_c_int, 2_c_int])) error stop 41
         call copy%Delete()
-        print '(A)', 'RC4_HIERARCHY_STRUCTURED_PASS'
+        print '(A)', 'HIERARCHY_STRUCTURED_PASS'
     end subroutine
 
     subroutine check_multiblock()
@@ -80,7 +80,7 @@ contains
         call source%Delete()
         if (copy%GetNumberOfBlocks() /= 2_c_long_long) error stop 51
         call copy%Delete()
-        print '(A)', 'RC4_HIERARCHY_MULTIBLOCK_PASS'
+        print '(A)', 'HIERARCHY_MULTIBLOCK_PASS'
     end subroutine
 
 end program test_assignment_hierarchy

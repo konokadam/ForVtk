@@ -5,7 +5,7 @@ module ForVtkDemoScalars_m
     private
     public :: ForVtkPopulateDemoScalars
     interface
-        function demo_c(g) bind(c,name='fv_rc3c1_demo_scalars') result(ok)
+        function demo_c(g) bind(c,name='ForVtkDemoScalars_Apply') result(ok)
             import c_ptr,c_int
             type(c_ptr), value :: g
             integer(c_int) :: ok

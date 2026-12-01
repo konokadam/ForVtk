@@ -1,4 +1,4 @@
-// RC2J-D: include in bridge.cpp outside any pre-existing extern "C" block.
+// Native bridge implementation.
 #include <vtkPLYWriter.h>
 #include <vtkPolyData.h>
 #include <vtkPointData.h>

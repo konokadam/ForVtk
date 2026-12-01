@@ -22,7 +22,7 @@ program example_scalar_bar
     type(vtkRenderWindowInteractor) :: interactor
     integer :: choice, ios
     integer(vtk_id_kind) :: id
-    print *, 'RC3-C1: 1=temperature (100..350), 2=pressure (0..1)'
+    print *, '1=temperature (100..350), 2=pressure (0..1)'
     read(*,*,iostat=ios) choice
     if (ios /= 0) error stop 'Invalid input'
     if (choice < 1 .or. choice > 2) error stop 'Select 1 or 2'
@@ -72,7 +72,7 @@ program example_scalar_bar
     call renderer%ResetCamera()
     call window%New()
     call window%SetSize(1000,750)
-    call window%SetWindowName('ForVtk RC3-C2A Scalar Bar')
+    call window%SetWindowName('ForVtk Scalar Bar')
     call window%SetOffScreenRendering(.false.)
     call window%AddRenderer(renderer)
     call interactor%New()

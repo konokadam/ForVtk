@@ -34,7 +34,7 @@ module vtkDataSetMapper_m
         procedure :: ForVtkGetInputNumberOfPoints => mapper_input_points
     end type
     interface
-        function selected_c(m,name) bind(c,name="fv_rc3d7_mapper_color_selected") result(ok)
+        function selected_c(m,name) bind(c,name="vtkDataSetMapper_ForVtkIsColorArraySelected") result(ok)
             import c_ptr,c_char,c_int
             type(c_ptr),value :: m
             character(c_char),intent(in) :: name(*)
@@ -53,7 +53,7 @@ module vtkDataSetMapper_m
             type(c_ptr), value :: m
             integer(c_int64_t) :: n
         end function
-        subroutine scalar_on_c(m) bind(c,name='fv_rc3c1_mapper_scalar_on')
+        subroutine scalar_on_c(m) bind(c,name='vtkDataSetMapper_ScalarVisibilityOn')
             import c_ptr
             type(c_ptr), value :: m
         end subroutine
@@ -62,20 +62,20 @@ module vtkDataSetMapper_m
             type(c_ptr), value :: m
         end subroutine
 
-        subroutine point_field_c(m) bind(c,name='fv_rc3c1_mapper_point_field')
+        subroutine point_field_c(m) bind(c,name='vtkDataSetMapper_SetScalarModeToUsePointFieldData')
             import c_ptr
             type(c_ptr), value :: m
         end subroutine
-        subroutine cell_field_c(m) bind(c,name='fv_rc3c7_mapper_cell_field')
+        subroutine cell_field_c(m) bind(c,name='vtkDataSetMapper_SetScalarModeToUseCellFieldData')
             import c_ptr
             type(c_ptr), value :: m
         end subroutine
-        subroutine select_array_c(m,name) bind(c,name='fv_rc3c1_mapper_select_array')
+        subroutine select_array_c(m,name) bind(c,name='vtkDataSetMapper_SelectColorArray')
             import c_ptr,c_char
             type(c_ptr), value :: m
             character(c_char), intent(in) :: name(*)
         end subroutine
-        subroutine scalar_range_c(m,lo,hi) bind(c,name='fv_rc3c1_mapper_range')
+        subroutine scalar_range_c(m,lo,hi) bind(c,name='vtkDataSetMapper_SetScalarRange')
             import c_ptr,c_double
             type(c_ptr), value :: m
             real(c_double), value :: lo,hi
@@ -84,21 +84,21 @@ module vtkDataSetMapper_m
             import c_ptr
             type(c_ptr),value :: m,l
         end subroutine
-        subroutine map_scalars_c(m) bind(c,name='fv_rc3d8_mapper_map_scalars')
+        subroutine map_scalars_c(m) bind(c,name='vtkDataSetMapper_SetColorModeToMapScalars')
             import c_ptr
             type(c_ptr),value :: m
         end subroutine
-        function color_mode_c(m) bind(c,name='fv_rc3d8_mapper_color_mode') result(v)
+        function color_mode_c(m) bind(c,name='vtkDataSetMapper_GetColorMode') result(v)
             import c_ptr,c_int
             type(c_ptr),value :: m
             integer(c_int) :: v
         end function
-        function scalar_mode_c(m) bind(c,name='fv_rc3d8_mapper_scalar_mode') result(v)
+        function scalar_mode_c(m) bind(c,name='vtkDataSetMapper_GetScalarMode') result(v)
             import c_ptr,c_int
             type(c_ptr),value :: m
             integer(c_int) :: v
         end function
-        subroutine get_range_c(m,rng) bind(c,name='fv_rc3d8_mapper_range')
+        subroutine get_range_c(m,rng) bind(c,name='vtkDataSetMapper_GetScalarRange')
             import c_ptr,c_double
             type(c_ptr),value :: m
             real(c_double),intent(out) :: rng(2)

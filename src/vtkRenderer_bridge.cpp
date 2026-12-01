@@ -22,7 +22,7 @@ extern "C" __declspec(dllexport) void fv_renderer_reset_camera(void* r) {
 }
 
 extern "C" {
-__declspec(dllexport) void fv_rc3b7_renderer_background(void* r,double x,double y,double z) { if(r) static_cast<vtkRenderer*>(r)->SetBackground(x,y,z); }
+__declspec(dllexport) void vtkRenderer_SetBackground(void* r,double x,double y,double z) { if(r) static_cast<vtkRenderer*>(r)->SetBackground(x,y,z); }
 }
 
 extern "C" {

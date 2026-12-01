@@ -28,7 +28,7 @@
     integer :: choice, ios, n
     real(rp) :: xy(2,4)
     integer(vtk_id_kind) :: id
-    print *, 'RC3-C1: 1=temperature (100..350), 2=pressure (0..1)'
+    print *, '1=temperature (100..350), 2=pressure (0..1)'
     read(*,*,iostat=ios) choice
     if (ios /= 0) error stop 'Invalid input'
     if (choice < 1 .or. choice > 2) error stop 'Select 1 or 2'
@@ -62,9 +62,9 @@
     if (point_data%AddArray(temperature) < 0) error stop 'Temperature AddArray failed'
     if (point_data%AddArray(pressure) < 0) error stop 'Pressure AddArray failed'
     ! GetPointData returns an independent copy: commit the populated data to the grid.
-! RC3-C5: GetPointData() artık grid'in gerçek PointData nesnesine erişiyor.
+! GetPointData() accesses the dataset-owned point data object.
 ! call grid%ForVtkCopyPointData(point_data)
-    print *, 'RC3-C3: public vtkDoubleArray/vtkPointData arrays populated.' 
+    print *, 'public vtkDoubleArray/vtkPointData arrays populated.'
     call mapper%New()
     call mapper%SetInputData(grid)
     call mapper%ScalarVisibilityOn()
@@ -101,7 +101,7 @@
     call renderer%ResetCamera()
     call window%New()
     call window%SetSize(1000,750)
-    call window%SetWindowName('ForVtk RC3-C3 Standard Arrays Interactive Coloring')
+    call window%SetWindowName('ForVtk Standard Arrays Interactive Coloring')
     call window%SetOffScreenRendering(.false.)
     call window%AddRenderer(renderer)
     call interactor%New()

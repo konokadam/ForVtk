@@ -17,7 +17,7 @@ program example_array_metadata
  integer(id) :: tuples
  real(rp) :: bounds(2)
  logical :: ok
- print *, 'RC3-D16A VTU path (Enter for included sample):'
+ print *, 'VTU path (Enter for included sample):'
  read(*,'(A)',iostat=ios) filename
  if(ios/=0) error stop 'Could not read filename'
  if(len_trim(filename)==0) filename='examples/tutorials/data/unstructured_grid.vtu'
@@ -47,7 +47,7 @@ program example_array_metadata
   call show_meta(array,grid%GetNumberOfCells())
   call array%Delete()
  enddo
- print *, 'RC3-D16A ARRAY DISCOVERY PASS'
+ print *, 'Array discovery completed successfully.'
  call cd%Delete()
  call pd%Delete()
  call grid%Delete()

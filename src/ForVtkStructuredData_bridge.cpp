@@ -26,7 +26,7 @@ API int fv_struct_get_dimensions(void* p,int k,int* d){
     if(!p||!d)return 0;
     switch(k){
     case 1:static_cast<vtkImageData*>(p)->GetDimensions(d);return 1;
-    case 2:{auto* g=vtkRectilinearGrid::SafeDownCast(static_cast<vtkObjectBase*>(p));if(!g){std::fprintf(stderr,"FIX8G32U_NATIVE_RG_TYPE_MISMATCH\n");return 0;}g->GetDimensions(d);int e[6];g->GetExtent(e);std::fprintf(stderr,"FIX8G32U_NATIVE_RG_DIMS %d %d %d EXTENT %d %d %d %d %d %d POINTS %lld CELLS %lld\n",d[0],d[1],d[2],e[0],e[1],e[2],e[3],e[4],e[5],static_cast<long long>(g->GetNumberOfPoints()),static_cast<long long>(g->GetNumberOfCells()));std::fflush(stderr);return 1;}
+    case 2:{auto* g=vtkRectilinearGrid::SafeDownCast(static_cast<vtkObjectBase*>(p));if(!g){std::fprintf(stderr,"Rectilinear grid_TYPE_MISMATCH\n");return 0;}g->GetDimensions(d);int e[6];g->GetExtent(e);std::fprintf(stderr,"Rectilinear grid_DIMS %d %d %d EXTENT %d %d %d %d %d %d POINTS %lld CELLS %lld\n",d[0],d[1],d[2],e[0],e[1],e[2],e[3],e[4],e[5],static_cast<long long>(g->GetNumberOfPoints()),static_cast<long long>(g->GetNumberOfCells()));std::fflush(stderr);return 1;}
     case 3:static_cast<vtkStructuredGrid*>(p)->GetDimensions(d);return 1;
     default:return 0;
     }
@@ -82,8 +82,8 @@ API void* fv_struct_getpoints(void* p, int k)
     return copy;
 }
 
-// RC3-A6: vtkDataSet::GetPoint for all three structured dataset kinds.
-API int fv_rc3a6_struct_get_point(void* p, int kind, long long index, double* xyz)
+// vtkDataSet::GetPoint for all three structured dataset kinds.
+API int ForVtkStructuredData_GetPoint(void* p, int kind, long long index, double* xyz)
 {
     if (!p || !xyz || index < 0) return 0;
     auto* data = ds(p, kind);

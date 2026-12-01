@@ -34,5 +34,5 @@ program test_defined_assignment
     if (any(abs(xyz - [4.0_c_double, 5.0_c_double, 6.0_c_double]) > 1.0e-12_c_double)) error stop 17
     call copied%Delete()
 
-    print '(A)', 'RC4_DEFINED_ASSIGNMENT_PASS'
+    print '(A)', 'DEFINED_ASSIGNMENT_PASS'
 end program test_defined_assignment

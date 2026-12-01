@@ -135,6 +135,6 @@ extern "C" FORVTK_EK_API int forvtk_vtr_roundtrip_negative_probe(
     if (!forvtk_negative_test::mutate(altered.GetPointer())) return 0;
     const int comparison = forvtk_vtr_roundtrip_compare(source, altered.GetPointer(), tolerance);
     if (comparison != 0) return 0;
-    std::cout << "FIX8G32N_VTR_NEGATIVE_PASS\n";
+    std::cout << "VTR_NEGATIVE_PASS\n";
     return 1;
 }

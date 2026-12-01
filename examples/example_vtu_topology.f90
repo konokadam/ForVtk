@@ -14,7 +14,7 @@ program example_vtu_topology
 
     implicit none
 
-    character(*), parameter :: fileName = 'rc3a4_fixture.vtu'
+    character(*), parameter :: fileName = 'triangle_topology.vtu'
 
     type(vtkPoints) :: sourcePoints
     type(vtkUnstructuredGrid) :: sourceGrid, loadedGrid
@@ -36,19 +36,19 @@ program example_vtu_topology
     call sourcePoints%New()
 
     index = sourcePoints%InsertNextPoint([0.0_rp, 0.0_rp, 0.0_rp])
-    if (index /= 0_id) error stop 'RC3-A4: first point'
+    if (index /= 0_id) error stop 'first point'
 
     index = sourcePoints%InsertNextPoint([1.0_rp, 0.0_rp, 0.0_rp])
-    if (index /= 1_id) error stop 'RC3-A4: second point'
+    if (index /= 1_id) error stop 'second point'
 
     index = sourcePoints%InsertNextPoint([0.0_rp, 1.0_rp, 0.0_rp])
-    if (index /= 2_id) error stop 'RC3-A4: third point'
+    if (index /= 2_id) error stop 'third point'
 
     call sourceGrid%New()
     call sourceGrid%SetPoints(sourcePoints)
 
     index = sourceGrid%ForVtkInsertNextTriangle(0_id, 1_id, 2_id)
-    if (index /= 0_id) error stop 'RC3-A4: triangle'
+    if (index /= 0_id) error stop 'triangle'
 
     call sourceTemperature%New()
     call sourceTemperature%SetName('Temperature')
@@ -73,14 +73,14 @@ program example_vtu_topology
 
     call sourcePointData%New()
     call sourcePointData%SetScalars(sourceTemperature, ok)
-    if (.not. ok) error stop 'RC3-A4: point scalars'
+    if (.not. ok) error stop 'point scalars'
 
     arrayIndex = sourcePointData%AddArray(sourceVelocity)
-    if (arrayIndex < 0) error stop 'RC3-A4: velocity array'
+    if (arrayIndex < 0) error stop 'velocity array'
 
     call sourceCellData%New()
     call sourceCellData%SetScalars(sourcePressure, ok)
-    if (.not. ok) error stop 'RC3-A4: cell scalars'
+    if (.not. ok) error stop 'cell scalars'
 
     call sourceGrid%ForVtkCopyPointData(sourcePointData)
     call sourceGrid%ForVtkCopyCellData(sourceCellData)
@@ -88,29 +88,29 @@ program example_vtu_topology
     call writer%New()
     call writer%SetFileName(fileName)
     call writer%SetInputData(sourceGrid)
-    if (writer%Write() /= 1) error stop 'RC3-A4: write fixture'
+    if (writer%Write() /= 1) error stop 'write fixture'
 
     ! Read the file back; extract ordinary Fortran arrays.
     call reader%New()
     call reader%SetFileName(fileName)
     call reader%Update(ok)
-    if (.not. ok) error stop 'RC3-A4: read fixture'
+    if (.not. ok) error stop 'read fixture'
 
     call reader%GetOutput(loadedGrid)
     call GetPointsArray(loadedGrid, coordinates)
 
     if (size(coordinates, 1) /= 3 .or. size(coordinates, 2) /= 3) &
-        error stop 'RC3-A4: coordinates shape'
+        error stop 'coordinates shape'
 
     if (any(abs(coordinates(:, 2) - [1.0_rp, 0.0_rp, 0.0_rp]) > 1.0e-6_rp)) &
-        error stop 'RC3-A4: coordinates values'
+        error stop 'coordinates values'
 
     print *, 'PASS VTU geometry extraction into real(rp) array'
 
     call GetUnstructuredGridTopology(loadedGrid, offsets, connectivity, cellTypes)
-    if (any(offsets /= [0_id, 3_id])) error stop 'RC3-A4: offsets'
-    if (any(connectivity /= [0_id, 1_id, 2_id])) error stop 'RC3-A4: connectivity'
-    if (any(cellTypes /= [5])) error stop 'RC3-A4: cell type'
+    if (any(offsets /= [0_id, 3_id])) error stop 'offsets'
+    if (any(connectivity /= [0_id, 1_id, 2_id])) error stop 'connectivity'
+    if (any(cellTypes /= [5])) error stop 'cell type'
     print *, 'PASS VTU topology extraction (triangle)'
 
 
@@ -126,23 +126,23 @@ program example_vtu_topology
     call GetScalarArray(pressureArray, pressure)
 
     if (size(temperature) /= 3 .or. size(pressure) /= 1) &
-        error stop 'RC3-A4: scalar shapes'
+        error stop 'scalar shapes'
 
     if (any(abs(temperature - [100.0_rp, 200.0_rp, 300.0_rp]) > 1.0e-6_rp)) &
-        error stop 'RC3-A4: temperature values'
+        error stop 'temperature values'
 
     if (abs(pressure(1) - 1500.0_rp) > 1.0e-6_rp) &
-        error stop 'RC3-A4: pressure value'
+        error stop 'pressure value'
 
     print *, 'PASS VTU PointData/CellData scalar extraction'
 
     if (size(velocity, 1) /= 3 .or. size(velocity, 2) /= 3) &
-        error stop 'RC3-A4: velocity shape'
+        error stop 'velocity shape'
 
     if (any(abs(velocity(:, 3) - [7.0_rp, 8.0_rp, 9.0_rp]) > 1.0e-6_rp)) &
-        error stop 'RC3-A4: velocity values'
+        error stop 'velocity values'
 
     print *, 'PASS VTU vector extraction into real(rp) matrix'
-    print *, 'RC3-A4 VTU TOPOLOGY PASS (4/4)'
+    print *, 'VTU topology checks completed successfully.'
 
 end program example_vtu_topology

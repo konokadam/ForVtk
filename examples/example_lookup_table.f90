@@ -17,30 +17,30 @@ program example_lookup_table
     call lut%SetTableValue(0,1._rp,0._rp,0._rp,1._rp)
     call lut%SetTableValue(1,0._rp,0._rp,1._rp,0.5_rp)
     call lut%GetRange(range)
-    if(any(abs(range-[10._rp,30._rp])>tol)) error stop 'RC3-D9 range'
+    if(any(abs(range-[10._rp,30._rp])>tol)) error stop 'range'
     call lut%GetTableValue(0,rgba)
     if(any(abs(rgba-[1._rp,0._rp,0._rp,1._rp])>tol)) &
-        error stop 'RC3-D9 first table entry'
+        error stop 'first table entry'
     call lut%GetTableValue(1,rgba)
     if(any(abs(rgba(1:3)-[0._rp,0._rp,1._rp])>tol) .or. &
        abs(rgba(4)-0.5_rp)>alpha_tol) &
-        error stop 'RC3-D9 second table entry'
+        error stop 'second table entry'
     call lut%GetColor(10._rp,rgb)
-    if(any(abs(rgb-[1._rp,0._rp,0._rp])>tol)) error stop 'RC3-D9 lower color'
+    if(any(abs(rgb-[1._rp,0._rp,0._rp])>tol)) error stop 'lower color'
     call lut%GetColor(30._rp,rgb)
-    if(any(abs(rgb-[0._rp,0._rp,1._rp])>tol)) error stop 'RC3-D9 upper color'
+    if(any(abs(rgb-[0._rp,0._rp,1._rp])>tol)) error stop 'upper color'
     call lut%GetColor(0._rp,rgb)
-    if(any(abs(rgb-[1._rp,0._rp,0._rp])>tol)) error stop 'RC3-D9 below range'
+    if(any(abs(rgb-[1._rp,0._rp,0._rp])>tol)) error stop 'below range'
     call lut%GetColor(40._rp,rgb)
-    if(any(abs(rgb-[0._rp,0._rp,1._rp])>tol)) error stop 'RC3-D9 above range'
-    if(abs(lut%GetOpacity(10._rp)-1._rp)>tol) error stop 'RC3-D9 lower opacity'
-    if(abs(lut%GetOpacity(30._rp)-0.5_rp)>alpha_tol) error stop 'RC3-D9 upper opacity'
+    if(any(abs(rgb-[0._rp,0._rp,1._rp])>tol)) error stop 'above range'
+    if(abs(lut%GetOpacity(10._rp)-1._rp)>tol) error stop 'lower opacity'
+    if(abs(lut%GetOpacity(30._rp)-0.5_rp)>alpha_tol) error stop 'upper opacity'
     call mapper%New()
     call mapper%SetLookupTable(lut)
     call mapper%SetScalarRange(10._rp,30._rp)
     call mapper%SetScalarModeToUsePointFieldData()
     call mapper%SetColorModeToMapScalars()
-    print *, 'RC3-D9 LUT RGBA AND MAPPER LINK PASS'
+    print *, 'Lookup table and mapper checks completed successfully.'
     call mapper%Delete()
     call lut%Delete()
 end program

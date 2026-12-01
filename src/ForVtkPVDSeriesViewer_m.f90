@@ -105,7 +105,7 @@ contains
        write(message,'(a,i0)') 'Referenced VTU missing at step ',i
        return
      endif
-     ! Stage14K12 reader preflight: verify every referenced VTU.
+     ! reader preflight: verify every referenced VTU.
      call check_reader%New()
      call check_reader%SetFileName(trim(path))
      call check_reader%Update(read_ok)
@@ -128,7 +128,7 @@ contains
        call check_reader%Delete()
        return
      endif
-      ! Stage14K13: validate the selected numeric scalar at every time step.
+      ! validate the selected numeric scalar at every time step.
       ! GetArray is a native-style OOP wrapper; no new procedural API.
       if(trim(self%association)=='PointData') then
         call check_grid%GetPointData(check_pd)
@@ -226,7 +226,8 @@ contains
  integer :: i,ierr,u,slash,stat
  logical :: ok,exists
  interface
-   function enable_series(iren,mapper,bar,manifest_path,association,array_name) bind(c,name='fv_stage14k7_enable_scalar_series') result(status)
+   function enable_series(iren,mapper,bar,manifest_path,association,array_name) &
+      bind(c,name='ForVtkPVDSeriesViewer_EnableScalarSeries') result(status)
      import c_ptr,c_int,c_char
      type(c_ptr),value :: iren,mapper,bar
      character(c_char),intent(in) :: association(*),array_name(*)
@@ -239,23 +240,23 @@ contains
  if(trim(association)/='PointData'.and.trim(association)/='CellData') error stop 'INVALID ASSOCIATION'
  pvd=pvd_arg
  call ForVtkPVDRead(trim(pvd),entries,ierr)
- if(ierr/=0.or.size(entries)<2) error stop 'STAGE14K7 PVD READ / AT LEAST TWO ENTRIES REQUIRED'
+ if(ierr/=0.or.size(entries)<2) error stop 'PVD PVD READ / AT LEAST TWO ENTRIES REQUIRED'
  slash=max(index(trim(pvd),'/',back=.true.),index(trim(pvd),achar(92),back=.true.))
  folder=''
  if(slash>0) folder=pvd(:slash)
- manifest='stage14k7_series_manifest.tsv'
+ manifest='pvd_series_manifest.tsv'
  open(newunit=u,file=trim(manifest),status='replace',action='write',iostat=ierr)
- if(ierr/=0) error stop 'STAGE14K7 MANIFEST OPEN FAILED'
+ if(ierr/=0) error stop 'PVD MANIFEST OPEN FAILED'
  do i=1,size(entries)
-   if(entries(i)%part/=0) error stop 'STAGE14K7 SUPPORTS SINGLE PART PER TIME STEP'
+   if(entries(i)%part/=0) error stop 'PVD SUPPORTS SINGLE PART PER TIME STEP'
    filepath=trim(entries(i)%file)
    if(index(filepath,':')==0.and.filepath(1:1)/='/'.and.filepath(1:1)/=achar(92)) &
        filepath=trim(folder)//trim(filepath)
    inquire(file=trim(filepath),exist=exists)
-   if(.not.exists) error stop 'STAGE14K7 REFERENCED VTU MISSING'
+   if(.not.exists) error stop 'PVD REFERENCED VTU MISSING'
    write(timebuf,'(es24.16e3)') entries(i)%timestep
    write(u,'(a)',iostat=ierr) trim(adjustl(timebuf))//achar(9)//trim(filepath)
-   if(ierr/=0) error stop 'STAGE14K7 MANIFEST WRITE FAILED'
+   if(ierr/=0) error stop 'PVD MANIFEST WRITE FAILED'
  enddo
  close(u)
  call reader%New()
@@ -264,13 +265,13 @@ contains
      filepath=trim(folder)//trim(filepath)
  call reader%SetFileName(trim(filepath))
  call reader%Update(ok)
- if(.not.ok) error stop 'STAGE14K7 FIRST VTU READ FAILED'
+ if(.not.ok) error stop 'PVD FIRST VTU READ FAILED'
  call reader%GetOutput(grid)
- if(grid%GetNumberOfPoints()<=0_int64) error stop 'STAGE14K7 EMPTY VTU'
+ if(grid%GetNumberOfPoints()<=0_int64) error stop 'PVD EMPTY VTU'
  call mapper%New()
  call mapper%SetInputData(grid)
  call mapper%ScalarVisibilityOn()
- ! ForVtk Stage14K7 helper configures selected association and global range in C++.
+ ! ForVtk helper configures selected association and global range in C++.
  call lut%New()
  call lut%SetRange(0.0d0,1.0d0)
  call lut%Build()
@@ -296,8 +297,8 @@ contains
  stat=enable_series(interactor%GetInternalHandle(),mapper%GetInternalHandle(), &
       bar%GetInternalHandle(),trim(manifest)//c_null_char, &
       trim(association)//c_null_char,trim(array_name)//c_null_char)
- if(stat/=1) error stop 'STAGE14K7 SERIES INSTALL FAILED'
- print '(a,i0)', 'STAGE14K7 SERIES COUNT=',size(entries)
+ if(stat/=1) error stop 'PVD SERIES INSTALL FAILED'
+ print '(a,i0)', 'SERIES COUNT=',size(entries)
  print '(a)', 'Left/Right: previous/next; Home/End: first/last; close window to exit.'
  call interactor%Initialize()
  call window%Render()
@@ -310,6 +311,6 @@ contains
  call mapper%Delete()
  call lut%Delete()
  call reader%Delete()
- print '(a)', 'STAGE14K7 PVD SERIES GUI COMPLETED'
+ print '(a)', 'PVD SERIES GUI COMPLETED'
  end subroutine run_series_internal
 end module ForVtkPVDSeriesViewer_m

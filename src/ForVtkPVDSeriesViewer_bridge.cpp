@@ -74,7 +74,6 @@
 
 #define API __declspec(dllexport)
 
-// BEGIN inlined: #include "stage14k3_pvd_hotkeys_bridge.inc"
 // ForVtk-specific convenience bridge: PVD step switching, not a native VTK API.
 #include <vtkRenderWindowInteractor.h>
 #include <vtkRenderWindow.h>
@@ -96,7 +95,7 @@ struct ForVtkPVDHotkeyState {
     int step = 0;
     vtkSmartPointer<vtkTextActor> timeLabel;
 };
-extern "C" API int fv_stage14k3_enable_pvd_hotkeys(void* i, void* m, const char* f0, const char* f1) {
+extern "C" API int ForVtkPVDSeriesViewer_EnablePVDHotkeys(void* i, void* m, const char* f0, const char* f1) {
     if (!i || !m || !f0 || !f1) return 0;
     auto* iren = static_cast<vtkRenderWindowInteractor*>(i);
     if (!iren->GetRenderWindow()) return 0;
@@ -144,16 +143,14 @@ extern "C" API int fv_stage14k3_enable_pvd_hotkeys(void* i, void* m, const char*
         s->mapper->Modified();
         s->timeLabel->SetInput(next == 0 ? "Time = 0.0  (step 1/2)" : "Time = 1.0  (step 2/2)");
         if (iren->GetRenderWindow()) iren->GetRenderWindow()->Render();
-        std::cout << "STAGE14K3 STEP=" << (next+1) << " TIME=" << next << std::endl;
+        std::cout << "PVD STEP=" << (next+1) << " TIME=" << next << std::endl;
     });
     iren->AddObserver(vtkCommand::KeyPressEvent, cb);
     cb->Delete();
-    std::cout << "STAGE14K3 STEP=1 TIME=0" << std::endl;
+    std::cout << "PVD STEP=1 TIME=0" << std::endl;
     return 1;
 }
-// END inlined: src/stage14k3_pvd_hotkeys_bridge.inc
 
-// BEGIN inlined: #include "stage14k5_pvd_series_bridge.inc"
 // ForVtk-specific helper (not native VTK API): arbitrary-length PVD time navigation.
 #include <vtkRenderWindowInteractor.h>
 #include <vtkRenderWindow.h>
@@ -191,10 +188,10 @@ static void fv_k5_show(ForVtkPVDSeriesState* s, vtkRenderWindowInteractor* iren)
           << "  (step " << (s->step+1) << "/" << s->grids.size() << ")";
     s->label->SetInput(title.str().c_str());
     if (iren->GetRenderWindow()) iren->GetRenderWindow()->Render();
-    std::cout << "STAGE14K5 STEP=" << (s->step+1) << " TIME="
+    std::cout << "PVD STEP=" << (s->step+1) << " TIME="
               << std::setprecision(12) << s->times[s->step] << std::endl;
 }
-extern "C" API int fv_stage14k5_enable_pvd_series(void* i, void* m, const char* manifest) {
+extern "C" API int ForVtkPVDSeriesViewer_EnablePVDSeries(void* i, void* m, const char* manifest) {
     if (!i || !m || !manifest) return 0;
     auto* iren = static_cast<vtkRenderWindowInteractor*>(i);
     auto* win = iren->GetRenderWindow();
@@ -253,9 +250,7 @@ extern "C" API int fv_stage14k5_enable_pvd_series(void* i, void* m, const char* 
     fv_k5_show(raw,iren);
     return 1;
 }
-// END inlined: src/stage14k5_pvd_series_bridge.inc
 
-// BEGIN inlined: #include "stage14k7_pvd_scalar_bridge.inc"
 // ForVtk-specific helper (not native VTK API): arbitrary-length PVD time navigation.
 #include <vtkRenderWindowInteractor.h>
 #include <vtkRenderWindow.h>
@@ -300,10 +295,10 @@ static void fv_k7_show(ForVtkPVDScalarState* s, vtkRenderWindowInteractor* iren)
           << "  (step " << (s->step+1) << "/" << s->grids.size() << ")";
     s->label->SetInput(title.str().c_str());
     if (iren->GetRenderWindow()) iren->GetRenderWindow()->Render();
-    std::cout << "STAGE14K7 STEP=" << (s->step+1) << " TIME="
+    std::cout << "PVD STEP=" << (s->step+1) << " TIME="
               << std::setprecision(12) << s->times[s->step] << std::endl;
 }
-extern "C" API int fv_stage14k7_enable_scalar_series(void* i, void* m, void* bar_ptr, const char* manifest, const char* assoc, const char* array_name) {
+extern "C" API int ForVtkPVDSeriesViewer_EnableScalarSeries(void* i, void* m, void* bar_ptr, const char* manifest, const char* assoc, const char* array_name) {
     if (!i || !m || !bar_ptr || !manifest || !assoc || !array_name) return 0;
     const std::string association(assoc), selected(array_name);
     if (association != "PointData" && association != "CellData") return 0;
@@ -334,7 +329,7 @@ extern "C" API int fv_stage14k7_enable_scalar_series(void* i, void* m, void* bar
         grid->ShallowCopy(reader->GetOutput());
         vtkDataArray* array = association=="PointData" ? grid->GetPointData()->GetArray(selected.c_str()) : grid->GetCellData()->GetArray(selected.c_str());
         if (!array || array->GetNumberOfComponents()!=1 || array->GetNumberOfTuples()==0) {
-            std::cerr << "STAGE14K7 ERROR: missing or non-scalar array " << selected << " in " << line.substr(tab+1) << std::endl;
+            std::cerr << "PVD ERROR: missing or non-scalar array " << selected << " in " << line.substr(tab+1) << std::endl;
             return 0;
         }
         double range[2]; array->GetRange(range);
@@ -357,7 +352,7 @@ extern "C" API int fv_stage14k7_enable_scalar_series(void* i, void* m, void* bar
     mapper->SetLookupTable(lut);
     bar->SetLookupTable(lut);
     bar->SetTitle(selected.c_str());
-    std::cout << "STAGE14K7 ARRAY=" << selected << " ASSOCIATION=" << association
+    std::cout << "PVD ARRAY=" << selected << " ASSOCIATION=" << association
               << " GLOBAL_RANGE=" << globalMin << "," << globalMax << std::endl;
     state->label=vtkSmartPointer<vtkTextActor>::New();
     state->label->GetPositionCoordinate()->SetCoordinateSystemToNormalizedViewport();
@@ -390,4 +385,3 @@ extern "C" API int fv_stage14k7_enable_scalar_series(void* i, void* m, void* bar
     fv_k7_show(raw,iren);
     return 1;
 }
-// END inlined: src/stage14k7_pvd_scalar_bridge.inc

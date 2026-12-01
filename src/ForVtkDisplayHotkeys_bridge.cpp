@@ -35,7 +35,6 @@
 
 #define API __declspec(dllexport)
 
-// BEGIN inlined: #include "rc3b6_hotkeys_bridge.inc"
 #include <vtkActor.h>
 #include <vtkProperty.h>
 #include <vtkRenderWindow.h>
@@ -95,7 +94,7 @@ extern "C" __declspec(dllexport) int fv_enable_display_hotkeys(void* interactorP
         const char* mode_name = (key == "1") ? "Surface" :
                                 (key == "2") ? "Wireframe" :
                                 (key == "3") ? "Surface+Edges" : "Points";
-        std::cout << "RC3-B8 HOTKEY: " << key << " -> " << mode_name << std::endl;
+        std::cout << "Display HOTKEY: " << key << " -> " << mode_name << std::endl;
         if (interactor->GetRenderWindow()) interactor->GetRenderWindow()->Render();
     });
     // Install before event dispatch. Interactor retains its own reference.
@@ -106,4 +105,3 @@ extern "C" __declspec(dllexport) int fv_enable_display_hotkeys(void* interactorP
     callback->Delete();
     return 1;
 }
-// END inlined: src/rc3b6_hotkeys_bridge.inc

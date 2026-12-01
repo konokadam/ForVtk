@@ -1,5 +1,5 @@
 // ForVtk-specific visual-options convenience bridge; not native VTK API.
-// Stage8 independent ForVtk-specific multi-contour bridge.
+// independent ForVtk-specific multi-contour bridge.
 // ForVtk-specific convenience bridge (not a native VTK API): unified structured visualization.
 #include <vtkDataSet.h>
 #include <vtkDataObject.h>
@@ -81,9 +81,9 @@ extern "C" int ForVtk_render_structured_contour_visual(const char* path,int fmt,
    geometryProperty->EdgeVisibilityOn();
    geometryProperty->SetEdgeColor(0.18,0.18,0.18);
    geometryProperty->SetLineWidth(1.0);
-   std::puts("STAGE9 FIX4 geometry_edges=on edge_rgb=0.18,0.18,0.18 edge_width=1");
+   std::puts("geometry_edges=on edge_rgb=0.18,0.18,0.18 edge_width=1");
   }
-  // STAGE10_FIX3_CONTOUR_VIEW: ForVtk-only display convenience, not a native VTK API.
+  // ForVtk-only display convenience, not a native VTK API.
   // 4: hide opaque geometry, 5: translucent geometry, 6: contour wireframe.
   if(display==4 || display==6)geometryActor->SetVisibility(false);
   if(display==5){
@@ -110,10 +110,10 @@ extern "C" int ForVtk_render_structured_contour_visual(const char* path,int fmt,
    contourMapper->SetInputConnection(contour->GetOutputPort());contourMapper->ScalarVisibilityOff();
    contourActor->SetMapper(contourMapper);contourActor->GetProperty()->SetLineWidth(line_width);
    contourActor->GetProperty()->SetColor(rgb[0],rgb[1],rgb[2]);
-   // STAGE10_FIX3_CONTOUR_VIEW: 3D vtkContourFilter outputs isosurfaces, not lines.
+   // 3D vtkContourFilter outputs isosurfaces, not lines.
    contourActor->GetProperty()->SetRepresentationToSurface();
    if(display==6)contourActor->GetProperty()->SetRepresentationToWireframe();
-   std::printf("STAGE10 CONTOUR_VIEW mode=%d output_polys=%lld output_lines=%lld geometry_visible=%d\n",display,
+   std::printf("Contour CONTOUR_VIEW mode=%d output_polys=%lld output_lines=%lld geometry_visible=%d\n",display,
     static_cast<long long>(output->GetNumberOfPolys()),static_cast<long long>(output->GetNumberOfLines()),
     geometryActor->GetVisibility());
    std::printf("MULTICONTOUR association=%d index=%d name=%s levels=%d points=%lld cells=%lld\n",contour_assoc,contour_index,arr->GetName(),nlevels,*contour_points,*contour_cells);
@@ -126,25 +126,25 @@ extern "C" int ForVtk_render_structured_contour_visual(const char* path,int fmt,
    if(color_assoc && scalarbar_visible)renderer->AddViewProp(bar);
    if(contour_on && contour_visible)renderer->AddActor(contourActor);
    renderer->SetBackground(0.13,0.17,0.23);renderer->ResetCamera();
-   vtkNew<vtkRenderWindow> window;window->AddRenderer(renderer);window->SetSize(900,650);window->SetWindowName("ForVtk RC3-D20O contour visual options viewer");
+   vtkNew<vtkRenderWindow> window;window->AddRenderer(renderer);window->SetSize(900,650);window->SetWindowName("ForVtk contour visual options viewer");
    vtkNew<vtkRenderWindowInteractor> interactor;interactor->SetRenderWindow(window);
-   // ForVtk-specific GUI startup: follow the verified Stage6 VTK sequence.
+   // ForVtk-specific GUI startup: follow the VTK initialization sequence.
    // Avoid treating GetGenericWindowId()==nullptr as proof of a missing window.
-   std::printf("RC3-D20O STAGE9 WINDOW CLASS %s\n",window->GetClassName());
+   std::printf("Contour viewer WINDOW CLASS %s\n",window->GetClassName());
     // ForVtk-specific: refuse GUI PASS when native OpenGL window factory is unavailable.
     if(!window->IsA("vtkWin32OpenGLRenderWindow")) {
-     std::puts("RC3-D20O STAGE9 GUI FAIL: native Win32 OpenGL window not created");
+     std::puts("GUI FAIL: native Win32 OpenGL window not created");
      std::fflush(stdout);
      return 0;
     }
-   std::printf("RC3-D20O STAGE9 INTERACTOR CLASS %s\n",interactor->GetClassName());
+   std::printf("Contour viewer INTERACTOR CLASS %s\n",interactor->GetClassName());
    std::fflush(stdout);
    window->Render();
    interactor->Initialize();
-   std::puts("RC3-D20O STAGE9 ENTERING INTERACTOR; check window visually");
+   std::puts("ENTERING INTERACTOR; check window visually");
    std::fflush(stdout);
    interactor->Start();
-   std::puts("RC3-D20O STAGE9 INTERACTOR RETURNED; verify window appeared before marking GUI PASS");
+   std::puts("INTERACTOR RETURNED; verify window appeared before marking GUI PASS");
    std::fflush(stdout);
    return 1;
   }
@@ -153,7 +153,7 @@ extern "C" int ForVtk_render_structured_contour_visual(const char* path,int fmt,
 }
 
 
-// STAGE11_AUTO_LEVELS: ForVtk-specific metadata helper, not a native VTK API.
+// ForVtk-specific metadata helper, not a native VTK API.
 // Enumerate scalar arrays with original 0-based indices; report numeric ranges.
 extern "C" int ForVtk_structured_scalar_metadata(const char* path,int fmt,int assoc,int index,
  double* lo,double* hi) noexcept {
@@ -166,10 +166,10 @@ extern "C" int ForVtk_structured_scalar_metadata(const char* path,int fmt,int as
    case 3:{vtkNew<vtkXMLStructuredGridReader> r;if(!r->CanReadFile(path))return 0;r->SetFileName(path);r->Update();data=r->GetOutput();break;}
   }
   if(!data||data->GetNumberOfPoints()==0)return 0;
-  std::printf("STAGE11 DATASET points=%lld cells=%lld\n",(long long)data->GetNumberOfPoints(),(long long)data->GetNumberOfCells());
+  std::printf("Structured metadata DATASET points=%lld cells=%lld\n",(long long)data->GetNumberOfPoints(),(long long)data->GetNumberOfCells());
   for(int a=1;a<=2;++a){
    vtkDataSetAttributes* attrs=a==1?static_cast<vtkDataSetAttributes*>(data->GetPointData()):static_cast<vtkDataSetAttributes*>(data->GetCellData());
-   std::printf("STAGE11 %s arrays=%d\n",a==1?"PointData":"CellData",attrs?attrs->GetNumberOfArrays():0);
+   std::printf("Structured metadata %s arrays=%d\n",a==1?"PointData":"CellData",attrs?attrs->GetNumberOfArrays():0);
    if(!attrs)continue;
    for(int i=0;i<attrs->GetNumberOfArrays();++i){
     vtkDataArray* arr=attrs->GetArray(i);
@@ -180,11 +180,11 @@ extern "C" int ForVtk_structured_scalar_metadata(const char* path,int fmt,int as
    }
   }
   vtkDataArray* arr=selected_array(data,assoc,index);
-  if(!arr){std::puts("STAGE11 INVALID SCALAR SELECTION");return 0;}
+  if(!arr){std::puts("INVALID SCALAR SELECTION");return 0;}
   double range[2];arr->GetRange(range,0);
-  if(!(range[1]>range[0])){std::puts("STAGE11 CONSTANT SCALAR RANGE; contour unavailable");return 0;}
+  if(!(range[1]>range[0])){std::puts("CONSTANT SCALAR RANGE; contour unavailable");return 0;}
   *lo=range[0];*hi=range[1];
-  std::printf("STAGE11 SELECTED association=%d index=%d name=%s range=%.17g..%.17g\n",assoc,index,arr->GetName(),*lo,*hi);
+  std::printf("Structured metadata SELECTED association=%d index=%d name=%s range=%.17g..%.17g\n",assoc,index,arr->GetName(),*lo,*hi);
   std::fflush(stdout);
   return 1;
  }catch(...){return 0;}

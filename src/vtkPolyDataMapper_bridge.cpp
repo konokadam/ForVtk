@@ -1,4 +1,4 @@
-// Stage14K20DW: vtkPolyDataMapper bridge. The producer argument is a
+// vtkPolyDataMapper bridge. The producer argument is a
 // vtkContourFilter, and its output port is passed to SetInputConnection.
 #include <vtkPolyDataMapper.h>
 #include <vtkContourFilter.h>

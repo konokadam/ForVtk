@@ -46,7 +46,7 @@ program example_interactive_hotkeys
     call renderer%ResetCamera()
 call window%New()
     call window%SetSize(1000,750)
-    call window%SetWindowName("ForVtk RC3-B7 Window")
+    call window%SetWindowName("ForVtk Window")
 call window%SetOffScreenRendering(.false.)
 call window%AddRenderer(renderer)
     call interactor%New()
@@ -56,10 +56,10 @@ call window%AddRenderer(renderer)
     print *, 'Press 1=Surface, 2=Wireframe, 3=Surface+Edges, 4=Points; close window to exit.'
     flush(6)
     call interactor%Initialize()
-    print *, 'RC3-B6 CAMERA RESET / INITIALIZED; BEGIN RENDER'
+    print *, 'CAMERA RESET / INITIALIZED; BEGIN RENDER'
     flush(6)
     call window%Render()
-    print *, 'RC3-B6 INITIAL RENDER RETURNED'
+    print *, 'INITIAL RENDER RETURNED'
     flush(6)
     call interactor%Start()
     call interactor%Delete()
@@ -70,7 +70,7 @@ call window%AddRenderer(renderer)
     call mapper%Delete()
     call grid%Delete()
     call points%Delete()
-    print *, 'RC3-B6 INTERACTIVE HOTKEY WINDOW CLOSED'
+    print *, 'INTERACTIVE HOTKEY WINDOW CLOSED'
 contains
     subroutine apply_mode(p, m)
         type(vtkProperty), intent(inout) :: p

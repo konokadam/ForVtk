@@ -29,7 +29,7 @@ program example_mixed_vtu_topology
     call points%New()
     do i = 0, nPoints - 1
         inserted = points%InsertNextPoint([real(i, rp), real(mod(i, 4), rp), 0.0_rp])
-        if (inserted /= int(i, id)) error stop 'RC3-A5: point insertion'
+        if (inserted /= int(i, id)) error stop 'point insertion'
     end do
 
     call sourceGrid%New()
@@ -39,41 +39,41 @@ program example_mixed_vtu_topology
         first = int(expectedOffsets(i - 1)) + 1
         last = int(expectedOffsets(i))
         inserted = sourceGrid%InsertNextCell(expectedTypes(i), expectedConnectivity(first:last))
-        if (inserted /= int(i - 1, id)) error stop 'RC3-A5: cell insertion'
+        if (inserted /= int(i - 1, id)) error stop 'cell insertion'
     end do
 
     call writer%New()
-    call writer%SetFileName('rc3a5_mixed_fixture.vtu')
+    call writer%SetFileName('mixed_topology.vtu')
     call writer%SetInputData(sourceGrid)
-    if (writer%Write() /= 1) error stop 'RC3-A5: fixture write'
+    if (writer%Write() /= 1) error stop 'fixture write'
 
     call reader%New()
-    call reader%SetFileName('rc3a5_mixed_fixture.vtu')
+    call reader%SetFileName('mixed_topology.vtu')
     call reader%Update(ok)
-    if (.not. ok) error stop 'RC3-A5: fixture read'
+    if (.not. ok) error stop 'fixture read'
     call reader%GetOutput(loadedGrid)
 
     call GetPointsArray(loadedGrid, xyz)
     if (size(xyz, 1) /= 3 .or. size(xyz, 2) /= nPoints) &
-        error stop 'RC3-A5: geometry shape'
+        error stop 'geometry shape'
     do i = 1, nPoints
         if (abs(xyz(1, i) - real(i - 1, rp)) > 1.0e-8_rp) &
-            error stop 'RC3-A5: geometry values'
+            error stop 'geometry values'
     end do
     print *, 'PASS mixed VTU geometry (21 points)'
 
     call GetUnstructuredGridTopology(loadedGrid, offsets, connectivity, cellTypes)
-    if (size(offsets) /= nCells + 1) error stop 'RC3-A5: offset size'
-    if (any(offsets /= expectedOffsets)) error stop 'RC3-A5: offsets'
+    if (size(offsets) /= nCells + 1) error stop 'offset size'
+    if (any(offsets /= expectedOffsets)) error stop 'offsets'
     print *, 'PASS mixed VTU offsets'
 
-    if (size(connectivity) /= nPoints) error stop 'RC3-A5: connectivity size'
-    if (any(connectivity /= expectedConnectivity)) error stop 'RC3-A5: connectivity'
+    if (size(connectivity) /= nPoints) error stop 'connectivity size'
+    if (any(connectivity /= expectedConnectivity)) error stop 'connectivity'
     print *, 'PASS mixed VTU connectivity'
 
-    if (size(cellTypes) /= nCells) error stop 'RC3-A5: cell type size'
-    if (any(cellTypes /= expectedTypes)) error stop 'RC3-A5: cell types'
+    if (size(cellTypes) /= nCells) error stop 'cell type size'
+    if (any(cellTypes /= expectedTypes)) error stop 'cell types'
     print *, 'PASS line, triangle, quad, tetra, hexa types'
-    print *, 'RC3-A5 MIXED VTU TOPOLOGY PASS (4/4)'
+    print *, 'Mixed VTU topology checks completed successfully.'
 
 end program example_mixed_vtu_topology

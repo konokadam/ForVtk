@@ -11,7 +11,7 @@ extern "C" {
 
 
 // Demo-only helper; future stages will populate arrays using vtkDoubleArray public API.
-__declspec(dllexport) int fv_rc3c1_demo_scalars(void* g) {
+__declspec(dllexport) int ForVtkDemoScalars_Apply(void* g) {
     if(!g) return 0;
     auto* grid=static_cast<vtkUnstructuredGrid*>(g);
     auto* points=grid->GetPoints();

@@ -11,7 +11,7 @@ module vtkStructuredExtraction_m
 
     interface
         integer(c_int) function c_struct_get_point(handle, kind, index, xyz) &
-                bind(c, name='fv_rc3a6_struct_get_point')
+                bind(c, name='ForVtkStructuredData_GetPoint')
             import :: c_ptr, c_int, c_long_long, c_double
             type(c_ptr), value :: handle
             integer(c_int), value :: kind

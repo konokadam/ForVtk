@@ -1,4 +1,4 @@
-! Stage14K20EI: VTK XML VTU read -> write -> independent read -> compare.
+! VTK XML VTU read -> write -> independent read -> compare.
 ! Native-style Fortran OOP reader/writer; ForVtk-specific comparison helper.
 program test_vtu_roundtrip
     use, intrinsic :: iso_c_binding, only: c_ptr, c_int, c_double
@@ -58,7 +58,7 @@ program test_vtu_roundtrip
         end block
     end if
 
-    print '(A)', 'STAGE14K20EI_ROUNDTRIP_PASS'
+    print '(A)', 'VTU_ROUNDTRIP_PASS'
     call restored%Delete()
     call original%Delete()
     call writer%Delete()

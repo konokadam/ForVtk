@@ -1,4 +1,4 @@
-! Stage14K20EJ: VTP read/write/read and strict polydata comparison.
+! VTP read/write/read and strict polydata comparison.
 ! ForVtk-specific validation helper is separate from the native-style VTK OOP API.
 program test_vtp_roundtrip
     use, intrinsic :: iso_c_binding, only: c_ptr, c_int, c_double
@@ -57,7 +57,7 @@ program test_vtp_roundtrip
         end block
     end if
 
-    print '(A)', 'STAGE14K20EJ_ROUNDTRIP_PASS'
+    print '(A)', 'VTP_ROUNDTRIP_PASS'
     call result%Delete()
     call source%Delete()
     call writer%Delete()

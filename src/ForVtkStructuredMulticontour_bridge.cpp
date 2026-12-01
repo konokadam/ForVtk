@@ -1,4 +1,4 @@
-// Stage8 independent ForVtk-specific multi-contour bridge.
+// independent ForVtk-specific multi-contour bridge.
 // ForVtk-specific convenience bridge (not a native VTK API): unified structured visualization.
 #include <vtkDataSet.h>
 #include <vtkDataObject.h>
@@ -101,25 +101,25 @@ extern "C" int ForVtk_render_structured_multicontour(const char* path,int fmt,in
    if(color_assoc)renderer->AddViewProp(bar);
    if(contour_on)renderer->AddActor(contourActor);
    renderer->SetBackground(0.13,0.17,0.23);renderer->ResetCamera();
-   vtkNew<vtkRenderWindow> window;window->AddRenderer(renderer);window->SetSize(900,650);window->SetWindowName("ForVtk RC3-D20O multi-contour viewer");
+   vtkNew<vtkRenderWindow> window;window->AddRenderer(renderer);window->SetSize(900,650);window->SetWindowName("ForVtk multi-contour viewer");
    vtkNew<vtkRenderWindowInteractor> interactor;interactor->SetRenderWindow(window);
-   // ForVtk-specific GUI startup: follow the verified Stage6 VTK sequence.
+   // ForVtk-specific GUI startup: follow the VTK initialization sequence.
    // Avoid treating GetGenericWindowId()==nullptr as proof of a missing window.
-   std::printf("RC3-D20O STAGE8 WINDOW CLASS %s\n",window->GetClassName());
+   std::printf("Multi-contour viewer WINDOW CLASS %s\n",window->GetClassName());
     // ForVtk-specific: refuse GUI PASS when native OpenGL window factory is unavailable.
     if(!window->IsA("vtkWin32OpenGLRenderWindow")) {
-     std::puts("RC3-D20O STAGE8 GUI FAIL: native Win32 OpenGL window not created");
+     std::puts("GUI FAIL: native Win32 OpenGL window not created");
      std::fflush(stdout);
      return 0;
     }
-   std::printf("RC3-D20O STAGE8 INTERACTOR CLASS %s\n",interactor->GetClassName());
+   std::printf("Multi-contour viewer INTERACTOR CLASS %s\n",interactor->GetClassName());
    std::fflush(stdout);
    window->Render();
    interactor->Initialize();
-   std::puts("RC3-D20O STAGE8 ENTERING INTERACTOR; check window visually");
+   std::puts("ENTERING INTERACTOR; check window visually");
    std::fflush(stdout);
    interactor->Start();
-   std::puts("RC3-D20O STAGE8 INTERACTOR RETURNED; verify window appeared before marking GUI PASS");
+   std::puts("INTERACTOR RETURNED; verify window appeared before marking GUI PASS");
    std::fflush(stdout);
    return 1;
   }

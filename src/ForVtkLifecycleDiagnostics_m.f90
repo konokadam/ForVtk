@@ -6,7 +6,7 @@ module ForVtkLifecycleDiagnostics_m
     private
     public :: ForVtkPrintLifecycleDiagnostics
     interface
-        subroutine diag_c(w, i, stage) bind(c, name='fv_rc3b6_lifecycle_diag')
+        subroutine diag_c(w, i, stage) bind(c, name='ForVtkLifecycleDiagnostics_Report')
             import c_ptr, c_int
             type(c_ptr), value :: w, i
             integer(c_int), value :: stage

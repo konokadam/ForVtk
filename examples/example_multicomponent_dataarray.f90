@@ -1,4 +1,4 @@
-program rc2ld3_multicomponent_dataarray
+program example_multicomponent_dataarray
 use vtkDataArray_m,only:vtkDataArray
 use ForVtkVectorFixture_m,only:ForVtkMakeTestVelocityArray
 implicit none
@@ -24,5 +24,5 @@ enddo
 print *, 'PASS vtkDataArray GetTuple3 vectors (2 tuples)'
 print *, 'PASS vtkDataArray default-integer GetComponent (6 values)'
 call v%Delete()
-print *, 'RC2L-D3 MULTICOMPONENT DATAARRAY PASS (3/3)'
+print *, 'Multicomponent array checks completed successfully.'
 end program

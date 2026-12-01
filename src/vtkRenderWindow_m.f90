@@ -12,8 +12,8 @@ module vtkRenderWindow_m
         procedure :: ForVtkGetRendererCount => count
         procedure :: SetOffScreenRendering => offscreen
         procedure :: Render => render
-        procedure :: SetSize => rc3b7_set_size
-        procedure :: SetWindowName => rc3b7_set_window_name
+        procedure :: SetSize => set_size
+        procedure :: SetWindowName => set_window_name
     end type
     interface
         function make_c() bind(c,name='fv_render_window_new') result(p)
@@ -38,12 +38,12 @@ module vtkRenderWindow_m
             import c_ptr
             type(c_ptr), value :: w
         end subroutine
-        subroutine rc3b7_size_c(w,x,y) bind(c,name='fv_rc3b7_window_size')
+        subroutine set_size_c(w,x,y) bind(c,name='vtkRenderWindow_SetSize')
             import c_ptr,c_int
             type(c_ptr), value :: w
             integer(c_int), value :: x,y
         end subroutine
-        subroutine rc3b7_name_c(w,s) bind(c,name='fv_rc3b7_window_name')
+        subroutine set_window_name_c(w,s) bind(c,name='vtkRenderWindow_SetWindowName')
             import c_ptr,c_char
             type(c_ptr), value :: w
             character(c_char), intent(in) :: s(*)
@@ -74,14 +74,14 @@ contains
         class(vtkRenderWindow), intent(inout) :: this
         if (c_associated(this%GetInternalHandle())) call render_c(this%GetInternalHandle())
     end subroutine
-    subroutine rc3b7_set_size(this,width,height)
+    subroutine set_size(this,width,height)
         class(vtkRenderWindow), intent(inout) :: this
         integer, intent(in) :: width,height
-        if (c_associated(this%GetInternalHandle())) call rc3b7_size_c(this%GetInternalHandle(),int(width,c_int),int(height,c_int))
+        if (c_associated(this%GetInternalHandle())) call set_size_c(this%GetInternalHandle(),int(width,c_int),int(height,c_int))
     end subroutine
-    subroutine rc3b7_set_window_name(this,name)
+    subroutine set_window_name(this,name)
         class(vtkRenderWindow), intent(inout) :: this
         character(*), intent(in) :: name
-        if (c_associated(this%GetInternalHandle())) call rc3b7_name_c(this%GetInternalHandle(),name//c_null_char)
+        if (c_associated(this%GetInternalHandle())) call set_window_name_c(this%GetInternalHandle(),name//c_null_char)
     end subroutine
 end module

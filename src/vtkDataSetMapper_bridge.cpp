@@ -29,30 +29,30 @@ __declspec(dllexport) long long fv_dataset_mapper_input_points(void* m) {
 }
 
 extern "C" {
-__declspec(dllexport) void fv_rc3c1_mapper_scalar_on(void* p) {
+__declspec(dllexport) void vtkDataSetMapper_ScalarVisibilityOn(void* p) {
     if(p) static_cast<vtkDataSetMapper*>(p)->ScalarVisibilityOn();
 }
 }
 
 extern "C" {
-__declspec(dllexport) void fv_rc3c1_mapper_point_field(void* p) {
+__declspec(dllexport) void vtkDataSetMapper_SetScalarModeToUsePointFieldData(void* p) {
     if(p) static_cast<vtkDataSetMapper*>(p)->SetScalarModeToUsePointFieldData();
 }
 }
 
 extern "C" {
-__declspec(dllexport) void fv_rc3c1_mapper_select_array(void* p,const char* n) {
+__declspec(dllexport) void vtkDataSetMapper_SelectColorArray(void* p,const char* n) {
     if(p && n) static_cast<vtkDataSetMapper*>(p)->SelectColorArray(n);
 }
 }
 
 extern "C" {
-__declspec(dllexport) void fv_rc3c1_mapper_range(void* p,double lo,double hi) {
+__declspec(dllexport) void vtkDataSetMapper_SetScalarRange(void* p,double lo,double hi) {
     if(p) static_cast<vtkDataSetMapper*>(p)->SetScalarRange(lo,hi);
 }
 }
 
-extern "C" API void fv_rc3c7_mapper_cell_field(void* m) {
+extern "C" API void vtkDataSetMapper_SetScalarModeToUseCellFieldData(void* m) {
     if(m) static_cast<vtkDataSetMapper*>(m)->SetScalarModeToUseCellFieldData();
 }
 
@@ -61,31 +61,31 @@ API void fv_c2_mapper_lut(void* m,void* l){if(m) static_cast<vtkDataSetMapper*>(
 }
 
 // ForVtk diagnostic helper, not a native VTK method.
-extern "C" __declspec(dllexport) int fv_rc3d7_mapper_color_selected(void* m,const char* name) {
+extern "C" __declspec(dllexport) int vtkDataSetMapper_ForVtkIsColorArraySelected(void* m,const char* name) {
  if (!m || !name) return 0;
  const char* selected=static_cast<vtkDataSetMapper*>(m)->GetArrayName();
  return selected && std::strcmp(selected,name)==0 ? 1 : 0;
 }
 
-extern "C" __declspec(dllexport) void fv_rc3d8_mapper_map_scalars(void* p) {
+extern "C" __declspec(dllexport) void vtkDataSetMapper_SetColorModeToMapScalars(void* p) {
  if(p) static_cast<vtkDataSetMapper*>(p)->SetColorModeToMapScalars();
 }
 
-extern "C" __declspec(dllexport) int fv_rc3d8_mapper_color_mode(void* p) {
+extern "C" __declspec(dllexport) int vtkDataSetMapper_GetColorMode(void* p) {
  return p ? static_cast<vtkDataSetMapper*>(p)->GetColorMode() : -1;
 }
 
-extern "C" __declspec(dllexport) int fv_rc3d8_mapper_scalar_mode(void* p) {
+extern "C" __declspec(dllexport) int vtkDataSetMapper_GetScalarMode(void* p) {
  return p ? static_cast<vtkDataSetMapper*>(p)->GetScalarMode() : -1;
 }
 
-extern "C" __declspec(dllexport) void fv_rc3d8_mapper_range(void* p,double* out) {
+extern "C" __declspec(dllexport) void vtkDataSetMapper_GetScalarRange(void* p,double* out) {
  if(!out) return;
  out[0]=out[1]=0.;
  if(p) { double* q=static_cast<vtkDataSetMapper*>(p)->GetScalarRange(); out[0]=q[0];out[1]=q[1]; }
 }
 
-extern "C" __declspec(dllexport) int fv_rc3d16b_mapper_component(void* p,int cell_mode,int component) {
+extern "C" __declspec(dllexport) int vtkDataSetMapper_ForVtkSetFieldArrayComponent(void* p,int cell_mode,int component) {
  if(!p || cell_mode<0 || cell_mode>1 || component < -1) return 0;
  auto* m=static_cast<vtkDataSetMapper*>(p);
  if(cell_mode==1) m->SetScalarModeToUseCellFieldData();

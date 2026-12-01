@@ -108,7 +108,7 @@ API long long fv_poly_insert_cell(void* g, int type, long long count,
     }
 }
 
-// RC3-A3: vtkPolyData cell topology extraction (global VTK cell IDs).
+// vtkPolyData cell topology extraction (global VTK cell IDs).
 API long long fv_poly_cell_size(void* poly, long long cellId) {
     if (!poly || cellId < 0) return -1;
     auto* p = static_cast<vtkPolyData*>(poly);

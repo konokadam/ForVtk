@@ -117,7 +117,7 @@ if(c_associated(this%GetInternalHandle()).and.c_associated(d%GetInternalHandle()
  call c_grid_setcelldata(this%GetInternalHandle(),d%GetInternalHandle())
 end subroutine
 
-! ForVtk Stage14K20P: native VTK cell type and helper to retrieve 0-based point IDs.
+! ForVtk native VTK cell type and helper to retrieve 0-based point IDs.
 function grid_get_cell_type(this,cellId) result(cellType)
 class(vtkUnstructuredGrid),intent(in)::this
 integer(c_long_long),intent(in)::cellId

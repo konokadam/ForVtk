@@ -56,18 +56,18 @@ interface
 end interface
 
 interface
- integer(c_int) function fv_rc3d6_pointdata_set_active_scalars(p,name) bind(C,name="fv_rc3d6_pointdata_set_active_scalars")
+ integer(c_int) function vtkPointData_SetActiveScalars(p,name) bind(C,name="vtkPointData_SetActiveScalars")
   import :: c_ptr,c_char,c_int
   type(c_ptr),value :: p
   character(kind=c_char),intent(in) :: name(*)
  end function
 end interface
 interface
- integer(c_int) function fv_rc3d15_array_count(p) bind(C,name="fv_rc3d15_array_count")
+ integer(c_int) function vtkDataSetAttributes_GetNumberOfArrays(p) bind(C,name="vtkDataSetAttributes_GetNumberOfArrays")
   import :: c_ptr,c_int
   type(c_ptr),value :: p
  end function
- integer(c_int) function fv_rc3d15_array_name(p,idx,buf,capacity) bind(C,name="fv_rc3d15_array_name")
+ integer(c_int) function vtkDataSetAttributes_GetArrayName(p,idx,buf,capacity) bind(C,name="vtkDataSetAttributes_GetArrayName")
   import :: c_ptr,c_int,c_signed_char
   type(c_ptr),value :: p
   integer(c_int),value :: idx,capacity
@@ -147,14 +147,14 @@ character(*),intent(in)::name
 logical,intent(out)::ok
 ok=.false.
 if(c_associated(this%GetInternalHandle())) &
- ok=fv_rc3d6_pointdata_set_active_scalars(this%GetInternalHandle(),trim(name)//c_null_char)>=0
+ ok=vtkPointData_SetActiveScalars(this%GetInternalHandle(),trim(name)//c_null_char)>=0
 end subroutine
 
 function data_number_of_arrays(this) result(n)
  class(vtkPointData),intent(in) :: this
  integer :: n
  n=0
- if(c_associated(this%GetInternalHandle())) n=fv_rc3d15_array_count(this%GetInternalHandle())
+ if(c_associated(this%GetInternalHandle())) n=vtkDataSetAttributes_GetNumberOfArrays(this%GetInternalHandle())
 end function
 function data_array_name(this,index) result(name)
  class(vtkPointData),intent(in) :: this
@@ -166,7 +166,7 @@ function data_array_name(this,index) result(name)
  if(.not.c_associated(this%GetInternalHandle())) return
  if(index<0.or.index>=this%GetNumberOfArrays()) return
  bytes=0
- n=fv_rc3d15_array_name(this%GetInternalHandle(),int(index,c_int),bytes,1024_c_int)
+ n=vtkDataSetAttributes_GetArrayName(this%GetInternalHandle(),int(index,c_int),bytes,1024_c_int)
  if(n<=0.or.n>=1024) return
  do i=1,n
   name=name//achar(iand(int(bytes(i)),255))

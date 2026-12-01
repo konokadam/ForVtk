@@ -38,19 +38,19 @@ program example_tetra_volume_contour
  logical :: ok
  real(real64) :: xyz(3),tv,pv,rgba(4),lut_range(2),mapper_range(2),lo,hi,t
  real(real64),parameter :: tol=1.e-9_real64, pi=acos(-1._real64)
- print *, 'RC3-D13 3D tetrahedral volume contour: 1=pressure (20), 2=temperature (200)'
+ print *, '3D tetrahedral volume contour: 1=pressure (20), 2=temperature (200)'
  read(*,*,iostat=ios) mode
  if(ios/=0.or.mode<1.or.mode>2) error stop 'Invalid contour choice'
- print *, 'RC3-D13 coloring: 1=temperature, 2=pressure'
+ print *, 'coloring: 1=temperature, 2=pressure'
  read(*,*,iostat=ios) color_choice
  if(ios/=0.or.color_choice<1.or.color_choice>2) error stop 'Invalid color choice'
- print *, 'RC3-D13 scalar bar: 0=off, 1=on'
+ print *, 'scalar bar: 0=off, 1=on'
  read(*,*,iostat=ios) bar_choice
  if(ios/=0.or.bar_choice<0.or.bar_choice>1) error stop 'Invalid scalar bar choice'
- print *, 'RC3-D13 color range: 1=default, 2=custom'
+ print *, 'color range: 1=default, 2=custom'
  read(*,*,iostat=ios) range_choice
  if(ios/=0.or.range_choice<1.or.range_choice>2) error stop 'Invalid range choice'
- print *, 'RC3-D13 mesh display: 1=surface, 2=wireframe, 3=surface with edges'
+ print *, 'mesh display: 1=surface, 2=wireframe, 3=surface with edges'
  read(*,*,iostat=ios) display_mode
  if(ios/=0.or.display_mode<1.or.display_mode>3) error stop 'Invalid mesh display mode'
  step=2*(mode-1)+color_choice
@@ -121,15 +121,15 @@ program example_tetra_volume_contour
    enddo
   enddo
  enddo
- print *, 'RC3-D13 3D volume nodes=',nx*ny*nz, &
+ print *, '3D volume nodes=',nx*ny*nz, &
     ' tetrahedra=',6*(nx-1)*(ny-1)*(nz-1)
  call grid%GetPointData(pd)
  id=pd%AddArray(temp)
- if(id<0) error stop 'RC3-D7 AddArray temperature failed'
+ if(id<0) error stop 'AddArray temperature failed'
  id=pd%AddArray(pressure)
- if(id<0) error stop 'RC3-D7 AddArray pressure failed'
+ if(id<0) error stop 'AddArray pressure failed'
  call pd%SetActiveScalars('missing_field',ok)
- if(ok) error stop 'RC3-D7 unknown scalar unexpectedly accepted'
+ if(ok) error stop 'unknown scalar unexpectedly accepted'
  call lut%New()
  call lut%SetNumberOfTableValues(ncolors)
  call lut%SetRange(0._real64,1._real64)
@@ -137,24 +137,24 @@ program example_tetra_volume_contour
  call fill_gradient(lut)
  call lut%GetTableValue(0,rgba)
  if(any(abs(rgba-[0._real64,0._real64,1._real64,1._real64])>tol)) &
-  error stop 'RC3-D10 LUT lower table entry'
+  error stop 'LUT lower table entry'
  call lut%GetTableValue(ncolors-1,rgba)
  if(any(abs(rgba-[1._real64,0._real64,0._real64,1._real64])>tol)) &
-  error stop 'RC3-D10 LUT upper table entry'
+  error stop 'LUT upper table entry'
  call lut%GetTableValue(127,rgba)
  t=127._real64/255._real64
  ! vtkLookupTable stores channels in 8-bit bytes (<=1/255 round-trip error).
  if(abs(rgba(1)-t)>1._real64/255._real64+tol .or. &
     abs(rgba(3)-(1._real64-t))>1._real64/255._real64+tol) &
-   error stop 'RC3-D13 intermediate gradient color mismatch'
- print *, 'RC3-D13 LUT colors=',ncolors,' intermediate RGB=',rgba(1:3)
+   error stop 'intermediate gradient color mismatch'
+ print *, 'LUT colors=',ncolors,' intermediate RGB=',rgba(1:3)
  call mapper%New()
  call mapper%SetLookupTable(lut)
  call mapper%ScalarVisibilityOn()
  call mapper%SetScalarModeToUsePointFieldData()
  call mapper%SetColorModeToMapScalars()
- if(mapper%ForVtkGetScalarMode()/=3) error stop 'RC3-D10 scalar mode'
- if(mapper%ForVtkGetColorMode()/=1) error stop 'RC3-D10 color mode' 
+ if(mapper%ForVtkGetScalarMode()/=3) error stop 'scalar mode'
+ if(mapper%ForVtkGetColorMode()/=1) error stop 'color mode'
  call contour%New()
  call contour%SetInputData(grid)
  do step=step,step
@@ -165,18 +165,18 @@ program example_tetra_volume_contour
    call pd%SetActiveScalars('temperature',ok)
    call contour%SetValue(0,200._real64)
   endif
-  if(.not.ok) error stop 'RC3-D7 SetActiveScalars failed'
+  if(.not.ok) error stop 'SetActiveScalars failed'
   call pd%GetArray('temperature',ot)
   call pd%GetArray('pressure',opr)
   if(ot%GetNumberOfTuples()/=int(nx*ny*nz,int64).or. &
      opr%GetNumberOfTuples()/=int(nx*ny*nz,int64)) &
-   error stop 'RC3-D7 input arrays lost'
+   error stop 'input arrays lost'
   call ot%Delete()
   call opr%Delete()
   call contour%Update()
   call contour%GetOutput(out)
   if(out%GetNumberOfPoints()<20_int64.or.out%GetNumberOfCells()<10_int64) &
-   error stop 'RC3-D7 contour geometry mismatch'
+   error stop 'contour geometry mismatch'
   if(color_choice==1) then
    color_name='temperature'
   else
@@ -200,25 +200,25 @@ program example_tetra_volume_contour
   call lut%Build()
   call fill_gradient(lut)
   call lut%GetRange(lut_range)
-  if(any(abs(lut_range-[lo,hi])>tol)) error stop 'RC3-D10 LUT range'
+  if(any(abs(lut_range-[lo,hi])>tol)) error stop 'LUT range'
   call mapper%SetScalarRange(lo,hi)
   call mapper%ForVtkGetScalarRange(mapper_range)
-  if(any(abs(mapper_range-[lo,hi])>tol)) error stop 'RC3-D10 mapper range'
+  if(any(abs(mapper_range-[lo,hi])>tol)) error stop 'mapper range'
   if(mapper%ForVtkGetScalarMode()/=3.or.mapper%ForVtkGetColorMode()/=1) &
-   error stop 'RC3-D10 mapper state lost' 
-  if(mapper%ForVtkGetInputNumberOfPoints()/=out%GetNumberOfPoints()) error stop 'RC3-D7 mapper input mismatch'
+   error stop 'mapper state lost'
+  if(mapper%ForVtkGetInputNumberOfPoints()/=out%GetNumberOfPoints()) error stop 'mapper input mismatch'
   if(.not.mapper%ForVtkIsColorArraySelected(trim(color_name))) &
-   error stop 'RC3-D7 selected coloring array mismatch'
+   error stop 'selected coloring array mismatch'
   call out%GetPoints(op)
   call out%GetPointData(opd)
   call opd%GetArray('temperature',ot)
   call opd%GetArray('pressure',opr)
   if(ot%GetNumberOfTuples()/=out%GetNumberOfPoints().or. &
      opr%GetNumberOfTuples()/=out%GetNumberOfPoints()) &
-   error stop 'RC3-D7 output arrays lost'
+   error stop 'output arrays lost'
   do i=0_int64,out%GetNumberOfPoints()-1_int64
    call op%GetPoint(i,xyz,ok)
-   if(.not.ok) error stop 'RC3-D7 GetPoint failed'
+   if(.not.ok) error stop 'GetPoint failed'
    tv=ot%GetComponent(i,0)
    pv=opr%GetComponent(i,0)
    ! Both scalar fields must be interpolated and remain in their source ranges.
@@ -229,7 +229,7 @@ program example_tetra_volume_contour
    if(mode==2.and.abs(tv-200._real64)>1.e-7_real64) &
     error stop 'Temperature contour level mismatch'
   enddo
-  print *, 'RC3-D13 step=',step,' mode=',mode,' color=',trim(color_name), &
+  print *, 'step=',step,' mode=',mode,' color=',trim(color_name), &
    ' points=',out%GetNumberOfPoints(), &
    ' cells=',out%GetNumberOfCells()
   call ot%Delete()
@@ -256,7 +256,7 @@ program example_tetra_volume_contour
  call mesh_mapper%SelectColorArray(trim(color_name))
  call mesh_mapper%SetScalarRange(lo,hi)
  if(mesh_mapper%ForVtkGetInputNumberOfPoints()/=int(nx*ny*nz,int64)) &
-  error stop 'RC3-D13 original mesh mapper mismatch'
+  error stop 'original mesh mapper mismatch'
  call mesh_actor%New()
  call mesh_actor%SetMapper(mesh_mapper)
  call mesh_actor%GetProperty(mesh_property)
@@ -279,7 +279,7 @@ program example_tetra_volume_contour
  endif
  if(mesh_property%GetEdgeVisibility().neqv.(display_mode==3)) &
   error stop 'Edge visibility state mismatch'
- print *, 'RC3-D13 original mesh=',nx*ny,' points,',6*(nx-1)*(ny-1)*(nz-1),' tetrahedra'
+ print *, 'original mesh=',nx*ny,' points,',6*(nx-1)*(ny-1)*(nz-1),' tetrahedra'
  call actor%New()
  call actor%SetMapper(mapper)
  call renderer%New()
@@ -290,17 +290,17 @@ program example_tetra_volume_contour
  call renderer%ResetCamera()
  call window%New()
  call window%SetSize(1000,750)
- call window%SetWindowName('ForVtk RC3-D13 Mesh + Contour')
+ call window%SetWindowName('ForVtk Mesh + Contour')
  call window%SetOffScreenRendering(.false.)
  call window%AddRenderer(renderer)
  call interactor%New()
  call interactor%SetRenderWindow(window)
  call interactor%Initialize()
  call window%Render()
- print *, 'RC3-D13 color range=',lo,hi
- print *, 'RC3-D13 GUI READY; close window to finish'
+ print *, 'color range=',lo,hi
+ print *, 'GUI READY; close window to finish'
  call interactor%Start()
- print *, 'RC3-D13 3D TETRA + ISOSURFACE VISUAL PASS (window closed)' 
+ print *, 'Tetrahedral volume and isosurface window closed.'
  call interactor%Delete()
  call window%Delete()
  call renderer%Delete()

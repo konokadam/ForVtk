@@ -33,9 +33,9 @@ extern "C" int ForVtk_render_structured_geometry(const char* path, int fmt, int 
   if(display==2) actor->GetProperty()->SetRepresentationToWireframe();
   if(display==3) actor->GetProperty()->EdgeVisibilityOn();
   vtkNew<vtkRenderer> renderer; renderer->AddActor(actor); renderer->SetBackground(0.13,0.17,0.23); renderer->ResetCamera();
-  vtkNew<vtkRenderWindow> window; window->AddRenderer(renderer); window->SetSize(850,620); window->SetWindowName("ForVtk RC3-D20O structured geometry");
+  vtkNew<vtkRenderWindow> window; window->AddRenderer(renderer); window->SetSize(850,620); window->SetWindowName("ForVtk structured geometry");
   vtkNew<vtkRenderWindowInteractor> interactor; interactor->SetRenderWindow(window);
-  std::printf("RC3-D20O STAGE4 GUI READY points=%lld cells=%lld\n",static_cast<long long>(data->GetNumberOfPoints()),static_cast<long long>(data->GetNumberOfCells()));std::fflush(stdout);
+  std::printf("Structured geometry GUI READY points=%lld cells=%lld\n",static_cast<long long>(data->GetNumberOfPoints()),static_cast<long long>(data->GetNumberOfCells()));std::fflush(stdout);
   window->Render(); interactor->Initialize(); interactor->Start();
   return 1;
  } catch (...) {return 0;}

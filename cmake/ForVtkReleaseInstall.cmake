@@ -1,4 +1,4 @@
-# Stage14K20EO Fix6: opt-in installation of the two core libraries.
+# opt-in installation of the two core libraries.
 # This does not install VTK or Intel runtime DLLs, and does not yet certify a consumer SDK.
 include(GNUInstallDirs)
 if(NOT TARGET forvtk OR NOT TARGET forvtk_fortran)
@@ -17,7 +17,7 @@ endif()
 # Do not install .mod files until their producer directories and module dependencies
 # have been audited. The installed libraries alone are NOT a complete Fortran SDK.
 
-# EO_FIX7A_MODULE_INSTALL_BEGIN
+# FORTRAN_MODULE_INSTALL_BEGIN
 # Install only the audited Fortran module producer directories for Release builds.
 # Other configurations and standalone SDK consumption are NOT yet certified.
 if(CMAKE_INSTALL_CONFIG_NAME STREQUAL "Release")
@@ -33,9 +33,9 @@ install(TARGETS forvtk_pvd_collection
   RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
   LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
   ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}" CONFIGURATIONS Release)
-# EO_FIX7A_MODULE_INSTALL_END
+# FORTRAN_MODULE_INSTALL_END
 
-# EO_FIX7B_PACKAGE_BEGIN
+# CMAKE_PACKAGE_INSTALL_BEGIN
 # Release-only SDK; no VTK/Intel DLL redistribution.
 include(CMakePackageConfigHelpers)
 configure_package_config_file(
@@ -47,10 +47,10 @@ configure_file(
   "${CMAKE_CURRENT_BINARY_DIR}/ForVtkTargets.cmake" @ONLY)
 write_basic_package_version_file(
   "${CMAKE_CURRENT_BINARY_DIR}/ForVtkConfigVersion.cmake"
-  VERSION 0.1.0 COMPATIBILITY SameMajorVersion)
+  VERSION 0.1.1 COMPATIBILITY SameMajorVersion)
 install(FILES
   "${CMAKE_CURRENT_BINARY_DIR}/ForVtkConfig.cmake"
   "${CMAKE_CURRENT_BINARY_DIR}/ForVtkConfigVersion.cmake"
   "${CMAKE_CURRENT_BINARY_DIR}/ForVtkTargets.cmake"
   DESTINATION "lib/cmake/ForVtk" CONFIGURATIONS Release)
-# EO_FIX7B_PACKAGE_END
+# CMAKE_PACKAGE_INSTALL_END

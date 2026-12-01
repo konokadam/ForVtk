@@ -1,4 +1,4 @@
-! Native-style vtkProbeFilter OOP binding (Stage14K20DS).
+! Native-style vtkProbeFilter OOP binding.
 ! Source: vtkUnstructuredGrid; sampling input/output: vtkPolyData.
 module vtkProbeFilter_m
     use iso_c_binding, only: c_ptr, c_associated

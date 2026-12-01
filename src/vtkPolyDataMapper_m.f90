@@ -1,4 +1,4 @@
-! Native-style vtkPolyDataMapper OOP API (Stage14K20DW).
+! Native-style vtkPolyDataMapper OOP API.
 ! SetInputConnection currently accepts a vtkContourFilter producer.
 module vtkPolyDataMapper_m
     use iso_c_binding, only: c_ptr, c_char, c_double, c_null_char, c_associated

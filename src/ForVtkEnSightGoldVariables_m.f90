@@ -1,5 +1,5 @@
 ! ForVtk-specific helper; not a native VTK class API.
-! RC2L-C2 supplemental procedural API: uses the existing vtkEnSightGoldReader class.
+! supplemental procedural API: uses the existing vtkEnSightGoldReader class.
 ! 0-based part and tuple indexing; association 0=PointData, 1=CellData.
 module ForVtkEnSightGoldVariables_m
  use iso_c_binding, only: c_int,c_double,c_null_char,c_associated

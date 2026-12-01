@@ -19,32 +19,32 @@ module vtkContourFilter_m
         procedure :: GetOutput => contour_output
     end type
     interface
-        function new_c() bind(c,name="fv_rc3d1_contour_new") result(p)
+        function new_c() bind(c,name="vtkContourFilter_New") result(p)
             import c_ptr
             type(c_ptr) :: p
         end function
-        subroutine input_c(p,d) bind(c,name="fv_rc3d1_contour_input")
+        subroutine input_c(p,d) bind(c,name="vtkContourFilter_SetInputData_UnstructuredGrid")
             import c_ptr
             type(c_ptr), value :: p,d
         end subroutine
-        subroutine value_c(p,i,v) bind(c,name="fv_rc3d1_contour_value")
+        subroutine value_c(p,i,v) bind(c,name="vtkContourFilter_SetValue")
             import c_ptr,c_int,c_double
             type(c_ptr), value :: p
             integer(c_int), value :: i
             real(c_double), value :: v
         end subroutine
-        function get_value_c(p,i) bind(c,name="fv_rc3d2_contour_get_value") result(v)
+        function get_value_c(p,i) bind(c,name="vtkContourFilter_GetValue") result(v)
             import c_ptr,c_int,c_double
             type(c_ptr), value :: p
             integer(c_int), value :: i
             real(c_double) :: v
         end function
-        function count_c(p) bind(c,name="fv_rc3d2_contour_count") result(n)
+        function count_c(p) bind(c,name="vtkContourFilter_GetNumberOfContours") result(n)
             import c_ptr,c_int
             type(c_ptr), value :: p
             integer(c_int) :: n
         end function
-        subroutine generate_c(p,n,lo,hi) bind(c,name="fv_rc3d1_contour_generate")
+        subroutine generate_c(p,n,lo,hi) bind(c,name="vtkContourFilter_GenerateValues")
             import c_ptr,c_int,c_double
             type(c_ptr), value :: p
             integer(c_int), value :: n
@@ -57,11 +57,11 @@ module vtkContourFilter_m
             integer(c_int), value :: array_index, port, connection, association
             character(kind=c_char), intent(in) :: name(*)
         end subroutine
-        subroutine update_c(p) bind(c,name="fv_rc3d1_contour_update")
+        subroutine update_c(p) bind(c,name="vtkContourFilter_Update")
             import c_ptr
             type(c_ptr), value :: p
         end subroutine
-        function output_c(p) bind(c,name="fv_rc3d1_contour_output") result(out)
+        function output_c(p) bind(c,name="vtkContourFilter_GetOutput") result(out)
             import c_ptr
             type(c_ptr), value :: p
             type(c_ptr) :: out

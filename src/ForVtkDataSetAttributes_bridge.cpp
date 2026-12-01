@@ -33,14 +33,14 @@ API int fv_data_scalars(void* d,void* a){
 }
 }
 
-// RC3-D15: VTK-native array discovery (0-based)
+// VTK-native array discovery (0-based)
 #include <vtkDataSetAttributes.h>
 #include <cstring>
 extern "C" {
-__declspec(dllexport) int fv_rc3d15_array_count(void* p) {
+__declspec(dllexport) int vtkDataSetAttributes_GetNumberOfArrays(void* p) {
  return p ? static_cast<vtkDataSetAttributes*>(p)->GetNumberOfArrays() : 0;
 }
-__declspec(dllexport) int fv_rc3d15_array_name(void* p,int index,signed char* out,int capacity) {
+__declspec(dllexport) int vtkDataSetAttributes_GetArrayName(void* p,int index,signed char* out,int capacity) {
  if(!p||!out||capacity<1) return -1;
  out[0]=0;
  auto* d=static_cast<vtkDataSetAttributes*>(p);
@@ -56,12 +56,12 @@ __declspec(dllexport) int fv_rc3d15_array_name(void* p,int index,signed char* ou
 }
 
 
-// RC3-D16A: numeric array metadata; index is zero-based.
+// numeric array metadata; index is zero-based.
 #include <vtkDataSetAttributes.h>
 #include <vtkAbstractArray.h>
 #include <vtkDataArray.h>
 extern "C" {
-__declspec(dllexport) int fv_rc3d16_array_meta(void* p,int index,int* comps,long long* tuples) {
+__declspec(dllexport) int vtkDataSetAttributes_ForVtkGetArrayMetadata(void* p,int index,int* comps,long long* tuples) {
  if(!p||!comps||!tuples) return -1;
  auto* d=static_cast<vtkDataSetAttributes*>(p);
  if(index<0||index>=d->GetNumberOfArrays()) return -1;
@@ -71,7 +71,7 @@ __declspec(dllexport) int fv_rc3d16_array_meta(void* p,int index,int* comps,long
  *tuples=static_cast<long long>(a->GetNumberOfTuples());
  return vtkDataArray::SafeDownCast(a) ? 1 : 0;
 }
-__declspec(dllexport) int fv_rc3d16_component_range(void* p,int index,int component,double* bounds) {
+__declspec(dllexport) int vtkDataSetAttributes_ForVtkGetComponentRange(void* p,int index,int component,double* bounds) {
  if(!p||!bounds) return -1;
  auto* d=static_cast<vtkDataSetAttributes*>(p);
  if(index<0||index>=d->GetNumberOfArrays()) return -1;

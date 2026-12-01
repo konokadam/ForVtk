@@ -82,7 +82,7 @@ program example_offscreen_render
         print *, 'FAIL check count: ', passed, ' expected 16'
         error stop 1
     end if
-    print *, 'RC3-B4 OFFSCREEN RENDER PASS (16/16)'
+    print *, 'Offscreen rendering checks completed successfully.'
 contains
     subroutine check(ok, label)
         logical, intent(in) :: ok

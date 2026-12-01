@@ -12,10 +12,10 @@
 #include <string>
 
 // A vtkObject-derived lifetime holder is required by vtkObjectHandle%Delete().
-class RC2KD2OBJExportState : public vtkObject {
+class ForVtkOBJExportState : public vtkObject {
 public:
-  static RC2KD2OBJExportState* New();
-  vtkTypeMacro(RC2KD2OBJExportState, vtkObject);
+  static ForVtkOBJExportState* New();
+  vtkTypeMacro(ForVtkOBJExportState, vtkObject);
   vtkSmartPointer<vtkOBJExporter> exporter;
   vtkSmartPointer<vtkRenderWindow> window;
   vtkSmartPointer<vtkRenderer> renderer;
@@ -23,7 +23,7 @@ public:
   vtkSmartPointer<vtkActor> actor;
   std::string prefix;
 protected:
-  RC2KD2OBJExportState() {
+  ForVtkOBJExportState() {
     exporter=vtkSmartPointer<vtkOBJExporter>::New();
     window=vtkSmartPointer<vtkRenderWindow>::New();
     renderer=vtkSmartPointer<vtkRenderer>::New();
@@ -35,31 +35,31 @@ protected:
     window->SetOffScreenRendering(1);
     exporter->SetRenderWindow(window);
   }
-  ~RC2KD2OBJExportState() override = default;
+  ~ForVtkOBJExportState() override = default;
 private:
-  RC2KD2OBJExportState(const RC2KD2OBJExportState&)=delete;
-  void operator=(const RC2KD2OBJExportState&)=delete;
+  ForVtkOBJExportState(const ForVtkOBJExportState&)=delete;
+  void operator=(const ForVtkOBJExportState&)=delete;
 };
-vtkStandardNewMacro(RC2KD2OBJExportState);
+vtkStandardNewMacro(ForVtkOBJExportState);
 extern "C" {
-__declspec(dllexport) void* fv_kd2_obj_export_new() {return RC2KD2OBJExportState::New();}
-__declspec(dllexport) void fv_kd2_obj_export_prefix(void* p,const char* name) {
+__declspec(dllexport) void* ForVtkOBJExportState_New() {return ForVtkOBJExportState::New();}
+__declspec(dllexport) void ForVtkOBJExportState_SetFilePrefix(void* p,const char* name) {
   if(!p || !name) return;
-  auto* s=static_cast<RC2KD2OBJExportState*>(p);
+  auto* s=static_cast<ForVtkOBJExportState*>(p);
   s->prefix=name;
   s->exporter->SetFilePrefix(name);
 }
-__declspec(dllexport) int fv_kd2_obj_export_input(void* p,void* data) {
+__declspec(dllexport) int ForVtkOBJExportState_SetInputData(void* p,void* data) {
   if(!p || !data) return 0;
-  auto* s=static_cast<RC2KD2OBJExportState*>(p);
+  auto* s=static_cast<ForVtkOBJExportState*>(p);
   auto* mesh=vtkPolyData::SafeDownCast(static_cast<vtkObjectBase*>(data));
   if(!mesh || mesh->GetNumberOfPoints()==0 || mesh->GetNumberOfPolys()==0) return 0;
   s->mapper->SetInputData(mesh);
   return 1;
 }
-__declspec(dllexport) int fv_kd2_obj_export_write(void* p) {
+__declspec(dllexport) int ForVtkOBJExportState_Write(void* p) {
   if(!p) return 0;
-  auto* s=static_cast<RC2KD2OBJExportState*>(p);
+  auto* s=static_cast<ForVtkOBJExportState*>(p);
   if(s->prefix.empty() || !s->mapper->GetInput()) return 0;
   s->exporter->Write();
   namespace fs=std::filesystem;

@@ -1,4 +1,4 @@
-! Stage14K20EL: native-style VTK OOP read/write, ForVtk-specific strict comparison.
+! native-style VTK OOP read/write, ForVtk-specific strict comparison.
 program test_vts_roundtrip
     use, intrinsic :: iso_c_binding, only: c_ptr, c_int, c_double
     use vtkXMLStructuredGridReader_m, only: vtkXMLStructuredGridReader
@@ -56,7 +56,7 @@ program test_vts_roundtrip
         end block
     end if
 
-    print '(A)', 'STAGE14K20EL_ROUNDTRIP_PASS'
+    print '(A)', 'VTS_ROUNDTRIP_PASS'
     call result%Delete()
     call source%Delete()
     call writer%Delete()

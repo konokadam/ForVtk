@@ -80,5 +80,5 @@ static vtkSmartPointer<vtkDataObject> read(const std::string& path){
 }
 int main(int argc,char**argv){
  if(argc!=4){std::cerr<<"usage: deep_compare input output tolerance\n";return 2;}
- try {double tol=std::stod(argv[3]);if(tol<0||!std::isfinite(tol))return 2;auto a=read(argv[1]);auto b=read(argv[2]);if(!a||!b)return 3;if(!compare(a,b,"root",tol))return 4;std::cout<<"STAGE17_DEEP_EQUAL_PASS checked="<<checked<<'\n';return 0;}catch(const std::exception&e){std::cerr<<"DEEP_EXCEPTION "<<e.what()<<'\n';return 5;}
+ try {double tol=std::stod(argv[3]);if(tol<0||!std::isfinite(tol))return 2;auto a=read(argv[1]);auto b=read(argv[2]);if(!a||!b)return 3;if(!compare(a,b,"root",tol))return 4;std::cout<<"DEEP_EQUAL_PASS checked="<<checked<<'\n';return 0;}catch(const std::exception&e){std::cerr<<"DEEP_EXCEPTION "<<e.what()<<'\n';return 5;}
 }

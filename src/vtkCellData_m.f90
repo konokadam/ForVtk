@@ -55,11 +55,11 @@ interface
 end interface
 
 interface
- integer(c_int) function fv_rc3d15_array_count(p) bind(C,name="fv_rc3d15_array_count")
+ integer(c_int) function vtkDataSetAttributes_GetNumberOfArrays(p) bind(C,name="vtkDataSetAttributes_GetNumberOfArrays")
   import :: c_ptr,c_int
   type(c_ptr),value :: p
  end function
- integer(c_int) function fv_rc3d15_array_name(p,idx,buf,capacity) bind(C,name="fv_rc3d15_array_name")
+ integer(c_int) function vtkDataSetAttributes_GetArrayName(p,idx,buf,capacity) bind(C,name="vtkDataSetAttributes_GetArrayName")
   import :: c_ptr,c_int,c_signed_char
   type(c_ptr),value :: p
   integer(c_int),value :: idx,capacity
@@ -138,7 +138,7 @@ function data_number_of_arrays(this) result(n)
  class(vtkCellData),intent(in) :: this
  integer :: n
  n=0
- if(c_associated(this%GetInternalHandle())) n=fv_rc3d15_array_count(this%GetInternalHandle())
+ if(c_associated(this%GetInternalHandle())) n=vtkDataSetAttributes_GetNumberOfArrays(this%GetInternalHandle())
 end function
 function data_array_name(this,index) result(name)
  class(vtkCellData),intent(in) :: this
@@ -150,7 +150,7 @@ function data_array_name(this,index) result(name)
  if(.not.c_associated(this%GetInternalHandle())) return
  if(index<0.or.index>=this%GetNumberOfArrays()) return
  bytes=0
- n=fv_rc3d15_array_name(this%GetInternalHandle(),int(index,c_int),bytes,1024_c_int)
+ n=vtkDataSetAttributes_GetArrayName(this%GetInternalHandle(),int(index,c_int),bytes,1024_c_int)
  if(n<=0.or.n>=1024) return
  do i=1,n
   name=name//achar(iand(int(bytes(i)),255))

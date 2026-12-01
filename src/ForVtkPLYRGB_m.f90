@@ -1,5 +1,5 @@
 ! ForVtk-specific helper; not a native VTK class API.
-! RC2J-D interim helper API.  A general vtkUnsignedCharArray binding is a later step.
+! interim helper API.  A general vtkUnsignedCharArray binding is a later step.
 module ForVtkPLYRGB_m
 use iso_c_binding,only:c_associated,c_int,c_signed_char,c_null_char
 use vtkPolyData_m,only:vtkPolyData

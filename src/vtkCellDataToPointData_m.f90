@@ -1,4 +1,4 @@
-! Stage14K20EG: native-style OOP binding to vtkCellDataToPointData.
+! native-style OOP binding to vtkCellDataToPointData.
 ! Cell arrays are averaged onto incident points by VTK; values are interpolated,
 ! not guaranteed to reproduce the original cell values at each point.
 module vtkCellDataToPointData_m

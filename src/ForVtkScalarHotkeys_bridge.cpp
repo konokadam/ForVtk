@@ -35,7 +35,6 @@
 
 #define API __declspec(dllexport)
 
-// BEGIN inlined: #include "rc3c2b_hotkeys_bridge.inc"
 #include <vtkRenderWindowInteractor.h>
 #include <vtkRenderWindow.h>
 #include <vtkDataSetMapper.h>
@@ -80,11 +79,11 @@ extern "C" API int fv_c2b_enable_scalar_hotkeys(void* i, void* m, void* l, void*
             s->lut->Build();
             s->bar->SetTitle(temp ? "Temperature" : "Pressure");
             s->mapper->Modified();
-            std::cout << "RC3-C2B VARIABLE: " << (temp ? "Temperature" : "Pressure") << std::endl;
+            std::cout << "Scalar display VARIABLE: " << (temp ? "Temperature" : "Pressure") << std::endl;
         } else if (key == "b" || key == "B") {
             s->visible = !s->visible;
             s->bar->SetVisibility(s->visible ? 1 : 0);
-            std::cout << "RC3-C2B SCALAR BAR: " << (s->visible ? "ON" : "OFF") << std::endl;
+            std::cout << "Scalar display SCALAR BAR: " << (s->visible ? "ON" : "OFF") << std::endl;
         } else {
             return;
         }
@@ -94,8 +93,6 @@ extern "C" API int fv_c2b_enable_scalar_hotkeys(void* i, void* m, void* l, void*
     callback->Delete();
     return 1;
 }
-// END inlined: src/rc3c2b_hotkeys_bridge.inc
-// BEGIN inlined: #include "rc3c7_cell_field_bridge.inc"
 #include <vtkDataSetMapper.h>
 #include <vtkRenderWindowInteractor.h>
 #include <vtkRenderWindow.h>
@@ -104,7 +101,7 @@ extern "C" API int fv_c2b_enable_scalar_hotkeys(void* i, void* m, void* l, void*
 #include <string>
 #include <iostream>
 
-extern "C" API int fv_rc3c7_enable_association_hotkeys(void* i,void* m) {
+extern "C" API int ForVtkScalarHotkeys_EnableAssociationHotkeys(void* i,void* m) {
     if(!i || !m) return 0;
     auto* iren=static_cast<vtkRenderWindowInteractor*>(i);
     if(!iren->GetRenderWindow()) return 0;
@@ -118,10 +115,10 @@ extern "C" API int fv_rc3c7_enable_association_hotkeys(void* i,void* m) {
         const std::string key=iren->GetKeySym()?iren->GetKeySym():"";
         if(key=="n" || key=="N") {
             mapper->SetScalarModeToUsePointFieldData();
-            std::cout<<"RC3-C7 ASSOCIATION: POINT"<<std::endl;
+            std::cout<<"Scalar display ASSOCIATION: POINT"<<std::endl;
         } else if(key=="h" || key=="H") {
             mapper->SetScalarModeToUseCellFieldData();
-            std::cout<<"RC3-C7 ASSOCIATION: CELL"<<std::endl;
+            std::cout<<"Scalar display ASSOCIATION: CELL"<<std::endl;
         } else return;
         mapper->Modified();
         if(iren->GetRenderWindow()) iren->GetRenderWindow()->Render();
@@ -130,8 +127,6 @@ extern "C" API int fv_rc3c7_enable_association_hotkeys(void* i,void* m) {
     cb->Delete();
     return 1;
 }
-// END inlined: src/rc3c7_cell_field_bridge.inc
-// BEGIN inlined: #include "rc3c8_range_bridge.inc"
 #include <vtkDataSetMapper.h>
 #include <vtkDataSet.h>
 #include <vtkPointData.h>
@@ -155,7 +150,7 @@ struct ForVtkC8State {
     bool automatic = true;
     bool visible = true;
 };
-extern "C" API int fv_rc3c8_enable_range_hotkeys(void* i,void* m,void* l,void* b) {
+extern "C" API int ForVtkScalarHotkeys_EnableRangeHotkeys(void* i,void* m,void* l,void* b) {
     if (!i || !m || !l || !b) return 0;
     auto* iren=static_cast<vtkRenderWindowInteractor*>(i);
     if (!iren->GetRenderWindow()) return 0;
@@ -194,7 +189,7 @@ extern "C" API int fv_rc3c8_enable_range_hotkeys(void* i,void* m,void* l,void* b
                           :dataset->GetCellData()->GetArray(name);
             }
             if(a && a->GetNumberOfTuples()>0) a->GetRange(range,0);
-            else {std::cerr<<"RC3-C8: missing or empty array "<<name<<std::endl;return;}
+            else {std::cerr<<"Scalar range: missing or empty array "<<name<<std::endl;return;}
         }
         if(!std::isfinite(range[0]) || !std::isfinite(range[1])) return;
         if(range[0]==range[1]) {range[0]-=0.5;range[1]+=0.5;}
@@ -203,7 +198,7 @@ extern "C" API int fv_rc3c8_enable_range_hotkeys(void* i,void* m,void* l,void* b
         s->lut->Build();
         s->bar->SetTitle(s->temperature?"Temperature":"Pressure");
         s->mapper->Modified();
-        std::cout<<"RC3-C8 "<<(s->point?"POINT":"CELL")<<" "<<name
+        std::cout<<"Scalar range "<<(s->point?"POINT":"CELL")<<" "<<name
                  <<" "<<(s->automatic?"AUTO":"MANUAL")
                  <<" range=["<<range[0]<<","<<range[1]<<"]"<<std::endl;
         iren->GetRenderWindow()->Render();
@@ -212,4 +207,3 @@ extern "C" API int fv_rc3c8_enable_range_hotkeys(void* i,void* m,void* l,void* b
     cb->Delete();
     return 1;
 }
-// END inlined: src/rc3c8_range_bridge.inc

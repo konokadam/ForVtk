@@ -5,6 +5,6 @@ program forvtk_installed_sdk_smoke
     type(vtkXMLUnstructuredGridReader) :: reader
 
     call reader%New()
-    print '(a)', 'EO_FIX8G32E_EXTERNAL_SDK_CONSUMER_PASS'
+    print '(a)', 'FORVTK_INSTALLED_SDK_SMOKE_PASS'
     call reader%Delete()
 end program forvtk_installed_sdk_smoke

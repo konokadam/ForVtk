@@ -18,7 +18,7 @@ module vtkRenderWindowInteractor_m
     end type
 
     interface
-        integer(c_int) function enable_keys(i,m,f0,f1) bind(C,name="fv_stage14k3_enable_pvd_hotkeys")
+        integer(c_int) function enable_keys(i,m,f0,f1) bind(C,name="ForVtkPVDSeriesViewer_EnablePVDHotkeys")
             import c_ptr, c_int, c_char
             type(c_ptr), value :: i,m
             character(c_char), intent(in) :: f0(*),f1(*)

@@ -1,4 +1,4 @@
-// RC2G-D: Parallel XML writers (single piece smoke test).
+// Parallel XML writers (single piece smoke test).
 #include <vtkXMLPUnstructuredGridWriter.h>
 #include <vtkXMLPPolyDataWriter.h>
 #include <vtkUnstructuredGrid.h>

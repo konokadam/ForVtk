@@ -1,4 +1,3 @@
-// BEGIN inlined: #include "rc2lb_ensight_bridge.inc"
 // Include outside an existing extern "C" block in src/bridge.cpp.
 #include <vtkEnSightGoldReader.h>
 #include <vtkMultiBlockDataSet.h>
@@ -40,10 +39,8 @@ __declspec(dllexport) void* fv_lb_ensight_output(void* p) {
  mb->Register(nullptr);return mb;
 }
 }
-// END inlined: src/rc2lb_ensight_bridge.inc
 
-// BEGIN inlined: #include "rc2lc2_ensight_bridge.inc"
-// RC2L-C2: include in bridge.cpp OUTSIDE any existing extern "C" block.
+// Native bridge implementation.
 #include <vtkEnSightGoldReader.h>
 #include <vtkMultiBlockDataSet.h>
 #include <vtkCompositeDataIterator.h>
@@ -53,7 +50,7 @@ __declspec(dllexport) void* fv_lb_ensight_output(void* p) {
 #include <vtkDataArray.h>
 #include <vtkSmartPointer.h>
 #include <cstring>
-namespace rc2lc2 {
+namespace ensight_parts {
 static vtkDataSet* part(void* reader, int index) {
  if (!reader || index<0) return nullptr;
  auto* root=static_cast<vtkEnSightGoldReader*>(reader)->GetOutput();
@@ -83,7 +80,7 @@ __declspec(dllexport) int fv_lc2_ensight_part_count(void* reader) {
 __declspec(dllexport) int fv_lc2_ensight_part_info(void* reader,int index,int* np,int* nc,double* x0) {
  if(!np||!nc||!x0) return 0;
  *np=0;*nc=0;*x0=0;
- auto* ds=rc2lc2::part(reader,index);
+ auto* ds=ensight_parts::part(reader,index);
  if(!ds||ds->GetNumberOfPoints()<1) return 0;
  *np=static_cast<int>(ds->GetNumberOfPoints());
  *nc=static_cast<int>(ds->GetNumberOfCells());
@@ -91,7 +88,7 @@ __declspec(dllexport) int fv_lc2_ensight_part_info(void* reader,int index,int* n
 }
 __declspec(dllexport) int fv_lc2_ensight_scalar(void* reader,int index,int association,const char* name,int tuple,double* value) {
  if(!name||!value||tuple<0) return 0;
- auto* ds=rc2lc2::part(reader,index);if(!ds)return 0;
+ auto* ds=ensight_parts::part(reader,index);if(!ds)return 0;
  vtkDataArray* a=nullptr;
  if(association==0) a=ds->GetPointData()->GetArray(name);
  else if(association==1) a=ds->GetCellData()->GetArray(name);
@@ -100,4 +97,3 @@ __declspec(dllexport) int fv_lc2_ensight_scalar(void* reader,int index,int assoc
  *value=a->GetComponent(tuple,0);return 1;
 }
 }
-// END inlined: src/rc2lc2_ensight_bridge.inc

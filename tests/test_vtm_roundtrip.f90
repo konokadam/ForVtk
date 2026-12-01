@@ -1,4 +1,4 @@
-! Stage14K20EM: VTM round-trip via native-style Fortran OOP reader/writer.
+! VTM round-trip via native-style Fortran OOP reader/writer.
 ! Fixture generation and recursive verification are ForVtk-specific test helpers.
 program test_vtm_roundtrip
     use, intrinsic :: iso_c_binding, only: c_ptr, c_int, c_double, c_char, c_null_char
@@ -68,7 +68,7 @@ program test_vtm_roundtrip
         end block
     end if
 
-    print '(A)', 'STAGE14K20EM_ROUNDTRIP_PASS'
+    print '(A)', 'VTM_ROUNDTRIP_PASS'
 
     call restored%Delete()
     call original%Delete()

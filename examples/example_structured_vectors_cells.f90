@@ -56,7 +56,7 @@ program example_structured_vectors_cells
     call attach_fields(structured)
     call verify_fields(structured, 'VTS')
 
-    print *, 'RC3-A7C STRUCTURED CELL/VECTOR EXTRACTION PASS (3/3)'
+    print *, 'Structured cell and vector extraction completed successfully.'
 
 contains
 

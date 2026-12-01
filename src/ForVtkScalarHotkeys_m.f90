@@ -13,12 +13,12 @@ module ForVtkScalarHotkeys_m
             type(c_ptr), value :: i, m, l, b
             integer(c_int) :: ok
         end function
-        function association_c(i,m) bind(c,name='fv_rc3c7_enable_association_hotkeys') result(ok)
+        function association_c(i,m) bind(c,name='ForVtkScalarHotkeys_EnableAssociationHotkeys') result(ok)
             import c_ptr,c_int
             type(c_ptr), value :: i,m
             integer(c_int) :: ok
         end function
-        function range_c(i,m,l,b) bind(c,name='fv_rc3c8_enable_range_hotkeys') result(ok)
+        function range_c(i,m,l,b) bind(c,name='ForVtkScalarHotkeys_EnableRangeHotkeys') result(ok)
             import c_ptr,c_int
             type(c_ptr), value :: i,m,l,b
             integer(c_int) :: ok

@@ -54,9 +54,9 @@ extern "C" int ForVtk_render_structured_contour(const char* path,int fmt,int ass
    vtkNew<vtkPolyDataMapper> mapper;mapper->SetInputConnection(contour->GetOutputPort());mapper->ScalarVisibilityOff();
    vtkNew<vtkActor> actor;actor->SetMapper(mapper);actor->GetProperty()->SetLineWidth(4.0);
    vtkNew<vtkRenderer> renderer;renderer->AddActor(actor);renderer->SetBackground(0.13,0.17,0.23);renderer->ResetCamera();
-   vtkNew<vtkRenderWindow> window;window->AddRenderer(renderer);window->SetSize(850,620);window->SetWindowName("ForVtk RC3-D20O structured contour");
+   vtkNew<vtkRenderWindow> window;window->AddRenderer(renderer);window->SetSize(850,620);window->SetWindowName("ForVtk structured contour");
    vtkNew<vtkRenderWindowInteractor> interactor;interactor->SetRenderWindow(window);
-   std::puts("RC3-D20O STAGE6 GUI READY; close window to finish");std::fflush(stdout);
+   std::puts("GUI READY; close window to finish");std::fflush(stdout);
    window->Render();interactor->Initialize();interactor->Start();
   }
   return 1;

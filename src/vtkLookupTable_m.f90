@@ -54,13 +54,13 @@ module vtkLookupTable_m
             type(c_ptr), value :: p
             real(c_double), intent(out) :: range(2)
         end subroutine
-        subroutine get_color_c(p, value, rgb) bind(c,name='fv_rc3d9_lut_get_color')
+        subroutine get_color_c(p, value, rgb) bind(c,name='vtkLookupTable_GetColor')
             import c_ptr, c_double
             type(c_ptr), value :: p
             real(c_double), value :: value
             real(c_double), intent(out) :: rgb(3)
         end subroutine
-        function get_opacity_c(p, value) bind(c,name='fv_rc3d9_lut_get_opacity') result(opacity)
+        function get_opacity_c(p, value) bind(c,name='vtkLookupTable_GetOpacity') result(opacity)
             import c_ptr, c_double
             type(c_ptr), value :: p
             real(c_double), value :: value
