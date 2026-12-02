@@ -1,0 +1,13 @@
+<CodeBlocks_workspace_file>
+  <Workspace title="ForVtk">
+    <Project filename="projects/forvtk.cbp" active="1" />
+    <Project filename="projects/forvtk_fortran.cbp" active="0" />
+    <Project filename="projects/forvtk_pvd_collection.cbp" active="0" />
+    <Project filename="projects/example_unstructured_grid.cbp" active="0" />
+    <Project filename="projects/example_polydata.cbp" active="0" />
+    <Project filename="projects/example_rectilinear_grid.cbp" active="0" />
+    <Project filename="projects/example_structured_grid.cbp" active="0" />
+    <Project filename="projects/example_image_data.cbp" active="0" />
+    <Project filename="projects/example_multiblock.cbp" active="0" />
+  </Workspace>
+</CodeBlocks_workspace_file>

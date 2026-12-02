@@ -4,7 +4,7 @@
 
 [English](../README.md) | Türkçe
 
-# ForVtk v0.1.3-beta
+# ForVtk v0.1.4-beta
 
 VTK 9.6 için nesne yönelimli Fortran binding. Native VTK isimleri önceliklidir; ForVtk önekli yardımcılar projeye özgüdür.
 
@@ -43,6 +43,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\ide\visual_studio\open_vis
 
 Release | x64 seçin, Build Solution ile derleyin, bir öğreticiyi başlangıç projesi yapın ve Ctrl+F5 ile çalıştırın. Betik yerel başlatma ayarlarını oluşturur. Ayrıntılar: [Visual Studio derleme kılavuzu](BUILD_VISUAL_STUDIO_TR_EN.md).
 
+## Code::Blocks 25.03 – GNU Fortran (CMake olmadan)
+
+Dokuz projelik workspace, Fortran kütüphaneleri ve altı XML öğreticisi için GFortran; MSVC ile derlenmiş VTK 9.6 köprüsü için MSVC/MSBuild kullanır. Bu yol Intel ifx gerektirmez. Windows Release x64 ve GFortran 15.2.0 ile test edilmiştir.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\ide\codeblocks\open_codeblocks.ps1
+```
+
+Önce üç kütüphaneyi sırasıyla, ardından öğreticileri derleyin. Ayrıntılar: [Code::Blocks derleme kılavuzu](BUILD_CODEBLOCKS_TR_EN.md).
+
 ## Kurulum ve derleme (CMake)
 
 Windows x64, Visual Studio 2022 C++ araçları, Intel ifx 2025.2.x, CMake 3.24+ ve uyumlu MSVC ile derlenmiş VTK 9.6 gerekir. Intel/Visual Studio ortamını başlatın; yolları kurulumunuza göre değiştirin. Komutları kaynak kökünde çalıştırın. VTK ve derleyici çalışma zamanı DLL dosyaları ayrıca edinilmelidir.
@@ -62,7 +72,7 @@ $env:Path = "$PWD\sdk\bin;C:\Program Files (x86)\VTK\bin;" + $env:Path
 
 ## Kapsam
 
-VTU, VTP, VTR, VTS, VTI, VTM seri XML okuma/yazma. Altı öğretici örnek seçili dizileri Fortran'a aktarır, bağımsız nesne oluşturur, yazar ve yeniden okur. Görselleştirme için `gui` kullanın. [Örnekler](EXAMPLES.md), [sınıf envanteri](CLASS_METHOD_MATRIX_TR_EN.md), [doğrulama](VALIDATION.md), [VTK sabitleri](VTK_CONSTANTS.md). SDK Windows Release ve derleyiciye özgüdür; uyumlu ifx modülleri gerekir. Linux/GFortran doğrulanmadı. Legacy ve paralel formatlar doğrulanmış yayın kapsamı dışındadır. VTK indeksleri sıfır tabanlıdır. Özgün ForVtk katkıları MIT lisanslıdır.
+VTU, VTP, VTR, VTS, VTI, VTM seri XML okuma/yazma. Altı öğretici örnek seçili dizileri Fortran'a aktarır, bağımsız nesne oluşturur, yazar ve yeniden okur. Görselleştirme için `gui` kullanın. [Örnekler](EXAMPLES.md), [sınıf envanteri](CLASS_METHOD_MATRIX_TR_EN.md), [doğrulama](VALIDATION.md), [VTK sabitleri](VTK_CONSTANTS.md). SDK Windows Release ve derleyiciye özgüdür; uyumlu ifx modülleri gerekir. Windows GFortran desteği Code::Blocks yoluyla doğrulanmıştır; Linux doğrulanmamıştır. Legacy ve paralel formatlar doğrulanmış yayın kapsamı dışındadır. VTK indeksleri sıfır tabanlıdır. Özgün ForVtk katkıları MIT lisanslıdır.
 
 ## Fortran Binding Standard (FBS-1.0)
 

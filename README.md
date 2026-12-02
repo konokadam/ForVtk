@@ -4,7 +4,7 @@
 
 English | [Türkçe](docs/README_TR.md)
 
-# ForVtk v0.1.3-beta
+# ForVtk v0.1.4-beta
 
 Fortran object-oriented bindings for VTK 9.6. Native VTK class and method names are preferred; ForVtk-prefixed helpers are project-specific. [Türkçe](docs/README_TR.md).
 
@@ -43,6 +43,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\ide\visual_studio\open_vis
 
 Select Release | x64, build the solution, set a tutorial as startup project and press Ctrl+F5. The script generates local launch settings. See the [Visual Studio build guide](docs/BUILD_VISUAL_STUDIO_TR_EN.md).
 
+## Code::Blocks 25.03 – GNU Fortran (without CMake)
+
+The nine-project workspace uses GFortran for the Fortran libraries and six XML tutorials, and MSVC/MSBuild for the C++ bridge to MSVC-built VTK 9.6. Intel ifx is not required for this route. Windows Release x64 with GFortran 15.2.0 has been tested.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\ide\codeblocks\open_codeblocks.ps1
+```
+
+Build the three libraries in order, then the tutorials. See the [Code::Blocks build guide](docs/BUILD_CODEBLOCKS_TR_EN.md).
+
 ## Requirements and build (CMake)
 
 Windows x64, Visual Studio 2022 with C++ tools, Intel ifx 2025.2.x, CMake 3.24+, and compatible MSVC-built VTK 9.6 with the components requested in CMakeLists.txt. Use an initialized Intel/Visual Studio environment and adjust paths. Run from the source root. VTK and compiler runtime DLLs must be obtained separately.
@@ -62,7 +72,7 @@ $env:Path = "$PWD\sdk\bin;C:\Program Files (x86)\VTK\bin;" + $env:Path
 
 ## Scope and limitations
 
-Serial XML VTU, VTP, VTR, VTS, VTI and VTM read/write. Six tutorials extract selected arrays into Fortran, rebuild, write and reload; use `gui` for visualization. See [tutorials](examples/tutorials/README.md), [example guide](docs/EXAMPLES.md), [source inventory](docs/CLASS_METHOD_MATRIX_TR_EN.md), [validation](docs/VALIDATION.md) and [VTK constants](docs/VTK_CONSTANTS.md). The installed SDK is Windows Release and compiler-specific; use compatible ifx module files. Linux/GFortran and other configurations are not certified. Legacy and parallel formats are outside the validated release scope. VTK indices are zero-based. MIT license applies to original ForVtk contributions; see third-party notices.
+Serial XML VTU, VTP, VTR, VTS, VTI and VTM read/write. Six tutorials extract selected arrays into Fortran, rebuild, write and reload; use `gui` for visualization. See [tutorials](examples/tutorials/README.md), [example guide](docs/EXAMPLES.md), [source inventory](docs/CLASS_METHOD_MATRIX_TR_EN.md), [validation](docs/VALIDATION.md) and [VTK constants](docs/VTK_CONSTANTS.md). The installed SDK is Windows Release and compiler-specific; use compatible ifx module files. Windows GFortran is validated through the Code::Blocks route; Linux and other configurations are not certified. Legacy and parallel formats are outside the validated release scope. VTK indices are zero-based. MIT license applies to original ForVtk contributions; see third-party notices.
 
 ## Fortran Binding Standard (FBS-1.0)
 

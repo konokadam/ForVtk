@@ -1,0 +1,14 @@
+*.layout
+*.depend
+*.cbp.user
+*.workspace.user
+
+# Generated compiler and linker outputs
+*.mod
+*.smod
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.exe

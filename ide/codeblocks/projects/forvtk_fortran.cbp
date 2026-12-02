@@ -1,0 +1,111 @@
+<CodeBlocks_project_file>
+  <FileVersion major="1" minor="6" />
+  <Project>
+    <Option title="forvtk_fortran" />
+    <Option makefile="forvtk_fortran.mak" />
+    <Option makefile_is_custom="1" />
+    <Option compiler="gfortran" />
+    <Build>
+      <Target title="Release">
+        <Option type="2" />
+        <Option compiler="gfortran" />
+        <Option output="../../../build_cb/Release/fortran/libforvtk_fortran.a" prefix_auto="0" extension_auto="0" />
+      </Target>
+    </Build>
+    <Unit filename="../../../src/vtk_dataset_access_abi_m.f90" />
+    <Unit filename="../../../src/vtk_ensight_abi_m.f90" />
+    <Unit filename="../../../src/vtk_ensight_variables_abi_m.f90" />
+    <Unit filename="../../../src/vtk_generic_array_abi_m.f90" />
+    <Unit filename="../../../src/vtk_legacy_abi_m.f90" />
+    <Unit filename="../../../src/vtk_multiblock_abi_m.f90" />
+    <Unit filename="../../../src/vtk_obj_abi_m.f90" />
+    <Unit filename="../../../src/vtk_obj_export_abi_m.f90" />
+    <Unit filename="../../../src/vtk_parallel_structured_abi_m.f90" />
+    <Unit filename="../../../src/vtk_parallel_structured_writer_abi_m.f90" />
+    <Unit filename="../../../src/vtk_parallel_writer_abi_m.f90" />
+    <Unit filename="../../../src/vtk_parallel_xml_abi_m.f90" />
+    <Unit filename="../../../src/vtk_ply_abi_m.f90" />
+    <Unit filename="../../../src/vtk_ply_rgb_abi_m.f90" />
+    <Unit filename="../../../src/vtk_precision_m.f90" />
+    <Unit filename="../../../src/vtk_stl_abi_m.f90" />
+    <Unit filename="../../../src/vtk_vector_fixture_abi_m.f90" />
+    <Unit filename="../../../src/vtkCellType_m.f90" />
+    <Unit filename="../../../src/vtkDataObject_m.f90" />
+    <Unit filename="../../../src/vtkDataSetAttributes_m.f90" />
+    <Unit filename="../../../src/vtkMapper_m.f90" />
+    <Unit filename="../../../src/vtkObjectHandle_m.f90" />
+    <Unit filename="../../../src/vtkType_m.f90" />
+    <Unit filename="../../../src/ForVtkPrecision_m.f90" />
+    <Unit filename="../../../src/vtkDataArray_m.f90" />
+    <Unit filename="../../../src/vtkDoubleArray_m.f90" />
+    <Unit filename="../../../src/vtkLookupTable_m.f90" />
+    <Unit filename="../../../src/vtkPoints_m.f90" />
+    <Unit filename="../../../src/vtkProperty_m.f90" />
+    <Unit filename="../../../src/vtkStringArray_m.f90" />
+    <Unit filename="../../../src/ForVtkVectorFixture_m.f90" />
+    <Unit filename="../../../src/vtkAbstractArray_m.f90" />
+    <Unit filename="../../../src/vtkScalarBarActor_m.f90" />
+    <Unit filename="../../../src/vtkCellData_m.f90" />
+    <Unit filename="../../../src/vtkPointData_m.f90" />
+    <Unit filename="../../../src/vtk_structured_common_m.f90" />
+    <Unit filename="../../../src/vtkDataSet_m.f90" />
+    <Unit filename="../../../src/vtkPolyData_m.f90" />
+    <Unit filename="../../../src/vtkUnstructuredGrid_m.f90" />
+    <Unit filename="../../../src/ForVtkDemoScalars_m.f90" />
+    <Unit filename="../../../src/vtkCellDataToPointData_m.f90" />
+    <Unit filename="../../../src/vtkContourFilter_m.f90" />
+    <Unit filename="../../../src/vtkDataExtraction_m.f90" />
+    <Unit filename="../../../src/vtkImageData_m.f90" />
+    <Unit filename="../../../src/vtkOBJExporter_m.f90" />
+    <Unit filename="../../../src/vtkOBJReader_m.f90" />
+    <Unit filename="../../../src/vtkPLYReader_m.f90" />
+    <Unit filename="../../../src/vtkPLYWriter_m.f90" />
+    <Unit filename="../../../src/vtkProbeFilter_m.f90" />
+    <Unit filename="../../../src/vtkRectilinearGrid_m.f90" />
+    <Unit filename="../../../src/vtkSTLReader_m.f90" />
+    <Unit filename="../../../src/vtkSTLWriter_m.f90" />
+    <Unit filename="../../../src/vtkStructuredExtraction_m.f90" />
+    <Unit filename="../../../src/vtkStructuredGrid_m.f90" />
+    <Unit filename="../../../src/vtkXMLPolyDataReader_m.f90" />
+    <Unit filename="../../../src/vtkXMLPolyDataWriter_m.f90" />
+    <Unit filename="../../../src/vtkXMLPPolyDataReader_m.f90" />
+    <Unit filename="../../../src/vtkXMLPPolyDataWriter_m.f90" />
+    <Unit filename="../../../src/vtkXMLPUnstructuredGridReader_m.f90" />
+    <Unit filename="../../../src/vtkXMLPUnstructuredGridWriter_m.f90" />
+    <Unit filename="../../../src/vtkXMLUnstructuredGridReader_m.f90" />
+    <Unit filename="../../../src/vtkXMLUnstructuredGridWriter_m.f90" />
+    <Unit filename="../../../src/ForVtkDataExtraction_m.f90" />
+    <Unit filename="../../../src/ForVtkPLYRGB_m.f90" />
+    <Unit filename="../../../src/ForVtkStructuredExtraction_m.f90" />
+    <Unit filename="../../../src/vtkDataSetMapper_m.f90" />
+    <Unit filename="../../../src/vtkDataSetReader_m.f90" />
+    <Unit filename="../../../src/vtkDataSetWriter_m.f90" />
+    <Unit filename="../../../src/vtkMultiBlockDataSet_m.f90" />
+    <Unit filename="../../../src/vtkPolyDataMapper_m.f90" />
+    <Unit filename="../../../src/vtkXMLImageDataReader_m.f90" />
+    <Unit filename="../../../src/vtkXMLImageDataWriter_m.f90" />
+    <Unit filename="../../../src/vtkXMLPImageDataReader_m.f90" />
+    <Unit filename="../../../src/vtkXMLPImageDataWriter_m.f90" />
+    <Unit filename="../../../src/vtkXMLPRectilinearGridReader_m.f90" />
+    <Unit filename="../../../src/vtkXMLPRectilinearGridWriter_m.f90" />
+    <Unit filename="../../../src/vtkXMLPStructuredGridReader_m.f90" />
+    <Unit filename="../../../src/vtkXMLPStructuredGridWriter_m.f90" />
+    <Unit filename="../../../src/vtkXMLRectilinearGridReader_m.f90" />
+    <Unit filename="../../../src/vtkXMLRectilinearGridWriter_m.f90" />
+    <Unit filename="../../../src/vtkXMLStructuredGridReader_m.f90" />
+    <Unit filename="../../../src/vtkXMLStructuredGridWriter_m.f90" />
+    <Unit filename="../../../src/ForVtkStructuredFields_m.f90" />
+    <Unit filename="../../../src/vtkActor_m.f90" />
+    <Unit filename="../../../src/vtkEnSightGoldReader_m.f90" />
+    <Unit filename="../../../src/vtkXMLMultiBlockDataReader_m.f90" />
+    <Unit filename="../../../src/vtkXMLMultiBlockDataWriter_m.f90" />
+    <Unit filename="../../../src/ForVtkEnSightGoldVariables_m.f90" />
+    <Unit filename="../../../src/vtkRenderer_m.f90" />
+    <Unit filename="../../../src/vtkRenderWindow_m.f90" />
+    <Unit filename="../../../src/vtkRenderWindowInteractor_m.f90" />
+    <Unit filename="../../../src/ForVtkDisplayHotkeys_m.f90" />
+    <Unit filename="../../../src/ForVtkLifecycleDiagnostics_m.f90" />
+    <Unit filename="../../../src/ForVtkScalarHotkeys_m.f90" />
+    <Extensions />
+  </Project>
+</CodeBlocks_project_file>
