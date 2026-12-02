@@ -1,0 +1,15 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="UserMacros">
+    <VTK_ROOT Condition="'$(VTK_ROOT)'==''">C:\Program Files (x86)\VTK</VTK_ROOT>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory);$(VTK_ROOT)\include\vtk-9.6;$(VTK_ROOT)\include\vtk-9.6\vtkfmt;$(VTK_ROOT)\include\vtk-9.6\vtknlohmannjson\include;$(VTK_ROOT)\include\vtk-9.6\vtknlohmannjson;$(VTK_ROOT)\include\vtk-9.6\vtkscn\include;$(VTK_ROOT)\include\vtk-9.6\vtkscn;$(VTK_ROOT)\include\vtk-9.6\token;$(VTK_ROOT)\include\vtk-9.6\vtkkissfft;$(VTK_ROOT)\include\vtk-9.6\vtkglad;$(VTK_ROOT)\include\vtk-9.6\vtkexodusII;$(VTK_ROOT)\include\vtk-9.6\vtkhdf5;$(VTK_ROOT)\include\vtk-9.6\vtkhdf5\src;$(VTK_ROOT)\include\vtk-9.6\vtkhdf5\hl\src;$(VTK_ROOT)\include\vtk-9.6\vtknetcdf;$(VTK_ROOT)\include\vtk-9.6\vtkfreetype\include;$(VTK_ROOT)\include\vtk-9.6\vtkzlib;$(VTK_ROOT)\include\vtk-9.6\vtkjsoncpp;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>vtkRenderingCore_AUTOINIT_INCLUDE="vtk_autoinit.h";FMT_SHARED;SCN_DISABLE_REGEX=0;SCN_REGEX_BACKEND=0;SCN_DISABLE_FAST_FLOAT=0;kiss_fft_scalar=double;KISSFFT_DLL_IMPORT=1;GLAD_API_CALL_EXPORT;H5_BUILT_AS_DYNAMIC_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories>$(VTK_ROOT)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>vtkIOParallelXML-9.6.lib;vtkRenderingOpenGL2-9.6.lib;vtkRenderingUI-9.6.lib;vtkInteractionStyle-9.6.lib;vtkIOExodus-9.6.lib;vtkIOPLY-9.6.lib;vtkIOExport-9.6.lib;vtkIOEnSight-9.6.lib;vtkRenderingAnnotation-9.6.lib;vtkRenderingHyperTreeGrid-9.6.lib;vtkglad-9.6.lib;opengl32.lib;vtkx11-9.6.lib;vtkexodusII-9.6.lib;vtknetcdf-9.6.lib;vtkhdf5_hl-9.6.lib;vtkhdf5-9.6.lib;shlwapi.lib;vtkIOXML-9.6.lib;vtkIOGeometry-9.6.lib;vtkIOImage-9.6.lib;vtkRenderingContext2D-9.6.lib;vtkRenderingVtkJS-9.6.lib;vtkRenderingSceneGraph-9.6.lib;vtkjsoncpp-9.6.lib;vtkIOXMLParser-9.6.lib;vtkIOLegacy-9.6.lib;vtkIOCellGrid-9.6.lib;vtkIOCore-9.6.lib;vtkFiltersCellGrid-9.6.lib;vtkRenderingFreeType-9.6.lib;vtkRenderingCore-9.6.lib;vtkfreetype-9.6.lib;vtkzlib-9.6.lib;vtkFiltersGeneral-9.6.lib;vtkFiltersCore-9.6.lib;vtkImagingCore-9.6.lib;vtkCommonExecutionModel-9.6.lib;vtkCommonDataModel-9.6.lib;vtkCommonMisc-9.6.lib;vtkCommonTransforms-9.6.lib;vtkCommonMath-9.6.lib;vtkkissfft-9.6.lib;vtkCommonCore-9.6.lib;vtkfmt-9.6.lib;vtkscn-9.6.lib;vtktoken-9.6.lib;vtksys-9.6.lib;ws2_32.lib;dbghelp.lib;psapi.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

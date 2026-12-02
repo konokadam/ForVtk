@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<VisualStudioProject ProjectType="typeApplication" ProjectCreator="Intel Fortran" Keyword="Console Application" Version="11.0" ProjectIdGuid="{DC5FD48D-9C86-595B-AA0B-822E5FB522E6}">
+  <Platforms>
+    <Platform Name="x64" />
+  </Platforms>
+  <Configurations>
+    <Configuration Name="Release|x64" UseCompiler="ifxCompiler" OutputDirectory="..\..\..\build_vs\bin\Release" IntermediateDirectory="..\..\..\build_vs\obj\example_image_data\Release" TargetName="example_image_data" ConfigurationType="typeApplication">
+      <Tool Name="VFFortranCompilerTool" AdditionalOptions="/O2" SuppressStartupBanner="true" Preprocess="preprocessYes" PreprocessorDefinitions="NDEBUG" ModulePath="$(IntDir)" RuntimeLibrary="rtMultiThreadedDLL" ExceptionHandling="0" AdditionalIncludeDirectories="$(ProjectDir)..\..\..\build_vs\obj\forvtk_fortran\Release" />
+      <Tool Name="VFLinkerTool" AdditionalOptions="/machine:x64" OutputFile="$(OutDir)\example_image_data.exe" AdditionalDependencies="forvtk_fortran.lib forvtk.lib" AdditionalLibraryDirectories="$(OutDir)" SubSystem="subSystemConsole" />
+      <Tool Name="VFResourceCompilerTool" />
+      <Tool Name="VFMidlTool" />
+      <Tool Name="VFCustomBuildTool" />
+      <Tool Name="VFPreLinkEventTool" />
+      <Tool Name="VFPreBuildEventTool" />
+      <Tool Name="VFPostBuildEventTool" />
+      <Tool Name="VFManifestTool" />
+    </Configuration>
+  </Configurations>
+  <Files>
+    <Filter Name="Source Files">
+      <File RelativePath="..\..\..\examples\tutorials\example_image_data.f90" />
+    </Filter>
+  </Files>
+  <Globals />
+</VisualStudioProject>

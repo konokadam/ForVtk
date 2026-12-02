@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<VisualStudioProject ProjectType="typeStaticLibrary" ProjectCreator="Intel Fortran" Keyword="Static Library" Version="11.0" ProjectIdGuid="{0EC758BB-DF25-5908-A93D-D85F0580D0CA}">
+  <Platforms>
+    <Platform Name="x64" />
+  </Platforms>
+  <Configurations>
+    <Configuration Name="Release|x64" UseCompiler="ifxCompiler" OutputDirectory="..\..\..\build_vs\bin\Release" IntermediateDirectory="..\..\..\build_vs\obj\forvtk_pvd_collection\Release" TargetName="forvtk_pvd_collection" ConfigurationType="typeStaticLibrary">
+      <Tool Name="VFFortranCompilerTool" AdditionalOptions="/O2" SuppressStartupBanner="true" Preprocess="preprocessYes" PreprocessorDefinitions="NDEBUG" ModulePath="$(IntDir)" RuntimeLibrary="rtMultiThreadedDLL" ExceptionHandling="0" />
+      <Tool Name="VFLibrarianTool" AdditionalOptions="/machine:x64" OutputFile="$(OutDir)\forvtk_pvd_collection.lib" />
+      <Tool Name="VFResourceCompilerTool" />
+      <Tool Name="VFMidlTool" />
+      <Tool Name="VFCustomBuildTool" />
+      <Tool Name="VFPreLinkEventTool" />
+      <Tool Name="VFPreBuildEventTool" />
+      <Tool Name="VFPostBuildEventTool" />
+      <Tool Name="VFManifestTool" />
+    </Configuration>
+  </Configurations>
+  <Files>
+    <Filter Name="Source Files">
+      <File RelativePath="..\..\..\src\ForVtkPVDCollection_m.f90" />
+    </Filter>
+  </Files>
+  <Globals />
+</VisualStudioProject>

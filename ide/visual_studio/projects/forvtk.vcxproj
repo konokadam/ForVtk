@@ -1,0 +1,71 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{28AFAA10-6244-3128-89E4-E6B33E217823}</ProjectGuid><Keyword>Win32Proj</Keyword><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><ConfigurationType>DynamicLibrary</ConfigurationType><PlatformToolset>v143</PlatformToolset><CharacterSet>MultiByte</CharacterSet><UseDebugLibraries>false</UseDebugLibraries></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets"><Import Project="..\properties\VTK.props" /></ImportGroup>
+  <PropertyGroup><OutDir>$(ProjectDir)..\..\..\build_vs\bin\$(Configuration)\</OutDir><IntDir>$(ProjectDir)..\..\..\build_vs\obj\forvtk\$(Configuration)\</IntDir><TargetName>forvtk</TargetName><LinkIncremental>false</LinkIncremental></PropertyGroup>
+  <ItemDefinitionGroup><ClCompile><LanguageStandard>stdcpp17</LanguageStandard><RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary><Optimization>MaxSpeed</Optimization><ExceptionHandling>Sync</ExceptionHandling><PrecompiledHeader>NotUsing</PrecompiledHeader><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions><PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;forvtk_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile><Link><ImportLibrary>$(OutDir)forvtk.lib</ImportLibrary><SubSystem>Console</SubSystem></Link></ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\src\ForVtk_exodus_link_anchor.cpp" />
+    <ClCompile Include="..\..\..\src\vtkPoints_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkDoubleArray_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkUnstructuredGrid_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkXMLUnstructuredGridReader_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkXMLUnstructuredGridWriter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkPolyData_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkXMLPolyDataReader_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkXMLPolyDataWriter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkRectilinearGrid_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkStructuredData_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkXMLStructuredReader_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkXMLStructuredWriter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkMultiBlockDataSet_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkXMLMultiBlockDataReader_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkXMLMultiBlockDataWriter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkDataSetAttributes_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkContourFilter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkActor_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkDataSetMapper_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkRenderer_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkRenderWindow_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkRenderWindowInteractor_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkScalarBarActor_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkLookupTable_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkDataSet_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkDataArray_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkFieldData_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkXMLParallelReader_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkXMLParallelStructuredReader_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkXMLParallelWriter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkXMLParallelStructuredWriter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkSTLReader_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkSTLWriter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkPLYReader_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkPLYWriter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkOBJReader_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkDataSetReader_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkDataSetWriter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkEnSightGoldReader_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkPLYRGB_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkOBJExporter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkVectorFixture_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkDemoScalars_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkPointData_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkParallelPiecePipeline_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkDisplayHotkeys_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkScalarHotkeys_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkContourDiagnostics_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkPVDSeriesViewer_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkObjectLifecycle_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkPolyDataMapper_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkStringArray_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkProbeFilter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkCellDataToPointData_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkProperty_bridge.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

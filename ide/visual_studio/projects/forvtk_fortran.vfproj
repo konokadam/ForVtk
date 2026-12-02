@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='utf-8'?>
+<VisualStudioProject ProjectType="typeStaticLibrary" ProjectCreator="Intel Fortran" Keyword="Static Library" Version="11.0" ProjectIdGuid="{8ED30ECE-5D03-510F-BB45-7287F9470C4E}">
+  <Platforms>
+    <Platform Name="x64" />
+  </Platforms>
+  <Configurations>
+    <Configuration Name="Release|x64" UseCompiler="ifxCompiler" OutputDirectory="..\..\..\build_vs\bin\Release" IntermediateDirectory="..\..\..\build_vs\obj\forvtk_fortran\Release" TargetName="forvtk_fortran" ConfigurationType="typeStaticLibrary">
+      <Tool Name="VFFortranCompilerTool" AdditionalOptions="/O2" SuppressStartupBanner="true" Preprocess="preprocessYes" PreprocessorDefinitions="NDEBUG" ModulePath="$(IntDir)" RuntimeLibrary="rtMultiThreadedDLL" ExceptionHandling="0" />
+      <Tool Name="VFLibrarianTool" AdditionalOptions="/machine:x64" OutputFile="$(OutDir)\forvtk_fortran.lib" />
+      <Tool Name="VFResourceCompilerTool" />
+      <Tool Name="VFMidlTool" />
+      <Tool Name="VFCustomBuildTool" />
+      <Tool Name="VFPreLinkEventTool" />
+      <Tool Name="VFPreBuildEventTool" />
+      <Tool Name="VFPostBuildEventTool" />
+      <Tool Name="VFManifestTool" />
+    </Configuration>
+  </Configurations>
+  <Files>
+    <Filter Name="Source Files">
+      <File RelativePath="..\..\..\src\ForVtkDataExtraction_m.f90" />
+      <File RelativePath="..\..\..\src\ForVtkDemoScalars_m.f90" />
+      <File RelativePath="..\..\..\src\ForVtkDisplayHotkeys_m.f90" />
+      <File RelativePath="..\..\..\src\ForVtkEnSightGoldVariables_m.f90" />
+      <File RelativePath="..\..\..\src\ForVtkLifecycleDiagnostics_m.f90" />
+      <File RelativePath="..\..\..\src\ForVtkPLYRGB_m.f90" />
+      <File RelativePath="..\..\..\src\ForVtkPrecision_m.f90" />
+      <File RelativePath="..\..\..\src\ForVtkScalarHotkeys_m.f90" />
+      <File RelativePath="..\..\..\src\ForVtkStructuredExtraction_m.f90" />
+      <File RelativePath="..\..\..\src\ForVtkStructuredFields_m.f90" />
+      <File RelativePath="..\..\..\src\ForVtkVectorFixture_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_dataset_access_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_ensight_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_ensight_variables_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_generic_array_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_legacy_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_multiblock_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_obj_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_obj_export_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_parallel_structured_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_parallel_structured_writer_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_parallel_writer_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_parallel_xml_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_ply_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_ply_rgb_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_precision_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_stl_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_structured_common_m.f90" />
+      <File RelativePath="..\..\..\src\vtk_vector_fixture_abi_m.f90" />
+      <File RelativePath="..\..\..\src\vtkAbstractArray_m.f90" />
+      <File RelativePath="..\..\..\src\vtkActor_m.f90" />
+      <File RelativePath="..\..\..\src\vtkCellData_m.f90" />
+      <File RelativePath="..\..\..\src\vtkCellDataToPointData_m.f90" />
+      <File RelativePath="..\..\..\src\vtkCellType_m.f90" />
+      <File RelativePath="..\..\..\src\vtkContourFilter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkDataArray_m.f90" />
+      <File RelativePath="..\..\..\src\vtkDataExtraction_m.f90" />
+      <File RelativePath="..\..\..\src\vtkDataObject_m.f90" />
+      <File RelativePath="..\..\..\src\vtkDataSet_m.f90" />
+      <File RelativePath="..\..\..\src\vtkDataSetAttributes_m.f90" />
+      <File RelativePath="..\..\..\src\vtkDataSetMapper_m.f90" />
+      <File RelativePath="..\..\..\src\vtkDataSetReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkDataSetWriter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkDoubleArray_m.f90" />
+      <File RelativePath="..\..\..\src\vtkEnSightGoldReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkImageData_m.f90" />
+      <File RelativePath="..\..\..\src\vtkLookupTable_m.f90" />
+      <File RelativePath="..\..\..\src\vtkMapper_m.f90" />
+      <File RelativePath="..\..\..\src\vtkMultiBlockDataSet_m.f90" />
+      <File RelativePath="..\..\..\src\vtkObjectHandle_m.f90" />
+      <File RelativePath="..\..\..\src\vtkOBJExporter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkOBJReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkPLYReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkPLYWriter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkPointData_m.f90" />
+      <File RelativePath="..\..\..\src\vtkPoints_m.f90" />
+      <File RelativePath="..\..\..\src\vtkPolyData_m.f90" />
+      <File RelativePath="..\..\..\src\vtkPolyDataMapper_m.f90" />
+      <File RelativePath="..\..\..\src\vtkProbeFilter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkProperty_m.f90" />
+      <File RelativePath="..\..\..\src\vtkRectilinearGrid_m.f90" />
+      <File RelativePath="..\..\..\src\vtkRenderer_m.f90" />
+      <File RelativePath="..\..\..\src\vtkRenderWindow_m.f90" />
+      <File RelativePath="..\..\..\src\vtkRenderWindowInteractor_m.f90" />
+      <File RelativePath="..\..\..\src\vtkScalarBarActor_m.f90" />
+      <File RelativePath="..\..\..\src\vtkSTLReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkSTLWriter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkStringArray_m.f90" />
+      <File RelativePath="..\..\..\src\vtkStructuredExtraction_m.f90" />
+      <File RelativePath="..\..\..\src\vtkStructuredGrid_m.f90" />
+      <File RelativePath="..\..\..\src\vtkType_m.f90" />
+      <File RelativePath="..\..\..\src\vtkUnstructuredGrid_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLImageDataReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLImageDataWriter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLMultiBlockDataReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLMultiBlockDataWriter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLPImageDataReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLPImageDataWriter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLPolyDataReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLPolyDataWriter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLPPolyDataReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLPPolyDataWriter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLPRectilinearGridReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLPRectilinearGridWriter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLPStructuredGridReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLPStructuredGridWriter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLPUnstructuredGridReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLPUnstructuredGridWriter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLRectilinearGridReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLRectilinearGridWriter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLStructuredGridReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLStructuredGridWriter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLUnstructuredGridReader_m.f90" />
+      <File RelativePath="..\..\..\src\vtkXMLUnstructuredGridWriter_m.f90" />
+    </Filter>
+  </Files>
+  <Globals />
+</VisualStudioProject>

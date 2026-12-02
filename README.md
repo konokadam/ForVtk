@@ -4,7 +4,7 @@
 
 English | [Türkçe](docs/README_TR.md)
 
-# ForVtk v0.1.2-beta
+# ForVtk v0.1.3-beta
 
 Fortran object-oriented bindings for VTK 9.6. Native VTK class and method names are preferred; ForVtk-prefixed helpers are project-specific. [Türkçe](docs/README_TR.md).
 
@@ -29,32 +29,21 @@ The nightly API reference may differ from the validated VTK 9.6 release.
 - Mesh, contour, scalar bar, lookup table, interactive visualization and PVD time-series examples.
 - 24 main example targets and one independent SDK consumer.
 
-## VTK named constants
-
-Six modules expose 231 VTK 9.6 constants as public Fortran integer parameters. Their values have been checked against native C++ headers and through the installed SDK.
-
-| Module | Constants |
-|---|---:|
-| `vtkCellType_m` | 67 |
-| `vtkType_m` | 86 |
-| `vtkDataObject_m` | 20 |
-| `vtkDataSetAttributes_m` | 28 |
-| `vtkMapper_m` | 18 |
-| `vtkProperty_m` | 12 |
-
-```fortran
-use vtkCellType_m, only: VTK_TETRA
-use vtkMapper_m, only: VTK_SCALAR_MODE_USE_POINT_FIELD_DATA
-use vtkProperty_m, only: VTK_SURFACE
-```
-
-See [VTK constants](docs/VTK_CONSTANTS.md) for details. Use selective `use, only:` imports to avoid name collisions. This list does not represent complete VTK enum or method coverage.
-
 ## Library architecture
 
-The Fortran application uses the compiler-specific `forvtk_fortran.lib` static library and `.mod` files. The C++ bridge uses `forvtk.dll` and its import library to access separately installed VTK libraries. The validated configuration is CMake + Visual Studio + Intel ifx, Release x64.
+The Fortran application uses the compiler-specific `forvtk_fortran.lib` static library and `.mod` files. The C++ bridge uses `forvtk.dll` and its import library to access separately installed VTK libraries. Both CMake and native Visual Studio projects support Intel ifx, Release x64.
 
-## Requirements and build
+## Visual Studio 2022 – Intel oneAPI (without CMake)
+
+`ide/visual_studio/ForVtk.sln` contains three libraries and six XML tutorials. Install Visual Studio C++ tools, Intel ifx with Visual Studio integration, and MSVC-built VTK 9.6. Only Release x64 has been validated. CMake is not required for this route.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\ide\visual_studio\open_visual_studio.ps1
+```
+
+Select Release | x64, build the solution, set a tutorial as startup project and press Ctrl+F5. The script generates local launch settings. See the [Visual Studio build guide](docs/BUILD_VISUAL_STUDIO_TR_EN.md).
+
+## Requirements and build (CMake)
 
 Windows x64, Visual Studio 2022 with C++ tools, Intel ifx 2025.2.x, CMake 3.24+, and compatible MSVC-built VTK 9.6 with the components requested in CMakeLists.txt. Use an initialized Intel/Visual Studio environment and adjust paths. Run from the source root. VTK and compiler runtime DLLs must be obtained separately.
 
@@ -73,7 +62,7 @@ $env:Path = "$PWD\sdk\bin;C:\Program Files (x86)\VTK\bin;" + $env:Path
 
 ## Scope and limitations
 
-Serial XML VTU, VTP, VTR, VTS, VTI and VTM read/write. Six tutorials extract selected arrays into Fortran, rebuild, write and reload; use `gui` for visualization. See [tutorials](examples/tutorials/README.md), [example guide](docs/EXAMPLES.md), [source inventory](docs/CLASS_METHOD_MATRIX_TR_EN.md) and [validation](docs/VALIDATION.md). The installed SDK is Windows Release and compiler-specific; use compatible ifx module files. Linux/GFortran and other configurations are not certified. Legacy and parallel formats are outside the validated release scope. VTK indices are zero-based. MIT license applies to original ForVtk contributions; see third-party notices.
+Serial XML VTU, VTP, VTR, VTS, VTI and VTM read/write. Six tutorials extract selected arrays into Fortran, rebuild, write and reload; use `gui` for visualization. See [tutorials](examples/tutorials/README.md), [example guide](docs/EXAMPLES.md), [source inventory](docs/CLASS_METHOD_MATRIX_TR_EN.md), [validation](docs/VALIDATION.md) and [VTK constants](docs/VTK_CONSTANTS.md). The installed SDK is Windows Release and compiler-specific; use compatible ifx module files. Linux/GFortran and other configurations are not certified. Legacy and parallel formats are outside the validated release scope. VTK indices are zero-based. MIT license applies to original ForVtk contributions; see third-party notices.
 
 ## Fortran Binding Standard (FBS-1.0)
 

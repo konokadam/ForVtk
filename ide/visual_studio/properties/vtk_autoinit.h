@@ -1,0 +1,2 @@
+#pragma once
+#define vtkRenderingCore_AUTOINIT 3(vtkInteractionStyle,vtkRenderingOpenGL2,vtkRenderingUI)

@@ -51,7 +51,7 @@ configure_file(
   "${CMAKE_CURRENT_BINARY_DIR}/ForVtkTargets.cmake" @ONLY)
 write_basic_package_version_file(
   "${CMAKE_CURRENT_BINARY_DIR}/ForVtkConfigVersion.cmake"
-  VERSION 0.1.2 COMPATIBILITY SameMajorVersion)
+  VERSION 0.1.3 COMPATIBILITY SameMajorVersion)
 install(FILES
   "${CMAKE_CURRENT_BINARY_DIR}/ForVtkConfig.cmake"
   "${CMAKE_CURRENT_BINARY_DIR}/ForVtkConfigVersion.cmake"

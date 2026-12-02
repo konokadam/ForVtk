@@ -1,0 +1,71 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "forvtk", "projects\forvtk.vcxproj", "{28AFAA10-6244-3128-89E4-E6B33E217823}"
+EndProject
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7C42}") = "forvtk_fortran", "projects\forvtk_fortran.vfproj", "{8ED30ECE-5D03-510F-BB45-7287F9470C4E}"
+EndProject
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7C42}") = "forvtk_pvd_collection", "projects\forvtk_pvd_collection.vfproj", "{0EC758BB-DF25-5908-A93D-D85F0580D0CA}"
+EndProject
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7C42}") = "example_unstructured_grid", "projects\example_unstructured_grid.vfproj", "{8AF75CE5-FDA9-533E-A843-82F8583125D6}"
+	ProjectSection(ProjectDependencies) = postProject
+		{28AFAA10-6244-3128-89E4-E6B33E217823} = {28AFAA10-6244-3128-89E4-E6B33E217823}
+		{8ED30ECE-5D03-510F-BB45-7287F9470C4E} = {8ED30ECE-5D03-510F-BB45-7287F9470C4E}
+	EndProjectSection
+EndProject
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7C42}") = "example_polydata", "projects\example_polydata.vfproj", "{0EF09C2D-3886-5F51-8012-428E77016100}"
+	ProjectSection(ProjectDependencies) = postProject
+		{28AFAA10-6244-3128-89E4-E6B33E217823} = {28AFAA10-6244-3128-89E4-E6B33E217823}
+		{8ED30ECE-5D03-510F-BB45-7287F9470C4E} = {8ED30ECE-5D03-510F-BB45-7287F9470C4E}
+	EndProjectSection
+EndProject
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7C42}") = "example_rectilinear_grid", "projects\example_rectilinear_grid.vfproj", "{9785CE80-1BF0-5A82-B2AC-F35F49C59776}"
+	ProjectSection(ProjectDependencies) = postProject
+		{28AFAA10-6244-3128-89E4-E6B33E217823} = {28AFAA10-6244-3128-89E4-E6B33E217823}
+		{8ED30ECE-5D03-510F-BB45-7287F9470C4E} = {8ED30ECE-5D03-510F-BB45-7287F9470C4E}
+	EndProjectSection
+EndProject
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7C42}") = "example_structured_grid", "projects\example_structured_grid.vfproj", "{D3DEAE4B-2E48-528C-AE12-883D905654D5}"
+	ProjectSection(ProjectDependencies) = postProject
+		{28AFAA10-6244-3128-89E4-E6B33E217823} = {28AFAA10-6244-3128-89E4-E6B33E217823}
+		{8ED30ECE-5D03-510F-BB45-7287F9470C4E} = {8ED30ECE-5D03-510F-BB45-7287F9470C4E}
+	EndProjectSection
+EndProject
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7C42}") = "example_image_data", "projects\example_image_data.vfproj", "{DC5FD48D-9C86-595B-AA0B-822E5FB522E6}"
+	ProjectSection(ProjectDependencies) = postProject
+		{28AFAA10-6244-3128-89E4-E6B33E217823} = {28AFAA10-6244-3128-89E4-E6B33E217823}
+		{8ED30ECE-5D03-510F-BB45-7287F9470C4E} = {8ED30ECE-5D03-510F-BB45-7287F9470C4E}
+	EndProjectSection
+EndProject
+Project("{6989167D-11E4-40FE-8C1A-2192A86A7C42}") = "example_multiblock", "projects\example_multiblock.vfproj", "{65BB321A-E08E-5ED6-84EF-6287E1DDF1E7}"
+	ProjectSection(ProjectDependencies) = postProject
+		{28AFAA10-6244-3128-89E4-E6B33E217823} = {28AFAA10-6244-3128-89E4-E6B33E217823}
+		{8ED30ECE-5D03-510F-BB45-7287F9470C4E} = {8ED30ECE-5D03-510F-BB45-7287F9470C4E}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{28AFAA10-6244-3128-89E4-E6B33E217823}.Release|x64.ActiveCfg = Release|x64
+		{28AFAA10-6244-3128-89E4-E6B33E217823}.Release|x64.Build.0 = Release|x64
+		{8ED30ECE-5D03-510F-BB45-7287F9470C4E}.Release|x64.ActiveCfg = Release|x64
+		{8ED30ECE-5D03-510F-BB45-7287F9470C4E}.Release|x64.Build.0 = Release|x64
+		{0EC758BB-DF25-5908-A93D-D85F0580D0CA}.Release|x64.ActiveCfg = Release|x64
+		{0EC758BB-DF25-5908-A93D-D85F0580D0CA}.Release|x64.Build.0 = Release|x64
+		{8AF75CE5-FDA9-533E-A843-82F8583125D6}.Release|x64.ActiveCfg = Release|x64
+		{8AF75CE5-FDA9-533E-A843-82F8583125D6}.Release|x64.Build.0 = Release|x64
+		{0EF09C2D-3886-5F51-8012-428E77016100}.Release|x64.ActiveCfg = Release|x64
+		{0EF09C2D-3886-5F51-8012-428E77016100}.Release|x64.Build.0 = Release|x64
+		{9785CE80-1BF0-5A82-B2AC-F35F49C59776}.Release|x64.ActiveCfg = Release|x64
+		{9785CE80-1BF0-5A82-B2AC-F35F49C59776}.Release|x64.Build.0 = Release|x64
+		{D3DEAE4B-2E48-528C-AE12-883D905654D5}.Release|x64.ActiveCfg = Release|x64
+		{D3DEAE4B-2E48-528C-AE12-883D905654D5}.Release|x64.Build.0 = Release|x64
+		{DC5FD48D-9C86-595B-AA0B-822E5FB522E6}.Release|x64.ActiveCfg = Release|x64
+		{DC5FD48D-9C86-595B-AA0B-822E5FB522E6}.Release|x64.Build.0 = Release|x64
+		{65BB321A-E08E-5ED6-84EF-6287E1DDF1E7}.Release|x64.ActiveCfg = Release|x64
+		{65BB321A-E08E-5ED6-84EF-6287E1DDF1E7}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+EndGlobal

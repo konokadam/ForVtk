@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<VisualStudioProject ProjectType="typeApplication" ProjectCreator="Intel Fortran" Keyword="Console Application" Version="11.0" ProjectIdGuid="{D3DEAE4B-2E48-528C-AE12-883D905654D5}">
+  <Platforms>
+    <Platform Name="x64" />
+  </Platforms>
+  <Configurations>
+    <Configuration Name="Release|x64" UseCompiler="ifxCompiler" OutputDirectory="..\..\..\build_vs\bin\Release" IntermediateDirectory="..\..\..\build_vs\obj\example_structured_grid\Release" TargetName="example_structured_grid" ConfigurationType="typeApplication">
+      <Tool Name="VFFortranCompilerTool" AdditionalOptions="/O2" SuppressStartupBanner="true" Preprocess="preprocessYes" PreprocessorDefinitions="NDEBUG" ModulePath="$(IntDir)" RuntimeLibrary="rtMultiThreadedDLL" ExceptionHandling="0" AdditionalIncludeDirectories="$(ProjectDir)..\..\..\build_vs\obj\forvtk_fortran\Release" />
+      <Tool Name="VFLinkerTool" AdditionalOptions="/machine:x64" OutputFile="$(OutDir)\example_structured_grid.exe" AdditionalDependencies="forvtk_fortran.lib forvtk.lib" AdditionalLibraryDirectories="$(OutDir)" SubSystem="subSystemConsole" />
+      <Tool Name="VFResourceCompilerTool" />
+      <Tool Name="VFMidlTool" />
+      <Tool Name="VFCustomBuildTool" />
+      <Tool Name="VFPreLinkEventTool" />
+      <Tool Name="VFPreBuildEventTool" />
+      <Tool Name="VFPostBuildEventTool" />
+      <Tool Name="VFManifestTool" />
+    </Configuration>
+  </Configurations>
+  <Files>
+    <Filter Name="Source Files">
+      <File RelativePath="..\..\..\examples\tutorials\example_structured_grid.f90" />
+    </Filter>
+  </Files>
+  <Globals />
+</VisualStudioProject>

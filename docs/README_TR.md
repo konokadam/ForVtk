@@ -4,7 +4,7 @@
 
 [English](../README.md) | Türkçe
 
-# ForVtk v0.1.2-beta
+# ForVtk v0.1.3-beta
 
 VTK 9.6 için nesne yönelimli Fortran binding. Native VTK isimleri önceliklidir; ForVtk önekli yardımcılar projeye özgüdür.
 
@@ -29,32 +29,21 @@ Nightly API referansı, doğrulanan VTK 9.6 sürümünden farklılık gösterebi
 - Mesh, kontur, scalar bar, lookup table, etkileşimli görüntüleme ve PVD zaman serisi örnekleri.
 - 24 ana örnek hedefi ve bir bağımsız SDK örneği.
 
-## VTK isimlendirilmiş sabitleri
-
-Altı modülde 231 VTK 9.6 sabiti public Fortran integer parameter olarak sunulur. Değerler native C++ başlıklarıyla karşılaştırılmış ve kurulu SDK üzerinden doğrulanmıştır.
-
-| Modül | Sabit sayısı |
-|---|---:|
-| `vtkCellType_m` | 67 |
-| `vtkType_m` | 86 |
-| `vtkDataObject_m` | 20 |
-| `vtkDataSetAttributes_m` | 28 |
-| `vtkMapper_m` | 18 |
-| `vtkProperty_m` | 12 |
-
-```fortran
-use vtkCellType_m, only: VTK_TETRA
-use vtkMapper_m, only: VTK_SCALAR_MODE_USE_POINT_FIELD_DATA
-use vtkProperty_m, only: VTK_SURFACE
-```
-
-Ayrıntılar: [VTK sabitleri](VTK_CONSTANTS.md). İsim çakışmalarını önlemek için seçici `use, only:` kullanın. Bu liste tüm VTK enum veya metot kapsamını temsil etmez.
-
 ## Kütüphane mimarisi
 
-Fortran uygulaması, derleyiciye özgü `forvtk_fortran.lib` static library ve `.mod` dosyalarını kullanır. C++ köprüsü `forvtk.dll` ve import library üzerinden ayrı kurulan VTK kütüphanelerine bağlanır. Bu sürümde doğrulanmış yol CMake + Visual Studio + Intel ifx Release x64 yapılandırmasıdır.
+Fortran uygulaması, derleyiciye özgü `forvtk_fortran.lib` static library ve `.mod` dosyalarını kullanır. C++ köprüsü `forvtk.dll` ve import library üzerinden ayrı kurulan VTK kütüphanelerine bağlanır. CMake ve bağımsız Visual Studio projeleri Intel ifx Release x64 yapılandırmasını destekler.
 
-## Kurulum ve derleme
+## Visual Studio 2022 – Intel oneAPI (CMake olmadan)
+
+`ide/visual_studio/ForVtk.sln` üç kütüphane ve altı XML öğreticisi içerir. Visual Studio C++ araçları, Intel ifx Visual Studio entegrasyonu ve MSVC ile derlenmiş VTK 9.6 gerekir. Yalnızca Release x64 doğrulanmıştır. CMake bu yol için gerekli değildir.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\ide\visual_studio\open_visual_studio.ps1
+```
+
+Release | x64 seçin, Build Solution ile derleyin, bir öğreticiyi başlangıç projesi yapın ve Ctrl+F5 ile çalıştırın. Betik yerel başlatma ayarlarını oluşturur. Ayrıntılar: [Visual Studio derleme kılavuzu](BUILD_VISUAL_STUDIO_TR_EN.md).
+
+## Kurulum ve derleme (CMake)
 
 Windows x64, Visual Studio 2022 C++ araçları, Intel ifx 2025.2.x, CMake 3.24+ ve uyumlu MSVC ile derlenmiş VTK 9.6 gerekir. Intel/Visual Studio ortamını başlatın; yolları kurulumunuza göre değiştirin. Komutları kaynak kökünde çalıştırın. VTK ve derleyici çalışma zamanı DLL dosyaları ayrıca edinilmelidir.
 
@@ -73,7 +62,7 @@ $env:Path = "$PWD\sdk\bin;C:\Program Files (x86)\VTK\bin;" + $env:Path
 
 ## Kapsam
 
-VTU, VTP, VTR, VTS, VTI, VTM seri XML okuma/yazma. Altı öğretici örnek seçili dizileri Fortran'a aktarır, bağımsız nesne oluşturur, yazar ve yeniden okur. Görselleştirme için `gui` kullanın. [Örnekler](EXAMPLES.md), [sınıf envanteri](CLASS_METHOD_MATRIX_TR_EN.md), [doğrulama](VALIDATION.md). SDK Windows Release ve derleyiciye özgüdür; uyumlu ifx modülleri gerekir. Linux/GFortran doğrulanmadı. Legacy ve paralel formatlar doğrulanmış yayın kapsamı dışındadır. VTK indeksleri sıfır tabanlıdır. Özgün ForVtk katkıları MIT lisanslıdır.
+VTU, VTP, VTR, VTS, VTI, VTM seri XML okuma/yazma. Altı öğretici örnek seçili dizileri Fortran'a aktarır, bağımsız nesne oluşturur, yazar ve yeniden okur. Görselleştirme için `gui` kullanın. [Örnekler](EXAMPLES.md), [sınıf envanteri](CLASS_METHOD_MATRIX_TR_EN.md), [doğrulama](VALIDATION.md), [VTK sabitleri](VTK_CONSTANTS.md). SDK Windows Release ve derleyiciye özgüdür; uyumlu ifx modülleri gerekir. Linux/GFortran doğrulanmadı. Legacy ve paralel formatlar doğrulanmış yayın kapsamı dışındadır. VTK indeksleri sıfır tabanlıdır. Özgün ForVtk katkıları MIT lisanslıdır.
 
 ## Fortran Binding Standard (FBS-1.0)
 
