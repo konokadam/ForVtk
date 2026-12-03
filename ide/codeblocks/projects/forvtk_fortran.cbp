@@ -51,6 +51,14 @@
     <Unit filename="../../../src/vtkDataSet_m.f90" />
     <Unit filename="../../../src/vtkPolyData_m.f90" />
     <Unit filename="../../../src/vtkUnstructuredGrid_m.f90" />
+    <Unit filename="../../../src/vtkThreshold_m.f90" />
+    <Unit filename="../../../src/vtkReflectionFilter_m.f90" />
+    <Unit filename="../../../src/vtkCamera_m.f90" />
+    <Unit filename="../../../src/vtkTextProperty_m.f90" />
+    <Unit filename="../../../src/vtkCubeAxesActor_m.f90" />
+    <Unit filename="../../../src/vtkAxisActor_m.f90" />
+    <Unit filename="../../../src/vtkAxesActor_m.f90" />
+    <Unit filename="../../../src/vtkAxisActor2D_m.f90" />
     <Unit filename="../../../src/ForVtkDemoScalars_m.f90" />
     <Unit filename="../../../src/vtkCellDataToPointData_m.f90" />
     <Unit filename="../../../src/vtkContourFilter_m.f90" />

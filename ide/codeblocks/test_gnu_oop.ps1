@@ -1,8 +1,9 @@
 param([string]$VtkRoot = 'C:\Program Files (x86)\VTK')
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$dll = Join-Path $root 'build_vs\bin\Release\forvtk.dll'
+$dll = Join-Path $root 'build_cb\Release\bridge\forvtk.dll'
 if (!(Test-Path -LiteralPath $dll)) { throw "Missing DLL: $dll" }
+Write-Host "FORVTK_GNU_PROBE_DLL=$dll"
 $out = Join-Path $root 'build_cb\oop_probe'
 New-Item -ItemType Directory -Force $out | Out-Null
 $mod = Join-Path $out 'mod'
@@ -18,7 +19,8 @@ if (!$dumpbinPath) { throw 'dumpbin not found' }
 $lines = & $dumpbinPath /nologo /exports $dll
 if ($LASTEXITCODE -ne 0) { throw 'dumpbin failed' }
 $names = @($lines | ForEach-Object { if ($_ -match '^\s*\d+\s+[0-9A-Fa-f]+\s+[0-9A-Fa-f]+\s+(\S+)') { $Matches[1] } })
-if ($names.Count -ne 322) { throw "Unexpected export count: $($names.Count)" }
+if ($names.Count -ne 729) { throw "Unexpected export count: $($names.Count)" }
+Write-Host "FORVTK_GNU_PROBE_EXPORTS=$($names.Count)"
 $def = Join-Path $out 'forvtk.def'
 @('LIBRARY forvtk.dll','EXPORTS') + $names | Set-Content -Encoding ASCII $def
 $import = Join-Path $out 'libforvtk.dll.a'

@@ -4,7 +4,7 @@
 
 [English](../README.md) | Türkçe
 
-# ForVtk v0.1.4-beta
+# ForVtk v0.1.5-beta
 
 VTK 9.6 için nesne yönelimli Fortran binding. Native VTK isimleri önceliklidir; ForVtk önekli yardımcılar projeye özgüdür.
 
@@ -27,7 +27,9 @@ Nightly API referansı, doğrulanan VTK 9.6 sürümünden farklılık gösterebi
 - VTU, VTP, VTR, VTS, VTI ve VTM seri XML okuma/yazma.
 - Geometri, topoloji, PointData ve CellData erişimi; seçili alanların Fortran dizilerine aktarılması ve bağımsız veri setlerinin oluşturulması.
 - Mesh, kontur, scalar bar, lookup table, etkileşimli görüntüleme ve PVD zaman serisi örnekleri.
-- 24 ana örnek hedefi ve bir bağımsız SDK örneği.
+- Düz ve gradyan arka plan, threshold, yansıma ve 2B/3B eksenler. Bkz. [arka plan](BACKGROUND.md), [threshold](THRESHOLD.md), [yansıma](REFLECTION.md) ve [eksenler](AXIS.md).
+- Windows Release x64 doğrulaması: IFX ile 48 CTest başarılı; native Visual Studio ve GNU OOP smoke testi başarılı; üç derleme yolunda 729 DLL export adı eşleşti.
+- 29 ana örnek hedefi ve bir bağımsız SDK örneği.
 
 ## Kütüphane mimarisi
 

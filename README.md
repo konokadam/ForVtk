@@ -4,7 +4,7 @@
 
 English | [Türkçe](docs/README_TR.md)
 
-# ForVtk v0.1.4-beta
+# ForVtk v0.1.5-beta
 
 Fortran object-oriented bindings for VTK 9.6. Native VTK class and method names are preferred; ForVtk-prefixed helpers are project-specific. [Türkçe](docs/README_TR.md).
 
@@ -27,7 +27,9 @@ The nightly API reference may differ from the validated VTK 9.6 release.
 - Serial XML reading and writing: VTU, VTP, VTR, VTS, VTI and VTM.
 - Geometry, topology, PointData and CellData access; extraction of selected fields into Fortran arrays and independent dataset reconstruction.
 - Mesh, contour, scalar bar, lookup table, interactive visualization and PVD time-series examples.
-- 24 main example targets and one independent SDK consumer.
+- Solid and gradient backgrounds, threshold filtering, reflection, and 2D/3D axes. See [background](docs/BACKGROUND.md), [threshold](docs/THRESHOLD.md), [reflection](docs/REFLECTION.md) and [axes](docs/AXIS.md).
+- Windows Release x64 validation: 48 CTest cases passed with IFX; native Visual Studio rebuild and GNU OOP smoke test passed; 729 matching DLL export names across all three build routes.
+- 29 main example targets and one independent SDK consumer.
 
 ## Library architecture
 

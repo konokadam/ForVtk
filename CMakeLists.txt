@@ -1,11 +1,11 @@
 cmake_minimum_required(VERSION 3.24)
 cmake_policy(SET CMP0131 NEW)
-project(forvtk VERSION 0.1.4 LANGUAGES CXX Fortran)
-set(FORVTK_RELEASE_VERSION "0.1.4-beta")
+project(forvtk VERSION 0.1.5 LANGUAGES CXX Fortran)
+set(FORVTK_RELEASE_VERSION "0.1.5-beta")
 find_package(VTK 9.0 REQUIRED COMPONENTS
   CommonCore CommonDataModel CommonExecutionModel IOXML IOParallelXML
   IOLegacy IOGeometry RenderingCore RenderingOpenGL2 RenderingUI
-  InteractionStyle FiltersCore IOExodus IOPLY IOExport IOEnSight RenderingAnnotation)
+  InteractionStyle FiltersCore FiltersGeneral IOExodus IOPLY IOExport IOEnSight RenderingAnnotation)
 add_library(forvtk SHARED
   src/ForVtk_exodus_link_anchor.cpp
   src/vtkPoints_bridge.cpp
@@ -25,8 +25,16 @@ add_library(forvtk SHARED
   src/vtkXMLMultiBlockDataWriter_bridge.cpp
   src/ForVtkDataSetAttributes_bridge.cpp
   src/vtkContourFilter_bridge.cpp
+  src/vtkThreshold_bridge.cpp
+  src/vtkReflectionFilter_bridge.cpp
   src/vtkActor_bridge.cpp
   src/vtkDataSetMapper_bridge.cpp
+  src/vtkCamera_bridge.cpp
+  src/vtkTextProperty_bridge.cpp
+  src/vtkCubeAxesActor_bridge.cpp
+  src/vtkAxisActor2D_bridge.cpp
+  src/vtkAxesActor_bridge.cpp
+  src/vtkAxisActor_bridge.cpp
   src/vtkRenderer_bridge.cpp
   src/vtkRenderWindow_bridge.cpp
   src/vtkRenderWindowInteractor_bridge.cpp
@@ -148,6 +156,12 @@ add_library(forvtk_fortran STATIC
   src/vtkDataSetMapper_m.f90
   src/vtkPolyDataMapper_m.f90
   src/vtkActor_m.f90
+  src/vtkCamera_m.f90
+  src/vtkTextProperty_m.f90
+  src/vtkCubeAxesActor_m.f90
+  src/vtkAxisActor2D_m.f90
+  src/vtkAxesActor_m.f90
+  src/vtkAxisActor_m.f90
   src/vtkRenderer_m.f90
   src/vtkRenderWindow_m.f90
   src/vtkRenderWindowInteractor_m.f90
@@ -158,6 +172,8 @@ add_library(forvtk_fortran STATIC
   src/vtkScalarBarActor_m.f90
   src/ForVtkScalarHotkeys_m.f90
   src/vtkContourFilter_m.f90
+  src/vtkThreshold_m.f90
+  src/vtkReflectionFilter_m.f90
   src/vtkCellDataToPointData_m.f90
 )
 target_compile_features(forvtk PRIVATE cxx_std_17)
@@ -175,6 +191,21 @@ option(FORVTK_BUILD_XML_REGRESSION "Build XML and ownership regression tests" ON
 option(FORVTK_ENABLE_RELEASE_INSTALL "Install core SDK" OFF)
 if(FORVTK_BUILD_TUTORIALS)
   add_subdirectory(examples/tutorials)
+  add_executable(example_axes_2d examples/example_axes_2d.f90)
+  target_link_libraries(example_axes_2d PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_axes_2d PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_axes_3d examples/example_axes_3d.f90)
+  target_link_libraries(example_axes_3d PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_axes_3d PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_reflection examples/example_reflection.f90)
+  target_link_libraries(example_reflection PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_reflection PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_threshold examples/example_threshold.f90)
+  target_link_libraries(example_threshold PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_threshold PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_background examples/example_background.f90)
+  target_link_libraries(example_background PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_background PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
   add_executable(example_scalar_bar examples/example_scalar_bar.f90)
   target_link_libraries(example_scalar_bar PRIVATE forvtk_fortran forvtk)
   set_target_properties(example_scalar_bar PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
@@ -236,6 +267,11 @@ if(FORVTK_BUILD_TUTORIALS)
     example_rectilinear_grid
     example_structured_grid
     example_unstructured_grid
+    example_background
+    example_threshold
+    example_reflection
+    example_axes_3d
+    example_axes_2d
     example_scalar_bar
     example_mesh_and_contour
     example_tetra_volume_contour
@@ -298,6 +334,119 @@ if(FORVTK_BUILD_XML_REGRESSION)
   target_link_libraries(test_native_enum_values PRIVATE forvtk_fortran forvtk_native_enum_test)
   set_target_properties(test_native_enum_values PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
   add_test(NAME test_native_enum_values COMMAND $<TARGET_FILE:test_native_enum_values>)
+  add_executable(test_threshold_basic tests/test_threshold_basic.f90)
+  target_link_libraries(test_threshold_basic PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_threshold_basic PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_threshold_basic COMMAND $<TARGET_FILE:test_threshold_basic>)
+  add_executable(test_threshold_data tests/test_threshold_data.f90)
+  target_link_libraries(test_threshold_data PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_threshold_data PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_threshold_data COMMAND $<TARGET_FILE:test_threshold_data>)
+  add_executable(test_threshold_options tests/test_threshold_options.f90)
+  target_link_libraries(test_threshold_options PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_threshold_options PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_threshold_options COMMAND $<TARGET_FILE:test_threshold_options>)
+  add_executable(test_threshold_selection tests/test_threshold_selection.f90)
+  target_link_libraries(test_threshold_selection PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_threshold_selection PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_threshold_selection COMMAND $<TARGET_FILE:test_threshold_selection>)
+  add_executable(test_threshold_integrity tests/test_threshold_integrity.f90)
+  target_link_libraries(test_threshold_integrity PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_threshold_integrity PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_threshold_integrity COMMAND $<TARGET_FILE:test_threshold_integrity>)
+  add_executable(test_cube_axes_basic tests/test_cube_axes_basic.f90)
+  target_link_libraries(test_cube_axes_basic PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_cube_axes_basic PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_cube_axes_basic COMMAND $<TARGET_FILE:test_cube_axes_basic>)
+  add_executable(test_cube_axes_ranges tests/test_cube_axes_ranges.f90)
+  target_link_libraries(test_cube_axes_ranges PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_cube_axes_ranges PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_cube_axes_ranges COMMAND $<TARGET_FILE:test_cube_axes_ranges>)
+  add_executable(test_cube_axes_visibility tests/test_cube_axes_visibility.f90)
+  target_link_libraries(test_cube_axes_visibility PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_cube_axes_visibility PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_cube_axes_visibility COMMAND $<TARGET_FILE:test_cube_axes_visibility>)
+  add_executable(test_cube_axes_modes tests/test_cube_axes_modes.f90)
+  target_link_libraries(test_cube_axes_modes PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_cube_axes_modes PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_cube_axes_modes COMMAND $<TARGET_FILE:test_cube_axes_modes>)
+  add_executable(test_text_property tests/test_text_property.f90)
+  target_link_libraries(test_text_property PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_text_property PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_text_property COMMAND $<TARGET_FILE:test_text_property>)
+  add_executable(test_cube_axes_text tests/test_cube_axes_text.f90)
+  target_link_libraries(test_cube_axes_text PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_cube_axes_text PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_cube_axes_text COMMAND $<TARGET_FILE:test_cube_axes_text>)
+  add_executable(test_cube_axes_lines tests/test_cube_axes_lines.f90)
+  target_link_libraries(test_cube_axes_lines PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_cube_axes_lines PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_cube_axes_lines COMMAND $<TARGET_FILE:test_cube_axes_lines>)
+  add_executable(test_axis_actor tests/test_axis_actor.f90)
+  target_link_libraries(test_axis_actor PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_axis_actor PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_axis_actor COMMAND $<TARGET_FILE:test_axis_actor>)
+  add_executable(test_axis_actor_options tests/test_axis_actor_options.f90)
+  target_link_libraries(test_axis_actor_options PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_axis_actor_options PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_axis_actor_options COMMAND $<TARGET_FILE:test_axis_actor_options>)
+  add_executable(test_axis_actor_style tests/test_axis_actor_style.f90)
+  target_link_libraries(test_axis_actor_style PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_axis_actor_style PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_axis_actor_style COMMAND $<TARGET_FILE:test_axis_actor_style>)
+  add_executable(test_axes_actor tests/test_axes_actor.f90)
+  target_link_libraries(test_axes_actor PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_axes_actor PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_axes_actor COMMAND $<TARGET_FILE:test_axes_actor>)
+  add_executable(test_axis_actor2d tests/test_axis_actor2d.f90)
+  target_link_libraries(test_axis_actor2d PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_axis_actor2d PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_axis_actor2d COMMAND $<TARGET_FILE:test_axis_actor2d>)
+  add_executable(test_axis_visual_options tests/test_axis_visual_options.f90)
+  target_link_libraries(test_axis_visual_options PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_axis_visual_options PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_axis_visual_options COMMAND $<TARGET_FILE:test_axis_visual_options>)
+  add_executable(test_axis_actor2d_style tests/test_axis_actor2d_style.f90)
+  target_link_libraries(test_axis_actor2d_style PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_axis_actor2d_style PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_axis_actor2d_style COMMAND $<TARGET_FILE:test_axis_actor2d_style>)
+  add_executable(test_axes_actor_style tests/test_axes_actor_style.f90)
+  target_link_libraries(test_axes_actor_style PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_axes_actor_style PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_axes_actor_style COMMAND $<TARGET_FILE:test_axes_actor_style>)
+  add_executable(test_reflection_basic tests/test_reflection_basic.f90)
+  target_link_libraries(test_reflection_basic PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_reflection_basic PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_reflection_basic COMMAND $<TARGET_FILE:test_reflection_basic>)
+  add_executable(test_reflection_planes tests/test_reflection_planes.f90)
+  target_link_libraries(test_reflection_planes PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_reflection_planes PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_reflection_planes COMMAND $<TARGET_FILE:test_reflection_planes>)
+  add_executable(test_reflection_integrity tests/test_reflection_integrity.f90)
+  target_link_libraries(test_reflection_integrity PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_reflection_integrity PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_reflection_integrity COMMAND $<TARGET_FILE:test_reflection_integrity>)
+  add_executable(test_reflection_fields tests/test_reflection_fields.f90)
+  target_link_libraries(test_reflection_fields PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_reflection_fields PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_reflection_fields COMMAND $<TARGET_FILE:test_reflection_fields>)
+  target_sources(forvtk_test_support PRIVATE tests/reflection_active_fixture.cpp)
+  add_executable(test_reflection_active tests/test_reflection_active.f90)
+  target_link_libraries(test_reflection_active PRIVATE forvtk_fortran forvtk forvtk_test_support)
+  set_target_properties(test_reflection_active PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_reflection_active COMMAND $<TARGET_FILE:test_reflection_active>)
+  add_executable(test_background_rgb tests/test_background_rgb.f90)
+  target_link_libraries(test_background_rgb PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_background_rgb PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_background_rgb COMMAND $<TARGET_FILE:test_background_rgb>)
+  add_executable(test_background_gradient tests/test_background_gradient.f90)
+  target_link_libraries(test_background_gradient PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_background_gradient PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_background_gradient COMMAND $<TARGET_FILE:test_background_gradient>)
+  add_executable(test_background_alpha tests/test_background_alpha.f90)
+  target_link_libraries(test_background_alpha PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_background_alpha PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_background_alpha COMMAND $<TARGET_FILE:test_background_alpha>)
   add_executable(test_getter_ownership tests/test_getter_ownership.f90)
   target_link_libraries(test_getter_ownership PRIVATE forvtk_fortran forvtk)
   set_target_properties(test_getter_ownership PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")

@@ -9,3 +9,15 @@
 /ForVtk_HISTORICAL_CELL_TYPES.txt
 /ForVtk_NATIVE_ENUM_HEADERS.zip
 /pvd_interactive.pvd
+
+# Local development archives and evidence
+/*_NATIVE_HEADERS.zip
+/ForVtk_*_BASELINE.zip
+/ForVtk_*_PATCH.zip
+/screenshots.zip
+/bg01_native_inventory.json
+/bg07_evidence.json
+/docs/BG-07_SCREENSHOT_EVIDENCE.json
+/docs_archive/
+/tools/bg01_native_inventory.py
+/tools/cleanup_development_docs.ps1

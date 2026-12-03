@@ -90,6 +90,14 @@
       <File RelativePath="..\..\..\src\vtkStructuredGrid_m.f90" />
       <File RelativePath="..\..\..\src\vtkType_m.f90" />
       <File RelativePath="..\..\..\src\vtkUnstructuredGrid_m.f90" />
+      <File RelativePath="..\..\..\src\vtkThreshold_m.f90" />
+      <File RelativePath="..\..\..\src\vtkReflectionFilter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkCamera_m.f90" />
+      <File RelativePath="..\..\..\src\vtkTextProperty_m.f90" />
+      <File RelativePath="..\..\..\src\vtkCubeAxesActor_m.f90" />
+      <File RelativePath="..\..\..\src\vtkAxisActor_m.f90" />
+      <File RelativePath="..\..\..\src\vtkAxesActor_m.f90" />
+      <File RelativePath="..\..\..\src\vtkAxisActor2D_m.f90" />
       <File RelativePath="..\..\..\src\vtkXMLImageDataReader_m.f90" />
       <File RelativePath="..\..\..\src\vtkXMLImageDataWriter_m.f90" />
       <File RelativePath="..\..\..\src\vtkXMLMultiBlockDataReader_m.f90" />

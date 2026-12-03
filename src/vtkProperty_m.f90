@@ -1,6 +1,7 @@
 module vtkProperty_m
     use iso_c_binding, only: c_ptr, c_double, c_int, c_associated
     use vtkObjectHandle_m, only: vtkObjectHandle
+    use vtk_precision_m, only: rp
     implicit none
     private
     public :: vtkProperty
@@ -22,6 +23,10 @@ module vtkProperty_m
 
     type, extends(vtkObjectHandle) :: vtkProperty
     contains
+        procedure :: SetDiffuse => visual_setdiffuse
+        procedure :: GetDiffuse => visual_getdiffuse
+        procedure :: SetAmbient => visual_setambient
+        procedure :: GetAmbient => visual_getambient
         procedure :: New => property_new
         procedure :: SetRepresentationToSurface => property_surface
         procedure :: SetRepresentationToWireframe => property_wireframe
@@ -35,6 +40,8 @@ module vtkProperty_m
         procedure :: GetOpacity => property_get_opacity
         procedure :: SetColor => property_set_color
         procedure :: GetColor => property_get_color
+        procedure :: SetLineWidth => set_line_width
+        procedure :: GetLineWidth => get_line_width
     end type
 
     interface
@@ -95,6 +102,36 @@ module vtkProperty_m
             type(c_ptr), value :: handle
             real(c_double), intent(out) :: rgb(3)
         end subroutine
+        subroutine set_line_width_c(p,v) bind(c, name="vtkProperty_SetLineWidth")
+            import c_ptr, c_double
+            type(c_ptr), value :: p
+            real(c_double), value :: v
+        end subroutine
+        function get_line_width_c(p) bind(c, name="vtkProperty_GetLineWidth") result(v)
+            import c_ptr, c_double
+            type(c_ptr), value :: p
+            real(c_double) :: v
+        end function
+        subroutine visual_setambient_c(p,v) bind(c, name="vtkProperty_SetAmbient")
+            import c_ptr, c_double
+            type(c_ptr), value :: p
+            real(c_double), value :: v
+        end subroutine
+        function visual_getambient_c(p) bind(c, name="vtkProperty_GetAmbient") result(v)
+            import c_ptr, c_double
+            type(c_ptr), value :: p
+            real(c_double) :: v
+        end function
+        subroutine visual_setdiffuse_c(p,v) bind(c, name="vtkProperty_SetDiffuse")
+            import c_ptr, c_double
+            type(c_ptr), value :: p
+            real(c_double), value :: v
+        end subroutine
+        function visual_getdiffuse_c(p) bind(c, name="vtkProperty_GetDiffuse") result(v)
+            import c_ptr, c_double
+            type(c_ptr), value :: p
+            real(c_double) :: v
+        end function
     end interface
 contains
     subroutine property_new(this)
@@ -181,5 +218,45 @@ contains
             call property_get_color_c(this%GetInternalHandle(), rgb)
         end if
     end subroutine property_get_color
+
+    subroutine set_line_width(this,v)
+        class(vtkProperty), intent(inout) :: this
+        real(rp), intent(in) :: v
+
+        call set_line_width_c(this%GetInternalHandle(), real(v,c_double))
+    end subroutine
+
+    real(rp) function get_line_width(this) result(v)
+        class(vtkProperty), intent(in) :: this
+
+        v = real(get_line_width_c(this%GetInternalHandle()),rp)
+    end function
+    subroutine visual_setambient(this,v)
+        class(vtkProperty), intent(inout) :: this
+        real(rp), intent(in) :: v
+        if (c_associated(this%GetInternalHandle())) &
+            call visual_setambient_c(this%GetInternalHandle(),real(v,c_double))
+    end subroutine
+
+    real(rp) function visual_getambient(this) result(v)
+        class(vtkProperty), intent(in) :: this
+        v = 0._rp
+        if (c_associated(this%GetInternalHandle())) &
+            v = real(visual_getambient_c(this%GetInternalHandle()),rp)
+    end function
+
+    subroutine visual_setdiffuse(this,v)
+        class(vtkProperty), intent(inout) :: this
+        real(rp), intent(in) :: v
+        if (c_associated(this%GetInternalHandle())) &
+            call visual_setdiffuse_c(this%GetInternalHandle(),real(v,c_double))
+    end subroutine
+
+    real(rp) function visual_getdiffuse(this) result(v)
+        class(vtkProperty), intent(in) :: this
+        v = 0._rp
+        if (c_associated(this%GetInternalHandle())) &
+            v = real(visual_getdiffuse_c(this%GetInternalHandle()),rp)
+    end function
 
 end module vtkProperty_m

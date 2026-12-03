@@ -67,3 +67,24 @@ __declspec(dllexport) void fv_property_get_edge_color(void* p, double* rgb) {
     if (p && rgb) static_cast<vtkProperty*>(p)->GetEdgeColor(rgb);
 }
 }
+
+extern "C" __declspec(dllexport) void vtkProperty_SetLineWidth(void* p, double v) {
+    if (p) static_cast<vtkProperty*>(p)->SetLineWidth(static_cast<float>(v));
+}
+extern "C" __declspec(dllexport) double vtkProperty_GetLineWidth(void* p) {
+    return p ? static_cast<vtkProperty*>(p)->GetLineWidth() : 0.0;
+}
+
+extern "C" __declspec(dllexport) void vtkProperty_SetAmbient(void* p,double v) {
+    if(p) static_cast<vtkProperty*>(p)->SetAmbient(v);
+}
+extern "C" __declspec(dllexport) double vtkProperty_GetAmbient(void* p) {
+    return p ? static_cast<vtkProperty*>(p)->GetAmbient() : 0.0;
+}
+
+extern "C" __declspec(dllexport) void vtkProperty_SetDiffuse(void* p,double v) {
+    if(p) static_cast<vtkProperty*>(p)->SetDiffuse(v);
+}
+extern "C" __declspec(dllexport) double vtkProperty_GetDiffuse(void* p) {
+    return p ? static_cast<vtkProperty*>(p)->GetDiffuse() : 0.0;
+}

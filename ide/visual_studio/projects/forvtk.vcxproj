@@ -31,6 +31,14 @@
     <ClCompile Include="..\..\..\src\vtkActor_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkDataSetMapper_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkRenderer_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkThreshold_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkReflectionFilter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkCamera_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkTextProperty_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkCubeAxesActor_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkAxisActor_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkAxesActor_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkAxisActor2D_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkRenderWindow_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkRenderWindowInteractor_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkScalarBarActor_bridge.cpp" />

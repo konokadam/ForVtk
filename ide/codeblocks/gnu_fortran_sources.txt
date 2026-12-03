@@ -37,6 +37,8 @@ vtk_structured_common_m.f90
 vtkDataSet_m.f90
 vtkPolyData_m.f90
 vtkUnstructuredGrid_m.f90
+vtkThreshold_m.f90
+vtkReflectionFilter_m.f90
 ForVtkDemoScalars_m.f90
 vtkCellDataToPointData_m.f90
 vtkContourFilter_m.f90
@@ -86,6 +88,12 @@ vtkEnSightGoldReader_m.f90
 vtkXMLMultiBlockDataReader_m.f90
 vtkXMLMultiBlockDataWriter_m.f90
 ForVtkEnSightGoldVariables_m.f90
+vtkCamera_m.f90
+vtkTextProperty_m.f90
+vtkCubeAxesActor_m.f90
+vtkAxisActor_m.f90
+vtkAxesActor_m.f90
+vtkAxisActor2D_m.f90
 vtkRenderer_m.f90
 vtkRenderWindow_m.f90
 vtkRenderWindowInteractor_m.f90

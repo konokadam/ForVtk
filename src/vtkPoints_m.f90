@@ -5,7 +5,8 @@ use ForVtkObjectHandleABI_m, only: c_points_get
 use ForVtkObjectHandleABI_m, only: c_points_insert
 use ForVtkObjectHandleABI_m, only: c_points_new
 use ForVtkObjectHandleABI_m, only: c_points_set
-use iso_c_binding,only:c_associated,c_double,c_long_long
+use iso_c_binding,only:c_associated,c_double,c_long_long,c_ptr,c_int
+use vtk_precision_m, only: ip
 implicit none
 private
 public :: vtkPoints
@@ -16,7 +17,15 @@ procedure :: InsertNextPoint => points_insert
 procedure :: GetPoint => points_get
 procedure :: SetPoint => points_set
 procedure :: GetNumberOfPoints => points_count
+procedure :: GetDataType => points_data_type
 end type
+interface
+    function points_data_type_c(p) bind(c,name="vtkPoints_GetDataType") result(v)
+        import c_ptr, c_int
+        type(c_ptr), value :: p
+        integer(c_int) :: v
+    end function
+end interface
 contains
 subroutine points_new(this)
 class(vtkPoints),intent(inout)::this
@@ -50,5 +59,12 @@ class(vtkPoints),intent(in)::this
 integer(c_long_long)::n
 n=-1
 if(c_associated(this%GetInternalHandle()))n=c_points_count(this%GetInternalHandle())
+end function
+function points_data_type(this) result(v)
+    class(vtkPoints), intent(in) :: this
+    integer(ip) :: v
+
+    v = -1_ip
+    if (c_associated(this%GetInternalHandle())) v = int(points_data_type_c(this%GetInternalHandle()),ip)
 end function
 end module
