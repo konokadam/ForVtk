@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 cmake_policy(SET CMP0131 NEW)
-project(forvtk VERSION 0.1.5 LANGUAGES CXX Fortran)
-set(FORVTK_RELEASE_VERSION "0.1.5-beta")
+project(forvtk VERSION 0.1.6 LANGUAGES CXX Fortran)
+set(FORVTK_RELEASE_VERSION "0.1.6-beta")
 find_package(VTK 9.0 REQUIRED COMPONENTS
   CommonCore CommonDataModel CommonExecutionModel IOXML IOParallelXML
   IOLegacy IOGeometry RenderingCore RenderingOpenGL2 RenderingUI
@@ -29,9 +29,20 @@ add_library(forvtk SHARED
   src/vtkReflectionFilter_bridge.cpp
   src/vtkActor_bridge.cpp
   src/vtkDataSetMapper_bridge.cpp
+  src/vtkImplicitFunction_bridge.cpp
+  src/vtkPlane_bridge.cpp
+  src/vtkBox_bridge.cpp
+  src/vtkSphere_bridge.cpp
+  src/vtkCylinder_bridge.cpp
+  src/vtkImplicitBoolean_bridge.cpp
+  src/vtkTableBasedClipDataSet_bridge.cpp
+  src/vtkClipDataSet_bridge.cpp
+  src/vtkClipPolyData_bridge.cpp
+  src/vtkCutter_bridge.cpp
   src/vtkCamera_bridge.cpp
   src/vtkTextProperty_bridge.cpp
   src/vtkCubeAxesActor_bridge.cpp
+  src/vtkPolarAxesActor_bridge.cpp
   src/vtkAxisActor2D_bridge.cpp
   src/vtkAxesActor_bridge.cpp
   src/vtkAxisActor_bridge.cpp
@@ -156,9 +167,20 @@ add_library(forvtk_fortran STATIC
   src/vtkDataSetMapper_m.f90
   src/vtkPolyDataMapper_m.f90
   src/vtkActor_m.f90
+  src/vtkImplicitFunction_m.f90
+  src/vtkPlane_m.f90
+  src/vtkBox_m.f90
+  src/vtkSphere_m.f90
+  src/vtkCylinder_m.f90
+  src/vtkImplicitBoolean_m.f90
+  src/vtkTableBasedClipDataSet_m.f90
+  src/vtkClipDataSet_m.f90
+  src/vtkClipPolyData_m.f90
+  src/vtkCutter_m.f90
   src/vtkCamera_m.f90
   src/vtkTextProperty_m.f90
   src/vtkCubeAxesActor_m.f90
+  src/vtkPolarAxesActor_m.f90
   src/vtkAxisActor2D_m.f90
   src/vtkAxesActor_m.f90
   src/vtkAxisActor_m.f90
@@ -194,12 +216,34 @@ if(FORVTK_BUILD_TUTORIALS)
   add_executable(example_axes_2d examples/example_axes_2d.f90)
   target_link_libraries(example_axes_2d PRIVATE forvtk_fortran forvtk)
   set_target_properties(example_axes_2d PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_polar_axes examples/example_polar_axes.f90)
+  target_link_libraries(example_polar_axes PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_polar_axes PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
   add_executable(example_axes_3d examples/example_axes_3d.f90)
   target_link_libraries(example_axes_3d PRIVATE forvtk_fortran forvtk)
   set_target_properties(example_axes_3d PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
   add_executable(example_reflection examples/example_reflection.f90)
   target_link_libraries(example_reflection PRIVATE forvtk_fortran forvtk)
   set_target_properties(example_reflection PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_clip examples/example_clip.f90)
+  target_link_libraries(example_clip PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_clip PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_clip_geometry examples/example_clip_geometry.f90)
+  target_link_libraries(example_clip_geometry PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_clip_geometry PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_slice_geometry examples/example_slice_geometry.f90)
+  target_link_libraries(example_slice_geometry PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_slice_geometry PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_slice_directions examples/example_slice_directions.f90)
+  target_link_libraries(example_slice_directions PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_slice_directions PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+
+  add_executable(example_camera_interactive examples/example_camera_interactive.f90)
+  target_link_libraries(example_camera_interactive PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_camera_interactive PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_executable(example_camera_directions examples/example_camera_directions.f90)
+  target_link_libraries(example_camera_directions PRIVATE forvtk_fortran forvtk)
+  set_target_properties(example_camera_directions PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
   add_executable(example_threshold examples/example_threshold.f90)
   target_link_libraries(example_threshold PRIVATE forvtk_fortran forvtk)
   set_target_properties(example_threshold PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
@@ -269,9 +313,16 @@ if(FORVTK_BUILD_TUTORIALS)
     example_unstructured_grid
     example_background
     example_threshold
+    example_clip
+    example_clip_geometry
+    example_slice_geometry
+    example_slice_directions
+    example_camera_directions
+    example_camera_interactive
     example_reflection
     example_axes_3d
     example_axes_2d
+    example_polar_axes
     example_scalar_bar
     example_mesh_and_contour
     example_tetra_volume_contour
@@ -358,6 +409,170 @@ if(FORVTK_BUILD_XML_REGRESSION)
   target_link_libraries(test_cube_axes_basic PRIVATE forvtk_fortran forvtk)
   set_target_properties(test_cube_axes_basic PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
   add_test(NAME test_cube_axes_basic COMMAND $<TARGET_FILE:test_cube_axes_basic>)
+
+  add_executable(test_plane_basic tests/test_plane_basic.f90)
+  target_link_libraries(test_plane_basic PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_plane_basic PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_plane_basic COMMAND $<TARGET_FILE:test_plane_basic>)
+
+  add_executable(test_clip_shapes_basic tests/test_clip_shapes_basic.f90)
+  target_link_libraries(test_clip_shapes_basic PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_shapes_basic PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_shapes_basic COMMAND $<TARGET_FILE:test_clip_shapes_basic>)
+
+  add_executable(test_clip_cylinder_basic tests/test_clip_cylinder_basic.f90)
+  target_link_libraries(test_clip_cylinder_basic PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_cylinder_basic PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_cylinder_basic COMMAND $<TARGET_FILE:test_clip_cylinder_basic>)
+
+  add_executable(test_clip_boolean_basic tests/test_clip_boolean_basic.f90)
+  target_link_libraries(test_clip_boolean_basic PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_boolean_basic PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_boolean_basic COMMAND $<TARGET_FILE:test_clip_boolean_basic>)
+
+  add_executable(test_clip_table_basic tests/test_clip_table_basic.f90)
+  target_link_libraries(test_clip_table_basic PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_table_basic PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_table_basic COMMAND $<TARGET_FILE:test_clip_table_basic>)
+
+  add_executable(test_clip_table_outputs tests/test_clip_table_outputs.f90)
+  target_link_libraries(test_clip_table_outputs PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_table_outputs PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_table_outputs COMMAND $<TARGET_FILE:test_clip_table_outputs>)
+
+  add_executable(test_clip_table_options tests/test_clip_table_options.f90)
+  target_link_libraries(test_clip_table_options PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_table_options PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_table_options COMMAND $<TARGET_FILE:test_clip_table_options>)
+
+  add_executable(test_clip_table_scalars tests/test_clip_table_scalars.f90)
+  target_link_libraries(test_clip_table_scalars PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_table_scalars PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_table_scalars COMMAND $<TARGET_FILE:test_clip_table_scalars>)
+
+  add_executable(test_clip_table_volume tests/test_clip_table_volume.f90)
+  target_link_libraries(test_clip_table_volume PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_table_volume PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_table_volume COMMAND $<TARGET_FILE:test_clip_table_volume>)
+
+  add_executable(test_clip_table_geometry tests/test_clip_table_geometry.f90)
+  target_link_libraries(test_clip_table_geometry PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_table_geometry PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_table_geometry COMMAND $<TARGET_FILE:test_clip_table_geometry>)
+  add_executable(test_clip_dataset_basic tests/test_clip_dataset_basic.f90)
+  target_link_libraries(test_clip_dataset_basic PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_dataset_basic PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_dataset_basic COMMAND $<TARGET_FILE:test_clip_dataset_basic>)
+
+  add_executable(test_clip_dataset_outputs tests/test_clip_dataset_outputs.f90)
+  target_link_libraries(test_clip_dataset_outputs PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_dataset_outputs PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_dataset_outputs COMMAND $<TARGET_FILE:test_clip_dataset_outputs>)
+
+  add_executable(test_clip_dataset_options tests/test_clip_dataset_options.f90)
+  target_link_libraries(test_clip_dataset_options PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_dataset_options PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_dataset_options COMMAND $<TARGET_FILE:test_clip_dataset_options>)
+
+  add_executable(test_clip_dataset_scalars tests/test_clip_dataset_scalars.f90)
+  target_link_libraries(test_clip_dataset_scalars PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_dataset_scalars PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_dataset_scalars COMMAND $<TARGET_FILE:test_clip_dataset_scalars>)
+
+  add_executable(test_clip_dataset_volume tests/test_clip_dataset_volume.f90)
+  target_link_libraries(test_clip_dataset_volume PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_dataset_volume PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_dataset_volume COMMAND $<TARGET_FILE:test_clip_dataset_volume>)
+
+  add_executable(test_clip_dataset_geometry tests/test_clip_dataset_geometry.f90)
+  target_link_libraries(test_clip_dataset_geometry PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_dataset_geometry PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_dataset_geometry COMMAND $<TARGET_FILE:test_clip_dataset_geometry>)
+  add_executable(test_clip_polydata_basic tests/test_clip_polydata_basic.f90)
+  target_link_libraries(test_clip_polydata_basic PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_polydata_basic PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_polydata_basic COMMAND $<TARGET_FILE:test_clip_polydata_basic>)
+  add_executable(test_cutter_basic tests/test_cutter_basic.f90)
+  target_link_libraries(test_cutter_basic PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_cutter_basic PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_cutter_basic COMMAND $<TARGET_FILE:test_cutter_basic>)
+  add_executable(test_cutter_options tests/test_cutter_options.f90)
+  target_link_libraries(test_cutter_options PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_cutter_options PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_cutter_options COMMAND $<TARGET_FILE:test_cutter_options>)
+  add_executable(test_cutter_geometry tests/test_cutter_geometry.f90)
+  target_link_libraries(test_cutter_geometry PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_cutter_geometry PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_cutter_geometry COMMAND $<TARGET_FILE:test_cutter_geometry>)
+  add_executable(test_camera_vectors tests/test_camera_vectors.f90)
+  target_link_libraries(test_camera_vectors PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_camera_vectors PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_camera_vectors COMMAND $<TARGET_FILE:test_camera_vectors>)
+  add_executable(test_camera_projection tests/test_camera_projection.f90)
+  target_link_libraries(test_camera_projection PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_camera_projection PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_camera_projection COMMAND $<TARGET_FILE:test_camera_projection>)
+
+  add_executable(test_camera_directions tests/test_camera_directions.f90)
+  target_link_libraries(test_camera_directions PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_camera_directions PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_camera_directions COMMAND $<TARGET_FILE:test_camera_directions>)
+
+  add_executable(test_interactor_key_observer tests/test_interactor_key_observer.f90)
+  target_link_libraries(test_interactor_key_observer PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_interactor_key_observer PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_interactor_key_observer COMMAND $<TARGET_FILE:test_interactor_key_observer>)
+
+  add_executable(test_clip_polydata_outputs tests/test_clip_polydata_outputs.f90)
+  target_link_libraries(test_clip_polydata_outputs PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_polydata_outputs PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_polydata_outputs COMMAND $<TARGET_FILE:test_clip_polydata_outputs>)
+
+  add_executable(test_clip_polydata_options tests/test_clip_polydata_options.f90)
+  target_link_libraries(test_clip_polydata_options PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_polydata_options PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_polydata_options COMMAND $<TARGET_FILE:test_clip_polydata_options>)
+
+  add_executable(test_clip_polydata_scalars tests/test_clip_polydata_scalars.f90)
+  target_link_libraries(test_clip_polydata_scalars PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_clip_polydata_scalars PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_clip_polydata_scalars COMMAND $<TARGET_FILE:test_clip_polydata_scalars>)
+
+  add_executable(test_polar_axes_basic tests/test_polar_axes_basic.f90)
+  target_link_libraries(test_polar_axes_basic PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_polar_axes_basic PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_polar_axes_basic COMMAND $<TARGET_FILE:test_polar_axes_basic>)
+
+  add_executable(test_polar_axes_geometry tests/test_polar_axes_geometry.f90)
+  target_link_libraries(test_polar_axes_geometry PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_polar_axes_geometry PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_polar_axes_geometry COMMAND $<TARGET_FILE:test_polar_axes_geometry>)
+
+  add_executable(test_polar_axes_grid tests/test_polar_axes_grid.f90)
+  target_link_libraries(test_polar_axes_grid PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_polar_axes_grid PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_polar_axes_grid COMMAND $<TARGET_FILE:test_polar_axes_grid>)
+
+  add_executable(test_polar_axes_visibility tests/test_polar_axes_visibility.f90)
+  target_link_libraries(test_polar_axes_visibility PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_polar_axes_visibility PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_polar_axes_visibility COMMAND $<TARGET_FILE:test_polar_axes_visibility>)
+
+  add_executable(test_polar_axes_labels tests/test_polar_axes_labels.f90)
+  target_link_libraries(test_polar_axes_labels PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_polar_axes_labels PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_polar_axes_labels COMMAND $<TARGET_FILE:test_polar_axes_labels>)
+
+  add_executable(test_polar_axes_properties tests/test_polar_axes_properties.f90)
+  target_link_libraries(test_polar_axes_properties PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_polar_axes_properties PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_polar_axes_properties COMMAND $<TARGET_FILE:test_polar_axes_properties>)
+
+  add_executable(test_polar_axes_ticks tests/test_polar_axes_ticks.f90)
+  target_link_libraries(test_polar_axes_ticks PRIVATE forvtk_fortran forvtk)
+  set_target_properties(test_polar_axes_ticks PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+  add_test(NAME test_polar_axes_ticks COMMAND $<TARGET_FILE:test_polar_axes_ticks>)
+
   add_executable(test_cube_axes_ranges tests/test_cube_axes_ranges.f90)
   target_link_libraries(test_cube_axes_ranges PRIVATE forvtk_fortran forvtk)
   set_target_properties(test_cube_axes_ranges PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")

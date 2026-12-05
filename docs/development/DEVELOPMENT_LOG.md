@@ -248,3 +248,369 @@ EN: CMake/IFX 48/48 CTest (15 Axis, 12 XML), 6.42 s; AXIS_VISUAL_OPTIONS_PASS. 3
 TR: GNU testi Axis'e özel değildir; export eşitliği tam ABI doğrulaması değildir. Kamera/ölçek çağrıları smoke test kapsamındadır. Yön oklarının harfleri kapalıdır; bazı açılarda etiket örtüşmesi mümkündür. vtkCoordinate ve vtkCaptionActor2D kapsam dışıdır.
 
 EN: GNU probe is not Axis-specific; export name parity is not full ABI validation. Camera/scale calls are smoke-tested. Direction captions are disabled; label overlap may occur at some angles. vtkCoordinate and vtkCaptionActor2D are out of scope.
+
+## Polar axes (2026-12-04)
+
+POLAR-01–07 completed; POLAR-08 library integration pending validation. No IDE tutorial projects added.
+
+## Documentation consolidation / Dokümantasyon düzenlemesi (2026-12-04)
+
+Historical guide snapshots before cleanup / Temizlik öncesi kılavuz kayıtları (historical, not current status / tarihsel, güncel durum değildir).
+
+### BACKGROUND
+
+#### Background
+
+TR: Arka plan rengi, ikinci renk, gradyan, alfa ve dithering ayarları vtkRenderer üzerinden yapılır.
+
+EN: Background color, second color, gradient, alpha and dithering are configured through vtkRenderer.
+
+[Example / Örnek](../../examples/example_background.f90) · [Validation / Doğrulama](../VALIDATION.md) · [API](../CLASS_METHOD_MATRIX_TR_EN.md)
+
+##### Visual validation / Görsel doğrulama
+
+`python -S tools/bg07_check_screenshots.py screenshots.zip --output bg07_evidence.json`
+
+TR: Üçüncü taraf paket gerekmez. Beş ekran görüntüsü kontrol edilir. PNG okuyucu yalnızca interlace olmayan 8 bit RGB/RGBA destekler; alfa yok sayılır. Genel PNG okuyucu veya framebuffer testi değildir.
+
+EN: No third-party packages required. Five screenshots are checked. Only non-interlaced 8-bit RGB/RGBA PNG is supported; alpha is ignored. This is not a general PNG reader or framebuffer test.
+
+
+### THRESHOLD
+
+#### Threshold
+
+TR: vtkThreshold seçilen nokta veya hücre dizisine göre bütün hücreleri seçer.
+
+EN: vtkThreshold selects whole cells using a selected point or cell array.
+
+[Example / Örnek](../../examples/example_threshold.f90) · [Validation / Doğrulama](../VALIDATION.md) · [API](../CLASS_METHOD_MATRIX_TR_EN.md)
+
+
+### REFLECTION
+
+#### Reflection
+
+TR: vtkReflectionFilter ile X, Y, Z veya veri sınırlarına göre yansıma yapılır. Mevcut binding vtkUnstructuredGrid ile sınırlıdır.
+
+EN: vtkReflectionFilter reflects across X, Y, Z or dataset bounds. The current binding is limited to vtkUnstructuredGrid.
+
+[Example / Örnek](../../examples/example_reflection.f90) · [Validation / Doğrulama](../VALIDATION.md) · [API](../CLASS_METHOD_MATRIX_TR_EN.md)
+
+##### Usage / Kullanım
+
+```fortran
+call filter%New()
+call filter%SetInputData(input_grid)
+call filter%SetPlaneToX()
+call filter%SetCenter(0._rp)
+call filter%CopyInputOn()
+call filter%FlipAllInputArraysOn()
+call filter%Update()
+call filter%GetOutput(output_grid)
+```
+
+TR: CopyInputOff yalnız yansımayı üretir. Aktif vektör, normal ve tensörler FlipAllInputArraysOff iken de dönüşür. Aktif alan seçimi için public Fortran metotları henüz yoktur.
+
+EN: CopyInputOff produces only the reflected mesh. Active vectors, normals and tensors are transformed even with FlipAllInputArraysOff. Public Fortran active-attribute selection methods are not yet available.
+
+TR/EN: VTK 9.6, Windows IFX: 33/33 CTest PASS (2026-12-03); visual example accepted by user / görsel örnek kullanıcı tarafından onaylandı.
+
+##### Plane modes / Düzlem seçenekleri
+
+`SetPlaneToX/Y/Z` with `SetCenter` selects a custom plane; `SetPlaneToXMin/YMin/ZMin/XMax/YMax/ZMax` selects dataset bounds. / Özel düzlem için SetCenter, veri sınırları için Min/Max metotları kullanılır.
+
+`GetOutput` retains the output reference independently of the filter. / Çıktı referansı filtre silindikten sonra korunur.
+
+Native VS and GNU integration pending / Native VS ve GNU entegrasyonu doğrulama bekliyor.
+
+
+### AXIS
+
+#### Axis / Eksenler
+
+##### vtkCubeAxesActor and vtkCamera
+
+Initial native OOP binding: `New`, inherited `Delete`, `SetCamera`, `GetCamera`, `SetBounds`, `GetBounds`. Renderer exposes `GetActiveCamera` and accepts derived actors through `AddActor`. Bounds use six `real(rp)` values ordered xmin, xmax, ymin, ymax, zmin, zmax. Camera getters retain native references; returned wrappers own their reference. Bounds getters copy values.
+
+İlk native OOP binding: kamera bağlantısı, altı elemanlı geometrik sınırlar ve renderer entegrasyonu. Kamera getter metotları bağımsız referans tutar; sınır dizisi kopyalanır. Grid, tick, delta ve görsel örnekler sonraki aşamalardadır.
+
+Validation / Doğrulama: `test_cube_axes_basic` (PASS; 34/34 regression). IDE integration deferred until final axis integration.
+
+##### Axis ranges, titles, units and labels / Eksen aralıkları, başlıklar, birimler ve etiketler
+
+For X, Y and Z independently: `Set/GetXAxisRange` (and Y/Z), `Set/GetXTitle`, `Set/GetXUnits`, `Set/GetXLabelFormat` (and Y/Z). Ranges are two `real(rp)` values; bounds remain independent. String getters return allocatable character copies, not native pointers. Label formats use native VTK format strings.
+
+Her eksen için aralık, başlık, birim ve etiket biçimi bağımsızdır. Getter metotları kopya döndürür. `test_cube_axes_ranges` checks all 12 setter/getter pairs and unchanged bounds; PASS; clean build 64/64, regression 35/35.
+
+
+##### Grid and visibility / Grid ve görünürlük
+
+Native boolean Set/Get/On/Off methods for each axis, label, major/minor tick, gridlines, inner gridlines and gridpolys. Public logical, private integer C ABI. Test covers all 21 properties; rendering and positioning pending.
+
+Her eksen için 21 toplam görünürlük özelliği; native isimler korunur. Görsel doğrulama ve konumlandırma sonraki adımda.
+
+##### Axis placement / Eksen konumlandırma
+
+FlyMode (0–4), TickLocation (0–2), GridLineLocation (0–2) use native VTK constants. FlyMode and TickLocation include native convenience setters; GridLineLocation has only Set/Get. AXIS-04A: 36/36 CTest PASS. AXIS-04B runtime pending.
+
+##### Text properties / Metin özellikleri
+
+AXIS-04B: clean build 66/66; CTest 37/37 PASS.
+
+`vtkTextProperty` exposes color, background color, opacity, background opacity, font size, bold, italic, shadow, orientation and line spacing. RGB getters copy into Fortran arrays. Axis-specific property getters and font family are deferred.
+
+Metin rengi, arka plan rengi, opaklık, yazı boyutu, kalın, italik, gölge, yön ve satır aralığı desteklenir. Eksen bağlantısı ve yazı ailesi sonraki aşamaya bırakılmıştır. Native tests pending.
+
+##### Axis text properties / Eksen metin özellikleri
+
+`GetTitleTextProperty(axis, property)` and `GetLabelTextProperty(axis, property)` retain the native object; axis indices 0–2. / Native nesne referansı korunur; eksen indeksleri 0–2. Font family and horizontal/vertical justification use native setters and getters. / Yazı ailesi ve hizalama native metotlarla ayarlanır.
+
+AXIS-05B: clean build 68/68; CTest 39/39 PASS.
+
+##### Axis line and grid properties / Eksen ve grid özellikleri
+
+Native Set/Get methods for X/Y/Z axis lines, gridlines, inner gridlines and gridpolys. Getters retain references. LineWidth uses public real(rp), private double ABI and native float conversion. Existing vtkProperty methods remain unchanged. Runtime and rendering validation pending.
+
+X/Y/Z eksen, grid, iç grid ve grid yüzey özellikleri native Set/Get metotlarıyla erişilebilir. Getter referans sahipliğini korur. Çizgi kalınlığı native float türüne dönüştürülür.
+
+##### vtkAxisActor
+
+AXIS-05C: Windows clean build 69/69; CTest 40/40 PASS.
+
+AXIS-06A adds native endpoints, bounds, camera, range and major/minor tick parameters.
+Indexed MajorStart and DeltaMajor use native zero-based axis indices (0–2).
+Setter/getter validation pending; rendered tick placement is not yet verified.
+
+TR: Eksen uçları, aralık ve tick adımları native API ile ayarlanır. Görsel doğrulama bekliyor.
+
+
+AXIS-06A: Windows clean build 70/70, CTest 41/41 PASS.
+AXIS-06B: axis type, position, tick location, visibility and grid options; native validation pending.
+
+AXIS-06B: clean build 71/71; CTest 42/42 PASS.
+AXIS-06C: title, label format, text and line properties, native axis enums; validation pending.
+
+##### Orientation axes / Yön eksenleri
+
+AXIS-06C FIX3: 43/43 CTest PASS; legacy format `%.2f` becomes `{0:.2f}`.
+
+AXIS-07A: vtkAxesActor length and normalized geometry parameters; renderer AddActor overload. Native vtkProp3D is not vtkActor. The wrapper uses vtkObjectHandle until a common prop hierarchy is available. Runtime validation pending.
+
+TR: Yön eksenlerinin uzunluk ve normalize geometri ayarları; renderer AddActor overload. Çalışma zamanı doğrulaması bekleniyor.
+
+AXIS-07A: clean build 73/73; targeted tests 11/11 PASS. Full regression pending.
+
+AXIS-07A2: shaft/tip modes, radii, resolutions, label text and visibility, six retained properties. Custom geometry deferred. Runtime pending.
+
+TR: Ok tipi, yarıçap, çözünürlük, etiket ve altı çizim özelliği eklendi. Özel geometri ve çalışma zamanı doğrulaması bekliyor.
+
+###### 2D axis / İki boyutlu eksen
+
+AXIS-07A2: 74 build targets, 12 axis tests and 45 regression tests passed.
+AXIS-07B1: vtkAxisActor2D point, range, ruler, tick and visibility API; runtime validation pending.
+TR: Nokta, aralık, cetvel, işaret ve görünürlük API eklendi; çalışma zamanı doğrulaması bekleniyor.
+
+##### vtkAxisActor2D — text and formatting / Metin ve biçimlendirme
+
+AXIS-07B1 FIX1: 46/46 CTest PASS. AXIS-07B2 adds title, format, font factors, text properties and adjusted range queries. Native runtime verification pending.
+
+Başlık, etiket biçimi, yazı ölçekleri, metin özellikleri ve ayarlanmış aralık sorguları eklendi. Çalışma zamanı testi bekleniyor. Koordinat nesnesi binding kapsam dışıdır.
+
+AXIS-07B2: 76 build targets, 14 axis tests and 47 regression tests PASS.
+
+##### 3D example / 3B örnek
+
+`example_axes_3d` demonstrates cube axes, independent tick spacing and world-origin direction arrows. Visual verification pending.
+
+Küp eksenleri, bağımsız işaret aralıkları ve dünya orijinindeki yön okları gösterilir. Görsel doğrulama bekliyor.
+
+AXIS-08A FIX3: 77 build targets and 47/47 regression tests passed; 3D render and shutdown completed. Direction captions remain disabled.
+
+##### 2D example / 2B örnek
+
+`example_axes_2d` demonstrates viewport axes, explicit ranges, major/minor ticks and text properties. Visual validation pending.
+
+Ekran düzlemindeki eksenler, aralıklar, ana/ara işaretler ve metin özellikleri gösterilir. Görsel doğrulama bekleniyor.
+
+AXIS-08B FIX2: visual PASS; both axes, major/minor ticks and external Y title verified; example compiled without warnings or errors and closed normally.
+
+TR: 2B örnek görsel doğrulaması başarılı; Y başlığı grafik dışında.
+
+AXIS-09A: adds getter round-trip checks for ambient, diffuse and label offset, and smoke calls for camera, axis scales, labels and screen size. Numerical camera and scale verification is not covered by this test. Runtime verification pending.
+
+TR: Getter değer kontrolleri ve yeni görsel metotlar için temel çağrı testi eklendi; kamera ve ölçeklerin sayısal doğrulaması kapsam dışı.
+
+##### Axis validation / Eksen doğrulaması (2026-12-03)
+
+TR: CMake/IFX 48/48 CTest (15 Axis, 12 XML), 6,42 s; AXIS_VISUAL_OPTIONS_PASS. 3B örnek FIX3 ve 2B örnek FIX2 görsel PASS. Native VS Release x64 Rebuild 9/9, GNU 102 kaynak ve genel OOP/offscreen dört render modu PASS. CMake, native VS ve Code::Blocks DLL export isimleri 729/729 eşit.
+
+EN: CMake/IFX 48/48 CTest (15 Axis, 12 XML), 6.42 s; AXIS_VISUAL_OPTIONS_PASS. 3D FIX3 and 2D FIX2 examples passed visual checks. Native VS Release x64 rebuild 9/9, GNU 102 sources and general OOP/offscreen four render modes passed. Exact export name parity: 729 across CMake, native VS and Code::Blocks.
+
+TR: GNU testi Axis'e özel değildir; export eşitliği tam ABI doğrulaması değildir. Kamera/ölçek çağrıları smoke test kapsamındadır. Yön oklarının harfleri kapalıdır; bazı açılarda etiket örtüşmesi mümkündür. vtkCoordinate ve vtkCaptionActor2D kapsam dışıdır.
+
+EN: GNU probe is not Axis-specific; export name parity is not full ABI validation. Camera/scale calls are smoke-tested. Direction captions are disabled; label overlap may occur at some angles. vtkCoordinate and vtkCaptionActor2D are out of scope.
+
+
+### POLAR_AXIS
+
+#### Polar Axis / Polar Eksenler
+
+VTK 9.6: `vtkPolarAxesActor` (RenderingAnnotation). The Fortran type extends `vtkActor` and uses the existing renderer and camera bindings.
+
+##### Basic API / Temel API
+
+`New`, inherited `Delete`, `SetCamera`, `GetCamera`. The camera getter retains a VTK reference for the returned Fortran wrapper. / Kamera getter yordamı döndürülen Fortran nesnesi için VTK referansını korur.
+
+`vtkRenderer%AddActor` accepts the derived type without a new bridge entry. / Mevcut renderer metodu yeni köprü yordamı olmadan kullanılabilir.
+
+Validation / Doğrulama: `test_polar_axes_basic` checks creation, camera identity, renderer registration and camera lifetime. Native execution pending. / Native çalışma testi bekleniyor.
+
+Radius, angle, grid, styling and visual examples are planned. / Yarıçap, açı, grid, stil ve görsel örnekler planlanmaktadır.
+
+##### Geometry / Geometri
+
+POLAR-02 basic runtime test passed on Windows. POLAR-03 adds Set/GetPole (3 values), Range (2 values), MinimumRadius, MaximumRadius, MinimumAngle and MaximumAngle (degrees). Public real arguments use `real(rp)`; private ABI uses C double. Geometry getter/setter regression pending.
+
+Merkez, değer aralığı, yarıçap ve açı sınırları native VTK metotlarıyla ayarlanır. Açılar derece cinsindendir. Görsel doğrulama sonraki aşamadadır.
+
+##### Grid and tick spacing / Grid ve bölüntü aralıkları
+
+Requested axis counts use integer(id), corresponding to vtkIdType. Delta values use real(rp). Grid and matching options use logical. Requested counts and spacing are configuration values, not a guarantee of rendered tick counts. / İstenen eksen sayıları ve aralıklar yapılandırma değerleridir; çizilen bölüntü sayısını garanti etmez. Setter/getter test: test_polar_axes_grid; rendering validation pending.
+
+##### Visibility / Görünürlük
+
+POLAR-04: 51/51 CTest PASS (Windows, VTK 9.6, ifx).
+POLAR-05A adds native Set/Get/On/Off for PolarAxisVisibility, PolarTitleVisibility, PolarLabelVisibility, PolarTickVisibility, AxisTickVisibility, AxisMinorTickVisibility, ArcTickVisibility, ArcMinorTickVisibility, RadialAxesVisibility, RadialTitleVisibility, PolarArcsVisibility, ArcTicksOriginToPolarAxis, RadialAxesOriginToPolarAxis. Runtime validation pending.
+
+###### Labels and layout / Etiketler ve yerleşim
+
+POLAR-05B adds native title, format, offsets, screen size, radial units and location settings. / Native başlık, format, ofset, ekran boyutu, açı birimi ve konum ayarları. Runtime validation pending.
+
+##### Visual properties / Görsel özellikler
+
+POLAR-05B: 53/53 CTest PASS (Windows, ifx/MSVC). POLAR-06A adds native Set/Get for five vtkProperty and four vtkTextProperty objects. Getters retain a native reference; setters ignore null handles. Runtime and visual verification pending.
+
+Beş çizgi ve dört metin özelliği için native Set/Get eklendi. Getter nesne referansını korur; setter boş handle kabul etmez. Görsel doğrulama bekliyor.
+
+
+##### Tick styling / Bölüntü biçimlendirme
+
+POLAR-06A: native build and 54/54 regression PASS (2026-12-04).
+
+POLAR-06B adds native Set/Get methods for major tick sizes, thicknesses, minor/major ratios, radius ratio and ellipse Ratio. Public real(rp), private C double. Setter/getter test PASS; rendered appearance is not yet validated.
+
+Major tick boyutları, kalınlıkları, minor/major oranları, yarıçap oranı ve elips Ratio ayarları eklendi. Native çalışma zamanı PASS; görsel doğrulama bekleniyor.
+
+##### Integrated example / Bütünleşik örnek
+
+POLAR-06B FIX1: 86/86 build, 7/7 polar tests and 55/55 regression PASS (2026-12-04).
+
+`examples/example_polar_axes.f90` compares a circular and elliptical 90-degree sector in separate viewports. Both use the same numeric range and requested spacing. Interactive rendering and visual acceptance are pending. / İki viewport içinde aynı aralık ve istenen bölüntülerle dairesel ve eliptik 90 derece sektör karşılaştırılır. Görsel doğrulama bekleniyor.
+
+##### Visual acceptance / Görsel doğrulama
+
+POLAR-07: Windows VTK 9.6 interactive example completed; circular and elliptical sectors, grid, ticks and labels visually accepted (2026-12-04). / Dairesel ve eliptik sektörler, grid, bölüntüler ve etiketler görsel PASS.
+
+POLAR-08: native VS and Code::Blocks library integration added; expected 870 exports and 103 GNU sources. Verification pending. / Kütüphane entegrasyonu eklendi; doğrulama bekliyor.
+
+
+### VALIDATION
+
+#### Validation / Doğrulama
+
+TR: Windows x64/ifx 2025.2.1/VTK 9.6: 24 örnek hedefi derlendi, 12 XML ve 6 ownership testi geçti; önceki beta paketinde 322 üretim ve 13 test export ismi doğrulandı. Önceki görsel ve veri doğrulamasında: altı öğretici veri testi, yedi metadata aralığı ve iki GUI doğrulaması geçti. Export isimleri tam ABI tip denetimi değildir. FBS-1.0 tam sertifikasyonu veya upstream kapsam yüzdesi iddia edilmez. VTI öğreticisi eksen hizalı; VTR/VTS sıfır başlangıçlı extent; VTM seçili yapraklar ve alanlar. Nonnumeric ve büyük int64 dizileri için kayıpsız genel karşılaştırma garanti edilmez. Temiz beta paketinde SDK kurulumu ve bağımsız consumer çalıştırması PASS; 12 XML ve 6 ownership testi de PASS.
+
+EN: Windows x64/ifx 2025.2.1/VTK 9.6: 24 example targets built, 12 XML and 6 ownership tests passed; the earlier beta package verified 322 production and 13 test export names. Earlier visual and data validation passed six tutorial data checks, seven metadata ranges and two GUI checks. Export names are not full ABI signature verification. No complete FBS-1.0 certification or upstream coverage percentage is claimed. VTI tutorial is axis-aligned; VTR/VTS assume zero-start extents; VTM uses selected leaves and arrays. General lossless comparison of nonnumeric and large int64 arrays is not guaranteed. The clean beta package passed SDK installation and independent consumer execution from the clean beta package, along with 12 XML and 6 ownership tests.
+
+##### Publication cleanup / Yayın temizliği
+
+TR: 1 Aralık 2026: 56 üretim ABI sembolü yeniden adlandırıldı; eski isimler için uyumluluk aliasları sağlanmadı. Önceden derlenmiş uygulamalar yeniden derlenmelidir. Temiz derleme 43/43, XML 12/12 ve nesne sahipliği 6/6 geçti. Nihai doğrulamada 322 üretim ve 13 test export sayısı, altı öğretici veri testi ve GUI dönüşü, kontur/PVD görsel kontrolü, SDK kurulumu ve bağımsız tüketici derleme/çalıştırma testi başarılı oldu. Son regresyon 18/18 geçti. SDK çalışma zamanı tamamen izole edilmedi. [FBS-1.0 taslağı](../FBS-1.0_SPECIFICATION.md) tam uyumluluk sertifikası değildir.
+
+EN: December 1, 2026: 56 production ABI symbols were renamed without compatibility aliases. Previously compiled applications must be rebuilt. Clean build 43/43, XML 12/12 and ownership 6/6 passed. Final validation passed the production (322) and test (13) export counts, six tutorial data checks and GUI returns, contour/PVD visual checks, SDK installation and independent consumer build/execution. The final regression passed 18/18 tests. The SDK runtime environment was not fully isolated. The [FBS-1.0 draft](../FBS-1.0_SPECIFICATION.md) is not a full compliance certification.
+
+##### Background, Threshold and Reflection / Arka plan, eşik ve yansıma
+
+TR: 3 Aralık 2026: Background ve Threshold için native VS ve GNU OOP kontrolü, 376 export eşitliği PASS. Reflect için Windows CMake/IFX 33/33 CTest PASS; beş Reflect testi ve kullanıcı görsel onayı PASS. Native VS 9/9, GNU 96 kaynak ve genel OOP testi PASS. Üç derleme altyapısında 388 export ismi eşit; isim eşitliği tam ABI doğrulaması değildir.
+
+EN: December 3, 2026: Background and Threshold native VS and GNU OOP checks and 376-export parity passed. Reflection Windows CMake/IFX 33/33 CTest, five Reflection tests and user visual acceptance passed. Native VS rebuild 9/9, GNU 96 sources and general OOP probe passed. All three build systems have identical 388 export names; name parity is not full ABI validation.
+
+##### Axis validation / Eksen doğrulaması (2026-12-03)
+
+TR: CMake/IFX 48/48 CTest (15 Axis, 12 XML), 6,42 s; AXIS_VISUAL_OPTIONS_PASS. 3B örnek FIX3 ve 2B örnek FIX2 görsel PASS. Native VS Release x64 Rebuild 9/9, GNU 102 kaynak ve genel OOP/offscreen dört render modu PASS. CMake, native VS ve Code::Blocks DLL export isimleri 729/729 eşit.
+
+EN: CMake/IFX 48/48 CTest (15 Axis, 12 XML), 6.42 s; AXIS_VISUAL_OPTIONS_PASS. 3D FIX3 and 2D FIX2 examples passed visual checks. Native VS Release x64 rebuild 9/9, GNU 102 sources and general OOP/offscreen four render modes passed. Exact export name parity: 729 across CMake, native VS and Code::Blocks.
+
+TR: GNU testi Axis'e özel değildir; export eşitliği tam ABI doğrulaması değildir. Kamera/ölçek çağrıları smoke test kapsamındadır. Yön oklarının harfleri kapalıdır; bazı açılarda etiket örtüşmesi mümkündür. vtkCoordinate ve vtkCaptionActor2D kapsam dışıdır.
+
+EN: GNU probe is not Axis-specific; export name parity is not full ABI validation. Camera/scale calls are smoke-tested. Direction captions are disabled; label overlap may occur at some angles. vtkCoordinate and vtkCaptionActor2D are out of scope.
+
+
+### EXAMPLES
+
+#### Examples / Örnekler
+
+27 root build targets and one independent SDK consumer. / 27 ana derleme hedefi ve bir bağımsız SDK örneği. Run from source root; interactive examples prompt for options. / Kaynak kökünden çalıştırın; etkileşimli örnekler seçenekleri sorar.
+
+[Six XML tutorials / Altı XML öğreticisi](../../examples/tutorials/README.md)
+
+| Target | Source |
+|---|---|
+| `example_background` | [source](../../examples/example_background.f90) |
+| `example_reflection` | [source](../../examples/example_reflection.f90) |
+| `example_threshold` | [source](../../examples/example_threshold.f90) |
+| `example_array_metadata` | [source](../../examples/example_array_metadata.f90) |
+| `example_cell_contour_gui` | [source](../../examples/example_cell_contour_gui.f90) |
+| `example_cell_to_point` | [source](../../examples/example_cell_to_point.f90) |
+| `example_fbs_classes` | [source](../../examples/example_fbs_classes.f90) |
+| `example_interactive_hotkeys` | [source](../../examples/example_interactive_hotkeys.f90) |
+| `example_lookup_table` | [source](../../examples/example_lookup_table.f90) |
+| `example_mesh_and_contour` | [source](../../examples/example_mesh_and_contour.f90) |
+| `example_mixed_vtu_topology` | [source](../../examples/example_mixed_vtu_topology.f90) |
+| `example_multicomponent_dataarray` | [source](../../examples/example_multicomponent_dataarray.f90) |
+| `example_offscreen_render` | [source](../../examples/example_offscreen_render.f90) |
+| `example_point_cell_coloring` | [source](../../examples/example_point_cell_coloring.f90) |
+| `example_pvd_arrays` | [source](../../examples/example_pvd_arrays.f90) |
+| `example_pvd_interactive_gui` | [source](../../examples/example_pvd_interactive_gui.f90) |
+| `example_scalar_bar` | [source](../../examples/example_scalar_bar.f90) |
+| `example_standard_arrays` | [source](../../examples/example_standard_arrays.f90) |
+| `example_structured_vectors_cells` | [source](../../examples/example_structured_vectors_cells.f90) |
+| `example_tetra_volume_contour` | [source](../../examples/example_tetra_volume_contour.f90) |
+| `example_vtu_topology` | [source](../../examples/example_vtu_topology.f90) |
+
+PVD examples require two distinct VTU paths with compatible Temperature arrays; use the tutorial input and its generated output. / PVD örnekleri uyumlu Temperature dizileri içeren iki farklı VTU yolu ister; öğretici girdi ve üretilen çıktıyı kullanın.
+
+SDK consumer: [build instructions](../../README.md).
+
+##### Axis examples / Eksen örnekleri
+
+| Target | Source | Description / Açıklama |
+|---|---|---|
+| `example_axes_3d` | [source](../../examples/example_axes_3d.f90) | Cube axes, grid, independent ticks / Küp eksenleri, grid, bağımsız işaretler |
+| `example_axes_2d` | [source](../../examples/example_axes_2d.f90) | Screen axes and external Y title / Ekran eksenleri ve dış Y başlığı |
+| `example_polar_axes` | [source](../../examples/example_polar_axes.f90) | Circular and elliptical polar axes / Dairesel ve eliptik polar eksenler |
+
+Both visually verified on Windows VTK 9.6; CMake tutorial targets only. / İkisi de Windows VTK 9.6 ortamında görsel olarak doğrulandı; yalnızca CMake öğretici hedefleri. See [AXIS.md](../AXIS.md).
+
+
+Polar example visually accepted on Windows VTK 9.6; CMake only. See [POLAR_AXIS.md](../POLAR_AXIS.md).
+
+## Polar integration closure / Polar entegrasyon kapanışı
+
+2026-12-04: CMake, Code::Blocks and native VS export names match (870). GNU 103 sources and general OOP smoke test passed. Initial native VS comparison used an older DLL (729 exports); subsequent comparison passed. Full native VS solution build summary not supplied.
+
+## Clip (2026-12-05)
+
+CLIP-01–08: implicit functions, three filters, scalar and geometric integrity tests, plane and geometric examples, camera clipping range and parallel scale, three build routes. Native vtkClipDataSet complementary PointData limitation retained without bridge workaround. CLIP-09 consolidates user documentation. / Native davranış korunmuş, kullanıcı dokümanları birleştirilmiştir.
+
+## Slice (2026-12-05)
+
+SLICE-01–08: native vtkCutter binding, options, geometry and ownership tests, single and directional section examples, visual acceptance and three-build-route export parity. SLICE-09 consolidates documentation. 980 exports, 113 GNU sources, 78/78 CTest. See [SLICE.md](../SLICE.md) and [TEST_EVIDENCE.md](TEST_EVIDENCE.md). Slice remains unreleased. Next: VIEW-01 (Set View Direction); Isovolume remains deferred.
+
+## Camera directions (2026-12-05)
+
+VIEW-01–08 completed: camera vectors, projection, eight fixed and interactive directions, keyboard adapters, event consumption, corrected test fixture and export parity. VIEW-09 consolidates documentation. 82/82 CTest, 1000 exports, 113 GNU sources. See [CAMERA.md](../CAMERA.md). Unreleased; proposed next release v0.1.6-beta. Isovolume remains deferred.
+
+## Release preparation (2026-12-05)
+
+REL-02B/02C: integer character codes at callback ABI boundary resolve GNU failure; ifx and GNU tests PASS. REL-03 prepares v0.1.6-beta metadata and bilingual notes. PVD helper IDE parity remains a documented limitation; Isovolume deferred.

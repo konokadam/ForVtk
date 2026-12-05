@@ -1,15 +1,13 @@
-# Background
+# Background / Arka plan
 
-TR: Arka plan rengi, ikinci renk, gradyan, alfa ve dithering ayarları vtkRenderer üzerinden yapılır.
+EN: Configure solid and gradient backgrounds through `vtkRenderer`. RGB components are in the range 0–1. Background2 supplies the second gradient color; gradient mode controls its direction or shape. Alpha and dithering can be configured separately.
 
-EN: Background color, second color, gradient, alpha and dithering are configured through vtkRenderer.
+TR: Düz ve gradyan arka planları `vtkRenderer` ile ayarlayın. RGB bileşenleri 0–1 aralığındadır. Background2 ikinci gradyan rengini, gradyan modu yönü veya biçimi belirler. Alfa ve dithering bağımsız ayarlanabilir.
 
-[Example / Örnek](../examples/example_background.f90) · [Validation / Doğrulama](VALIDATION.md) · [API](CLASS_METHOD_MATRIX_TR_EN.md)
+```fortran
+call renderer%SetBackground(0.1_rp, 0.2_rp, 0.3_rp)
+call renderer%SetBackground2(0.5_rp, 0.6_rp, 0.7_rp)
+call renderer%GradientBackgroundOn()
+```
 
-## Visual validation / Görsel doğrulama
-
-`python -S tools/bg07_check_screenshots.py screenshots.zip --output bg07_evidence.json`
-
-TR: Üçüncü taraf paket gerekmez. Beş ekran görüntüsü kontrol edilir. PNG okuyucu yalnızca interlace olmayan 8 bit RGB/RGBA destekler; alfa yok sayılır. Genel PNG okuyucu veya framebuffer testi değildir.
-
-EN: No third-party packages required. Five screenshots are checked. Only non-interlaced 8-bit RGB/RGBA PNG is supported; alpha is ignored. This is not a general PNG reader or framebuffer test.
+[Example / Örnek](../examples/example_background.f90) · [API](CLASS_METHOD_MATRIX_TR_EN.md)

@@ -162,3 +162,7 @@ extern "C" __declspec(dllexport) void vtkRenderer_AddAxesActor(void* r, void* a)
 extern "C" API void vtkRenderer_AddAxisActor2D(void* r, void* a) {
     if (r && a) static_cast<vtkRenderer*>(r)->AddViewProp(static_cast<vtkAxisActor2D*>(a));
 }
+
+extern "C" __declspec(dllexport) void vtkRenderer_ResetCameraClippingRange(void* p) {
+    if (p) static_cast<vtkRenderer*>(p)->ResetCameraClippingRange();
+}

@@ -19,7 +19,7 @@ if (!$dumpbinPath) { throw 'dumpbin not found' }
 $lines = & $dumpbinPath /nologo /exports $dll
 if ($LASTEXITCODE -ne 0) { throw 'dumpbin failed' }
 $names = @($lines | ForEach-Object { if ($_ -match '^\s*\d+\s+[0-9A-Fa-f]+\s+[0-9A-Fa-f]+\s+(\S+)') { $Matches[1] } })
-if ($names.Count -ne 729) { throw "Unexpected export count: $($names.Count)" }
+if ($names.Count -ne 1000) { throw "Unexpected export count: $($names.Count)" }
 Write-Host "FORVTK_GNU_PROBE_EXPORTS=$($names.Count)"
 $def = Join-Path $out 'forvtk.def'
 @('LIBRARY forvtk.dll','EXPORTS') + $names | Set-Content -Encoding ASCII $def
@@ -51,6 +51,16 @@ try {
         $env:Path = "$out;$(Join-Path $VtkRoot 'bin');$(Split-Path (Get-Command gfortran.exe).Source);$oldPath"
         & $exe
         if ($LASTEXITCODE -ne 0) { throw "OOP example failed: $LASTEXITCODE" }
+        foreach ($test in @('test_camera_vectors','test_camera_projection','test_camera_directions','test_interactor_key_observer')) {
+            $testExe = Join-Path $out "$test.exe"
+            & gfortran -I $mod (Join-Path $root "tests\$test.f90") $lib $import -o $testExe
+            if ($LASTEXITCODE -ne 0) { throw "GNU test link failed: $test" }
+            & $testExe
+            if ($LASTEXITCODE -ne 0) { throw "GNU test failed: $test ($LASTEXITCODE)" }
+            Write-Host "FORVTK_GNU_TEST_PASS=$test"
+        }
+        Write-Host 'FORVTK_GNU_CAMERA_CALLBACK_PASS'
+
     } finally { $env:Path = $oldPath }
     Write-Host 'FORVTK_GNU_OOP_PASS'
 } finally { Pop-Location }

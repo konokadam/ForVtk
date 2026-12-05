@@ -95,6 +95,17 @@
       <File RelativePath="..\..\..\src\vtkCamera_m.f90" />
       <File RelativePath="..\..\..\src\vtkTextProperty_m.f90" />
       <File RelativePath="..\..\..\src\vtkCubeAxesActor_m.f90" />
+      <File RelativePath="..\..\..\src\vtkPolarAxesActor_m.f90" />
+      <File RelativePath="..\..\..\src\vtkImplicitFunction_m.f90" />
+      <File RelativePath="..\..\..\src\vtkPlane_m.f90" />
+      <File RelativePath="..\..\..\src\vtkBox_m.f90" />
+      <File RelativePath="..\..\..\src\vtkSphere_m.f90" />
+      <File RelativePath="..\..\..\src\vtkCylinder_m.f90" />
+      <File RelativePath="..\..\..\src\vtkImplicitBoolean_m.f90" />
+      <File RelativePath="..\..\..\src\vtkTableBasedClipDataSet_m.f90" />
+      <File RelativePath="..\..\..\src\vtkClipDataSet_m.f90" />
+      <File RelativePath="..\..\..\src\vtkClipPolyData_m.f90" />
+      <File RelativePath="..\..\..\src\vtkCutter_m.f90" />
       <File RelativePath="..\..\..\src\vtkAxisActor_m.f90" />
       <File RelativePath="..\..\..\src\vtkAxesActor_m.f90" />
       <File RelativePath="..\..\..\src\vtkAxisActor2D_m.f90" />

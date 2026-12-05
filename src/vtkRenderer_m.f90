@@ -46,6 +46,7 @@ module vtkRenderer_m
         generic, public :: AddActor => add, add_axes
         procedure :: SetViewport => set_viewport
         procedure :: GetActiveCamera => get_active_camera
+        procedure :: ResetCameraClippingRange => reset_clipping_range
         procedure :: ResetCamera => reset_camera
         procedure :: ForVtkGetActorCount => count
     end type
@@ -178,6 +179,10 @@ module vtkRenderer_m
             type(c_ptr), value :: p
             real(c_double) :: value
         end function
+        subroutine reset_clipping_range_c(p) bind(c,name="vtkRenderer_ResetCameraClippingRange")
+            import c_ptr
+            type(c_ptr), value :: p
+        end subroutine
     end interface
 contains
     subroutine set_viewport(this,x0,y0,x1,y1)
@@ -418,5 +423,10 @@ contains
         type(vtkAxisActor2D), intent(in) :: axis
         if (c_associated(this%GetInternalHandle())) &
             call add_axis2d_c(this%GetInternalHandle(),axis%GetInternalHandle())
+    end subroutine
+    subroutine reset_clipping_range(this)
+        class(vtkRenderer), intent(inout) :: this
+        if (c_associated(this%GetInternalHandle())) &
+            call reset_clipping_range_c(this%GetInternalHandle())
     end subroutine
 end module

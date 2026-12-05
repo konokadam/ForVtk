@@ -25,7 +25,7 @@ if (!$dumpbinPath) { throw 'dumpbin not found' }
 $lines = & $dumpbinPath /nologo /exports $dll
 if ($LASTEXITCODE -ne 0) { throw 'dumpbin failed' }
 $names = @($lines | ForEach-Object { if ($_ -match '^\s*\d+\s+[0-9A-Fa-f]+\s+[0-9A-Fa-f]+\s+(\S+)') { $Matches[1] } })
-if ($names.Count -ne 729) { throw "Unexpected export count: $($names.Count)" }
+if ($names.Count -ne 1000) { throw "Unexpected export count: $($names.Count)" }
 $def = Join-Path $out 'forvtk.def'
 @('LIBRARY forvtk.dll','EXPORTS') + $names | Set-Content -Encoding ASCII $def
 $import = Join-Path $out 'libforvtk.dll.a'

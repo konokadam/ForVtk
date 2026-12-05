@@ -4,7 +4,7 @@
 
 [English](../README.md) | Türkçe
 
-# ForVtk v0.1.5-beta
+# ForVtk v0.1.6-beta
 
 VTK 9.6 için nesne yönelimli Fortran binding. Native VTK isimleri önceliklidir; ForVtk önekli yardımcılar projeye özgüdür.
 
@@ -28,8 +28,10 @@ Nightly API referansı, doğrulanan VTK 9.6 sürümünden farklılık gösterebi
 - Geometri, topoloji, PointData ve CellData erişimi; seçili alanların Fortran dizilerine aktarılması ve bağımsız veri setlerinin oluşturulması.
 - Mesh, kontur, scalar bar, lookup table, etkileşimli görüntüleme ve PVD zaman serisi örnekleri.
 - Düz ve gradyan arka plan, threshold, yansıma ve 2B/3B eksenler. Bkz. [arka plan](BACKGROUND.md), [threshold](THRESHOLD.md), [yansıma](REFLECTION.md) ve [eksenler](AXIS.md).
-- Windows Release x64 doğrulaması: IFX ile 48 CTest başarılı; native Visual Studio ve GNU OOP smoke testi başarılı; üç derleme yolunda 729 DLL export adı eşleşti.
-- 29 ana örnek hedefi ve bir bağımsız SDK örneği.
+- Windows Release x64 doğrulaması: ifx ile 82 CTest başarılı; GNU 113 kaynak, genel OOP ve kamera/callback testleri başarılı; üç derleme yolunda 1000 DLL export adı eşleşti.
+- 36 ana örnek hedefi ve bir bağımsız SDK örneği.
+
+v0.1.6-beta yenilikleri: dairesel ve eliptik sektörleri kapsayan [polar eksenler](POLAR_AXIS.md) ve [geometrik/skaler kesme](CLIP.md), [kesit alma (Slice)](SLICE.md) ve [kamera yönleri ve klavye callback altyapısı](CAMERA.md). Güncel doğrulama için [doğrulama](VALIDATION.md).
 
 ## Kütüphane mimarisi
 
@@ -80,7 +82,7 @@ VTU, VTP, VTR, VTS, VTI, VTM seri XML okuma/yazma. Altı öğretici örnek seçi
 
 ForVtk, C ve C++ kütüphaneleri için tutarlı ve özgün API semantiğine sadık Fortran binding'leri geliştirmeyi amaçlayan **Fortran Binding Standard (FBS-1.0)** taslağına mümkün olduğunca uyularak geliştirilmiştir. Standart; özgün API isimlendirmesini, nesne yönelimli tasarımı, birlikte çalışabilirliği, nesne sahipliğini ve yaşam süresi semantiğini önceliklendirir.
 
-[FBS-1.0 spesifikasyonu](FBS-1.0_SPECIFICATION.md), diğer Fortran binding geliştiricilerine açık bir teknik başvuru kaynağı olarak sunulmaktadır. ForVtk ve FBS-1.0 gelişmeye devam etmektedir; taslağın tüm hükümlerine tam uyumluluk iddia edilmemektedir.
+ForVtk ve FBS-1.0 gelişmeye devam etmektedir; taslağın tüm hükümlerine tam uyumluluk iddia edilmemektedir.
 
 ## Teşekkür ve yapay zekâ destekli geliştirme
 

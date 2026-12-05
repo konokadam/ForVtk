@@ -36,6 +36,17 @@
     <ClCompile Include="..\..\..\src\vtkCamera_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkTextProperty_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkCubeAxesActor_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkPolarAxesActor_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkImplicitFunction_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkPlane_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkBox_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkSphere_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkCylinder_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkImplicitBoolean_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkTableBasedClipDataSet_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkClipDataSet_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkClipPolyData_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkCutter_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkAxisActor_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkAxesActor_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkAxisActor2D_bridge.cpp" />

@@ -4,7 +4,7 @@
 
 English | [Türkçe](docs/README_TR.md)
 
-# ForVtk v0.1.5-beta
+# ForVtk v0.1.6-beta
 
 Fortran object-oriented bindings for VTK 9.6. Native VTK class and method names are preferred; ForVtk-prefixed helpers are project-specific. [Türkçe](docs/README_TR.md).
 
@@ -28,8 +28,10 @@ The nightly API reference may differ from the validated VTK 9.6 release.
 - Geometry, topology, PointData and CellData access; extraction of selected fields into Fortran arrays and independent dataset reconstruction.
 - Mesh, contour, scalar bar, lookup table, interactive visualization and PVD time-series examples.
 - Solid and gradient backgrounds, threshold filtering, reflection, and 2D/3D axes. See [background](docs/BACKGROUND.md), [threshold](docs/THRESHOLD.md), [reflection](docs/REFLECTION.md) and [axes](docs/AXIS.md).
-- Windows Release x64 validation: 48 CTest cases passed with IFX; native Visual Studio rebuild and GNU OOP smoke test passed; 729 matching DLL export names across all three build routes.
-- 29 main example targets and one independent SDK consumer.
+- Windows Release x64 validation: 82 CTest cases passed with ifx; GNU 113 sources, general OOP and camera/callback tests passed; 1000 matching DLL export names across three build routes.
+- 36 main example targets and one independent SDK consumer.
+
+New in v0.1.6-beta: [polar axes](docs/POLAR_AXIS.md), including circular and elliptical sectors, and [geometric and scalar clipping](docs/CLIP.md), [Slice](docs/SLICE.md), and [camera directions and keyboard callbacks](docs/CAMERA.md). See [validation](docs/VALIDATION.md) for validation results.
 
 ## Library architecture
 
@@ -80,7 +82,7 @@ Serial XML VTU, VTP, VTR, VTS, VTI and VTM read/write. Six tutorials extract sel
 
 ForVtk has been developed with the aim of adhering, as closely as practicable, to the **Fortran Binding Standard (FBS-1.0)**, a proposed specification for consistent and semantically faithful Fortran bindings for C and C++ libraries. It emphasizes native API naming, object-oriented design, interoperability, ownership and lifetime semantics.
 
-The [FBS-1.0 specification](docs/FBS-1.0_SPECIFICATION.md) is included as an open technical reference for developers of other Fortran bindings. Both ForVtk and FBS-1.0 are evolving; full compliance with all provisions of the draft is not claimed.
+Both ForVtk and FBS-1.0 are evolving; full compliance with all provisions of the draft is not claimed.
 
 ## Acknowledgments and AI-assisted development
 

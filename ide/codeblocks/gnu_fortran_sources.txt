@@ -91,6 +91,16 @@ ForVtkEnSightGoldVariables_m.f90
 vtkCamera_m.f90
 vtkTextProperty_m.f90
 vtkCubeAxesActor_m.f90
+vtkPolarAxesActor_m.f90
+vtkImplicitFunction_m.f90
+vtkPlane_m.f90
+vtkBox_m.f90
+vtkSphere_m.f90
+vtkCylinder_m.f90
+vtkImplicitBoolean_m.f90
+vtkTableBasedClipDataSet_m.f90
+vtkClipDataSet_m.f90
+vtkClipPolyData_m.f90
 vtkAxisActor_m.f90
 vtkAxesActor_m.f90
 vtkAxisActor2D_m.f90
@@ -100,3 +110,4 @@ vtkRenderWindowInteractor_m.f90
 ForVtkDisplayHotkeys_m.f90
 ForVtkLifecycleDiagnostics_m.f90
 ForVtkScalarHotkeys_m.f90
+vtkCutter_m.f90

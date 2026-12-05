@@ -23,12 +23,9 @@ TR: CopyInputOff yalnız yansımayı üretir. Aktif vektör, normal ve tensörle
 
 EN: CopyInputOff produces only the reflected mesh. Active vectors, normals and tensors are transformed even with FlipAllInputArraysOff. Public Fortran active-attribute selection methods are not yet available.
 
-TR/EN: VTK 9.6, Windows IFX: 33/33 CTest PASS (2026-12-03); visual example accepted by user / görsel örnek kullanıcı tarafından onaylandı.
 
 ## Plane modes / Düzlem seçenekleri
 
 `SetPlaneToX/Y/Z` with `SetCenter` selects a custom plane; `SetPlaneToXMin/YMin/ZMin/XMax/YMax/ZMax` selects dataset bounds. / Özel düzlem için SetCenter, veri sınırları için Min/Max metotları kullanılır.
 
 `GetOutput` retains the output reference independently of the filter. / Çıktı referansı filtre silindikten sonra korunur.
-
-Native VS and GNU integration pending / Native VS ve GNU entegrasyonu doğrulama bekliyor.

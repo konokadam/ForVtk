@@ -1,0 +1,232 @@
+program example_clip
+    use vtk_precision_m, only: rp, ip, id
+    use vtkTableBasedClipDataSet_m, only: vtkTableBasedClipDataSet
+    use vtkPlane_m, only: vtkPlane
+    use vtkDataObject_m, only: FIELD_ASSOCIATION_CELLS
+    use vtkPoints_m, only: vtkPoints
+    use vtkUnstructuredGrid_m, only: vtkUnstructuredGrid
+    use vtkDoubleArray_m, only: vtkDoubleArray
+    use vtkCellData_m, only: vtkCellData
+    use vtkCellType_m, only: VTK_HEXAHEDRON
+    use vtkPointData_m, only: vtkPointData
+    use vtkProperty_m, only: vtkProperty
+    use vtkCubeAxesActor_m, only: vtkCubeAxesActor
+    use vtkTextProperty_m, only: vtkTextProperty
+    use vtkCamera_m, only: vtkCamera
+    use vtkDataSetMapper_m, only: vtkDataSetMapper
+    use vtkActor_m, only: vtkActor
+    use vtkRenderer_m, only: vtkRenderer
+    use vtkLookupTable_m, only: vtkLookupTable
+    use vtkScalarBarActor_m, only: vtkScalarBarActor
+    use vtkRenderWindow_m, only: vtkRenderWindow
+    use vtkRenderWindowInteractor_m, only: vtkRenderWindowInteractor
+    implicit none
+    real(rp) :: clipping_range(2)
+
+    type(vtkPoints) :: points
+    type(vtkUnstructuredGrid) :: input_grid, output_grid
+    type(vtkDoubleArray) :: temperature, pressure
+    type(vtkPointData) :: point_data
+    type(vtkProperty) :: prop
+    type(vtkCamera) :: camera
+    type(vtkCubeAxesActor) :: axes(2)
+    type(vtkTextProperty) :: text_prop
+    type(vtkCellData) :: cell_data
+    type(vtkTableBasedClipDataSet) :: filter
+    type(vtkPlane) :: plane
+    type(vtkDataSetMapper) :: mapper(2)
+    type(vtkActor) :: actor(2)
+    type(vtkRenderer) :: renderer(2)
+    type(vtkScalarBarActor) :: bar(2)
+    type(vtkLookupTable) :: lut
+    type(vtkRenderWindow) :: window
+    type(vtkRenderWindowInteractor) :: interactor
+    integer, parameter :: nx=24, ny=12, nz=8
+    real(rp), parameter :: h=0.5_rp, cut_x=5.25_rp
+    integer :: i,j,l,a
+    integer(id) :: k, nodes(8), expected
+    real(rp) :: xyz(3), bounds(6)
+    character(len=32) :: option
+    logical :: show_edges
+
+    ! Optional diagnostic: compare surface rendering without cell edges.
+    call get_command_argument(1, option)
+    show_edges = trim(option) /= "--no-edges"
+    print *, "CLIP_EDGE_VISIBILITY=", show_edges
+
+    ! Create one conforming hexahedral mesh with shared point IDs.
+    call points%New()
+    call input_grid%New()
+    call temperature%New()
+    call temperature%SetName('Temperature')
+    call temperature%SetNumberOfComponents(1)
+    call pressure%New()
+    call pressure%SetName('Pressure')
+    call pressure%SetNumberOfComponents(1)
+    do l=0,nz
+        do j=0,ny
+            do i=0,nx
+                xyz = h*real([i,j,l],rp)
+                k = points%InsertNextPoint(xyz)
+                if (k /= point_id(i,j,l)) error stop 'Point insertion failed'
+                k = temperature%InsertNextTuple([100._rp*xyz(1)/12._rp])
+                if (k /= point_id(i,j,l)) error stop 'Temperature insertion failed'
+            end do
+        end do
+    end do
+    call input_grid%SetPoints(points)
+    expected = 0_id
+    do l=0,nz-1
+        do j=0,ny-1
+            do i=0,nx-1
+                ! Native VTK hexahedron ordering: lower face, then upper face.
+                nodes = [point_id(i,j,l), point_id(i+1,j,l), &
+                         point_id(i+1,j+1,l), point_id(i,j+1,l), &
+                         point_id(i,j,l+1), point_id(i+1,j,l+1), &
+                         point_id(i+1,j+1,l+1), point_id(i,j+1,l+1)]
+                k = input_grid%InsertNextCell(VTK_HEXAHEDRON,nodes)
+                if (k /= expected) error stop 'Cell insertion failed'
+                k = pressure%InsertNextTuple([100._rp+real(j,rp)])
+                if (k /= expected) error stop 'Pressure insertion failed'
+                expected = expected+1_id
+            end do
+        end do
+    end do
+    call input_grid%GetPointData(point_data)
+    if (point_data%AddArray(temperature) < 0) error stop 'PointData insertion failed'
+    call input_grid%GetCellData(cell_data)
+    if (cell_data%AddArray(pressure) < 0) error stop 'CellData insertion failed'
+
+    ! Cut through a layer of cells, not along an existing mesh face.
+    call plane%New()
+    call plane%SetOrigin([cut_x,0._rp,0._rp])
+    call plane%SetNormal([1._rp,0._rp,0._rp])
+    call filter%New()
+    call filter%SetInputData(input_grid)
+    call filter%SetClipFunction(plane)
+    call filter%SetValue(0._rp)
+    call filter%InsideOutOff()
+    call filter%Update()
+    call filter%GetOutput(output_grid)
+    if (input_grid%GetNumberOfCells() /= 2304_id) error stop 'Input cell count'
+    if (input_grid%GetNumberOfPoints() /= 2925_id) error stop 'Input point count'
+    if (output_grid%GetNumberOfCells() /= 1344_id) error stop 'Output cell count'
+    print *, 'CLIP_COUNTS_PASS input=2304 output=1344'
+    print *, 'OUTPUT_POINTS=', output_grid%GetNumberOfPoints()
+
+    ! Both views share the same full input scalar range and lookup table.
+    call lut%New()
+    call lut%SetRange(0._rp,100._rp)
+    call lut%SetHueRange(0.667_rp,0._rp)
+    call lut%Build()
+    call mapper(1)%New()
+    call mapper(2)%New()
+    call mapper(1)%SetInputData(input_grid)
+    call mapper(2)%SetInputData(output_grid)
+    call window%New()
+    call window%SetSize(1200,650)
+    call window%SetWindowName('ForVtk Clip: input (left) / x >= 5.25 (right)')
+    do i = 1,2
+        call mapper(i)%ScalarVisibilityOn()
+        call mapper(i)%SetScalarModeToUsePointFieldData()
+        call mapper(i)%SelectColorArray('Temperature')
+        call mapper(i)%SetScalarRange(0._rp,100._rp)
+        call mapper(i)%SetLookupTable(lut)
+        call actor(i)%New()
+        call actor(i)%SetMapper(mapper(i))
+        call actor(i)%GetProperty(prop)
+        call prop%SetEdgeVisibility(show_edges)
+        call prop%Delete()
+        call bar(i)%New()
+        call bar(i)%SetLookupTable(lut)
+        call bar(i)%SetNumberOfLabels(5)
+        call renderer(i)%New()
+        call renderer(i)%SetBackground(0.12_rp,0.16_rp,0.22_rp)
+        call renderer(i)%SetViewport(0.5_rp*real(i-1,rp),0._rp,0.5_rp*real(i,rp),1._rp)
+        call renderer(i)%AddActor(actor(i))
+        call renderer(i)%AddActor2D(bar(i))
+        call window%AddRenderer(renderer(i))
+        call renderer(i)%ResetCamera()
+        call renderer(i)%GetActiveCamera(camera)
+        ! Show physical coordinate bounds for visual diagnosis.
+        bounds = [0._rp,12._rp,0._rp,6._rp,0._rp,4._rp]
+        if (i == 2) bounds(1) = cut_x
+        call axes(i)%New()
+        call axes(i)%SetCamera(camera)
+        call axes(i)%SetBounds(bounds)
+        call axes(i)%SetXAxisRange(bounds(1:2))
+        call axes(i)%SetYAxisRange(bounds(3:4))
+        call axes(i)%SetZAxisRange(bounds(5:6))
+        call axes(i)%SetXTitle('X')
+        call axes(i)%SetYTitle('Y')
+        call axes(i)%SetZTitle('Z')
+        call axes(i)%SetFlyModeToClosestTriad()
+        call axes(i)%SetScreenSize(8._rp)
+        call axes(i)%DrawXGridlinesOff()
+        call axes(i)%DrawYGridlinesOff()
+        call axes(i)%DrawZGridlinesOff()
+        do a = 0,2
+            call axes(i)%GetTitleTextProperty(int(a,ip),text_prop)
+            call text_prop%SetColor([1._rp,1._rp,1._rp])
+            call text_prop%Delete()
+            call axes(i)%GetLabelTextProperty(int(a,ip),text_prop)
+            call text_prop%SetColor([1._rp,1._rp,1._rp])
+            call text_prop%Delete()
+        end do
+        call renderer(i)%AddActor(axes(i))
+        call camera%Azimuth(-35._rp)
+        call camera%Elevation(25._rp)
+        ! Leave room for the scalar bar in each viewport.
+        call camera%ParallelProjectionOn()
+        call camera%SetParallelScale(11._rp)
+        print *, 'CLIP_PARALLEL_SCALE viewport=', i, camera%GetParallelScale()
+        if (abs(camera%GetParallelScale()-11._rp) > 1.e-8_rp) &
+            error stop 'Unexpected parallel scale'
+        call camera%GetClippingRange(clipping_range)
+        print *, 'CLIP_RANGE_BEFORE viewport=', i, clipping_range
+        call renderer(i)%ResetCameraClippingRange()
+        call camera%GetClippingRange(clipping_range)
+        print *, 'CLIP_RANGE_AFTER viewport=', i, clipping_range
+        if (clipping_range(1) <= 0._rp .or. clipping_range(2) <= clipping_range(1)) &
+            error stop 'Invalid camera clipping range'
+        call camera%Delete()
+    end do
+    call bar(1)%SetTitle('Input: Temperature')
+    call bar(2)%SetTitle('Clipped: Temperature')
+    call interactor%New()
+    call interactor%SetRenderWindow(window)
+    call interactor%Initialize()
+    call window%Render()
+    print *, 'CLIP_RENDER_RETURNED'
+    call interactor%Start()
+
+    ! Release references in reverse pipeline order.
+    call interactor%Delete()
+    call window%Delete()
+    do i = 2,1,-1
+        call renderer(i)%Delete()
+        call axes(i)%Delete()
+        call bar(i)%Delete()
+        call actor(i)%Delete()
+        call mapper(i)%Delete()
+    end do
+    call lut%Delete()
+    call output_grid%Delete()
+    call filter%Delete()
+    call plane%Delete()
+    call cell_data%Delete()
+    call point_data%Delete()
+    call pressure%Delete()
+    call temperature%Delete()
+    call input_grid%Delete()
+    call points%Delete()
+    print *, 'CLIP_EXAMPLE_COMPLETED'
+contains
+
+    ! Convert structured indices to native zero-based VTK point IDs.
+    pure function point_id(ix,iy,iz) result(pid)
+        integer, intent(in) :: ix,iy,iz
+        integer(id) :: pid
+        pid = int(ix+(nx+1)*(iy+(ny+1)*iz),id)
+    end function point_id
+end program example_clip

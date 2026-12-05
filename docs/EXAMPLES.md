@@ -1,6 +1,6 @@
 # Examples / Örnekler
 
-27 root build targets and one independent SDK consumer. / 27 ana derleme hedefi ve bir bağımsız SDK örneği. Run from source root; interactive examples prompt for options. / Kaynak kökünden çalıştırın; etkileşimli örnekler seçenekleri sorar.
+32 main CMake targets (29 in v0.1.5-beta) and one independent SDK consumer. / 32 ana CMake hedefi (v0.1.5-beta sürümünde 29) ve bir bağımsız SDK örneği. Run from the source root. / Kaynak kökünden çalıştırın.
 
 [Six XML tutorials / Altı XML öğreticisi](../examples/tutorials/README.md)
 
@@ -38,5 +38,33 @@ SDK consumer: [build instructions](../README.md).
 |---|---|---|
 | `example_axes_3d` | [source](../examples/example_axes_3d.f90) | Cube axes, grid, independent ticks / Küp eksenleri, grid, bağımsız işaretler |
 | `example_axes_2d` | [source](../examples/example_axes_2d.f90) | Screen axes and external Y title / Ekran eksenleri ve dış Y başlığı |
+| `example_polar_axes` | [source](../examples/example_polar_axes.f90) | Circular and elliptical polar axes / Dairesel ve eliptik polar eksenler |
 
-Both visually verified on Windows VTK 9.6; CMake tutorial targets only. / İkisi de Windows VTK 9.6 ortamında görsel olarak doğrulandı; yalnızca CMake öğretici hedefleri. See [AXIS.md](AXIS.md).
+Axis examples are CMake targets. Polar axes are included in v0.1.6-beta. / Eksen örnekleri CMake hedefleridir. Polar eksenler v0.1.6-beta kapsamındadır. See [AXIS.md](AXIS.md) and [POLAR_AXIS.md](POLAR_AXIS.md).
+
+## Clip examples / Kesme örnekleri
+
+| Target | Source | Description / Açıklama |
+|---|---|---|
+| `example_clip` | [source](../examples/example_clip.f90) | Plane clipping / Düzlemle kesme |
+| `example_clip_geometry` | [source](../examples/example_clip_geometry.f90) | Box, sphere, cylinder and Boolean clipping / Kutu, küre, silindir ve birleşik kesme |
+
+See [CLIP.md](CLIP.md) for usage / Kullanım için CLIP.md.
+
+## Slice examples / Kesit örnekleri
+
+| Target | Source | Description / Açıklama |
+|---|---|---|
+| `example_slice_geometry` | [source](../examples/example_slice_geometry.f90) | Single X section / Tek X kesiti |
+| `example_slice_directions` | [source](../examples/example_slice_directions.f90) | Multiple X, Y or Z sections / Çoklu X, Y veya Z kesitleri |
+
+CMake targets only. See [SLICE.md](SLICE.md).
+
+## Camera examples / Kamera örnekleri
+
+| Target | Source | Description / Açıklama |
+|---|---|---|
+| `example_camera_directions` | [source](../examples/example_camera_directions.f90) | Eight fixed views / Sekiz sabit yön |
+| `example_camera_interactive` | [source](../examples/example_camera_interactive.f90) | Keys 1–8, Fortran callback / Tuşlarla yön seçimi |
+
+CMake targets only. See [CAMERA.md](CAMERA.md).
