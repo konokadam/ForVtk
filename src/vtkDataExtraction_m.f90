@@ -1,6 +1,6 @@
 module vtkDataExtraction_m
 
-    use vtk_precision_m, only: rp, id
+    use vtk_precision_m, only: rp, id, ip
     use vtkDataSet_m, only: vtkDataSet
     use vtkUnstructuredGrid_m, only: vtkUnstructuredGrid
     use vtkPolyData_m, only: vtkPolyData
@@ -75,7 +75,7 @@ contains
         real(rp), allocatable, intent(out) :: coordinates(:,:)
 
         integer(id) :: n, i
-        double precision :: xyz(3)
+        real(rp) :: xyz(3)
         logical :: ok
 
         n = int(dataset%GetNumberOfPoints(), kind=id)
@@ -99,7 +99,7 @@ contains
 
         type(vtkPoints) :: points
         integer(id) :: n, i
-        double precision :: xyz(3)
+        real(rp) :: xyz(3)
         logical :: ok
 
         n = int(grid%GetNumberOfPoints(), kind=id)
@@ -127,7 +127,7 @@ contains
 
         type(vtkPoints) :: points
         integer(id) :: n, i
-        double precision :: xyz(3)
+        real(rp) :: xyz(3)
         logical :: ok
 
         n = int(poly%GetNumberOfPoints(), kind=id)
@@ -152,7 +152,7 @@ contains
     subroutine GetPolyDataTopology(poly, offsets, connectivity, cellTypes)
         type(vtkPolyData), intent(in) :: poly
         integer(id), allocatable, intent(out) :: offsets(:), connectivity(:)
-        integer, allocatable, intent(out) :: cellTypes(:)
+        integer(ip), allocatable, intent(out) :: cellTypes(:)
 
         integer(id) :: nCells, i, n, copied, total
 
@@ -185,7 +185,7 @@ contains
     subroutine GetUnstructuredGridTopology(grid, offsets, connectivity, cellTypes)
         type(vtkUnstructuredGrid), intent(in) :: grid
         integer(id), allocatable, intent(out) :: offsets(:), connectivity(:)
-        integer, allocatable, intent(out) :: cellTypes(:)
+        integer(ip), allocatable, intent(out) :: cellTypes(:)
 
         integer(id) :: nCells, i, n, copied, total
 
@@ -223,7 +223,7 @@ contains
         real(rp), allocatable, intent(out) :: values(:,:)
 
         integer(id) :: n, i
-        integer :: nc, j
+        integer(ip) :: nc, j
 
         n = int(dataArray%GetNumberOfTuples(), kind=id)
         nc = dataArray%GetNumberOfComponents()

@@ -1,6 +1,7 @@
 ! VTM round-trip via native-style Fortran OOP reader/writer.
 ! Fixture generation and recursive verification are ForVtk-specific test helpers.
 program test_vtm_roundtrip
+    use vtk_precision_m, only: rp, ip
     use, intrinsic :: iso_c_binding, only: c_ptr, c_int, c_double, c_char, c_null_char
     use vtkMultiBlockDataSet_m, only: vtkMultiBlockDataSet
     use vtkXMLMultiBlockDataReader_m, only: vtkXMLMultiBlockDataReader
@@ -33,7 +34,8 @@ program test_vtm_roundtrip
     type(vtkXMLMultiBlockDataWriter) :: writer
     type(vtkMultiBlockDataSet) :: original, restored
     character(2048) :: input_path, output_path
-    integer(c_int) :: status
+    integer(ip) :: status
+    real(rp), parameter :: tolerance = 1.0e-10_rp
     logical :: ok
 
     call get_paths(input_path, output_path)
@@ -53,17 +55,17 @@ program test_vtm_roundtrip
     call read_multiblock(restored_reader, restored, trim(output_path))
 
     status = forvtk_vtm_roundtrip_compare( &
-        original%GetInternalHandle(), restored%GetInternalHandle(), 1.0e-10_c_double)
+        original%GetInternalHandle(), restored%GetInternalHandle(), real(tolerance, c_double))
     if (status /= 1) error stop 'EM_ROUNDTRIP_FAILED'
 
     if (command_argument_count() == 3) then
         block
             character(32) :: mode
-            integer(c_int) :: negative_status
+            integer(ip) :: negative_status
             call get_command_argument(3, mode)
             if (trim(mode) /= '--negative') error stop 'EM_INVALID_MODE'
             negative_status = forvtk_vtm_roundtrip_negative_probe( &
-                original%GetInternalHandle(), restored%GetInternalHandle(), 1.0e-10_c_double)
+                original%GetInternalHandle(), restored%GetInternalHandle(), real(tolerance, c_double))
             if (negative_status /= 1) error stop 'EM_NEGATIVE_PROBE_FAILED'
         end block
     end if

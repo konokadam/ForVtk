@@ -1,0 +1,3 @@
+# QUALITY-01B — Example readability
+
+Reformat the multicomponent array example, use central rp/ip kinds, explain zero-based indexing, and display actual tuple values. Preserve numeric checks and object deletion. Replace PASS prefixes with Verified in three topology/structured examples. Keep offscreen rendering check counters and test-like output unchanged. No library or build configuration changes. GNU syntax check of four changed examples passed using existing compiled modules; linking and runtime checks remain pending. This is a limited cleanup, not a complete unused-variable audit. External stdout consumers may need updates.

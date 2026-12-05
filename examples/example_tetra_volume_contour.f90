@@ -1,5 +1,5 @@
 program example_tetra_volume_contour
- use iso_fortran_env, only: real64,int64
+ use vtk_precision_m, only: rp, id
  use vtkCellType_m, only: VTK_TETRA
  use vtkPoints_m, only: vtkPoints
  use vtkDoubleArray_m, only: vtkDoubleArray
@@ -34,12 +34,12 @@ program example_tetra_volume_contour
  type(vtkRenderWindow) :: window
  type(vtkRenderWindowInteractor) :: interactor
  character(11) :: color_name
- integer(int64) :: id,i,j,kz,n0,n1,n2,n3,n4,n5,n6,n7
+ integer(id) :: element_id,i,j,kz,n0,n1,n2,n3,n4,n5,n6,n7
  integer :: mode,step,color_choice,bar_choice,range_choice,ios,k,display_mode
  integer,parameter :: ncolors=256, nx=9, ny=9, nz=9
  logical :: ok
- real(real64) :: xyz(3),tv,pv,rgba(4),lut_range(2),mapper_range(2),lo,hi,t
- real(real64),parameter :: tol=1.e-9_real64, pi=acos(-1._real64)
+ real(rp) :: xyz(3),tv,pv,rgba(4),lut_range(2),mapper_range(2),lo,hi,t
+ real(rp),parameter :: tol=1.e-9_rp, pi=acos(-1._rp)
  print *, '3D tetrahedral volume contour: 1=pressure (20), 2=temperature (200)'
  read(*,*,iostat=ios) mode
  if(ios/=0.or.mode<1.or.mode>2) error stop 'Invalid contour choice'
@@ -62,10 +62,10 @@ program example_tetra_volume_contour
  do kz=0,nz-1
   do j=0,ny-1
    do i=0,nx-1
-    xyz=[real(i,real64)/real(nx-1,real64), &
-         real(j,real64)/real(ny-1,real64), &
-         real(kz,real64)/real(nz-1,real64)]
-    id=pts%InsertNextPoint(xyz)
+    xyz=[real(i,rp)/real(nx-1,rp), &
+         real(j,rp)/real(ny-1,rp), &
+         real(kz,rp)/real(nz-1,rp)]
+    element_id=pts%InsertNextPoint(xyz)
    enddo
   enddo
  enddo
@@ -74,31 +74,31 @@ program example_tetra_volume_contour
  do kz=0,nz-2
   do j=0,ny-2
    do i=0,nx-2
-    n0=int(kz*nx*ny+j*nx+i,int64)
-    n1=n0+1_int64
-    n2=n0+int(nx,int64)
-    n3=n2+1_int64
-    n4=n0+int(nx*ny,int64)
-    n5=n4+1_int64
-    n6=n4+int(nx,int64)
-    n7=n6+1_int64
-    id=grid%InsertNextCell(VTK_TETRA,[n0,n1,n3,n7])
-    if(id<0) error stop 'Tetra 1 insertion failed'
-    id=grid%InsertNextCell(VTK_TETRA,[n0,n3,n2,n7])
-    if(id<0) error stop 'Tetra 2 insertion failed'
-    id=grid%InsertNextCell(VTK_TETRA,[n0,n2,n6,n7])
-    if(id<0) error stop 'Tetra 3 insertion failed'
-    id=grid%InsertNextCell(VTK_TETRA,[n0,n6,n4,n7])
-    if(id<0) error stop 'Tetra 4 insertion failed'
-    id=grid%InsertNextCell(VTK_TETRA,[n0,n4,n5,n7])
-    if(id<0) error stop 'Tetra 5 insertion failed'
-    id=grid%InsertNextCell(VTK_TETRA,[n0,n5,n1,n7])
-    if(id<0) error stop 'Tetra 6 insertion failed'
+    n0=int(kz*nx*ny+j*nx+i,id)
+    n1=n0+1_id
+    n2=n0+int(nx,id)
+    n3=n2+1_id
+    n4=n0+int(nx*ny,id)
+    n5=n4+1_id
+    n6=n4+int(nx,id)
+    n7=n6+1_id
+    element_id=grid%InsertNextCell(VTK_TETRA,[n0,n1,n3,n7])
+    if(element_id<0) error stop 'Tetra 1 insertion failed'
+    element_id=grid%InsertNextCell(VTK_TETRA,[n0,n3,n2,n7])
+    if(element_id<0) error stop 'Tetra 2 insertion failed'
+    element_id=grid%InsertNextCell(VTK_TETRA,[n0,n2,n6,n7])
+    if(element_id<0) error stop 'Tetra 3 insertion failed'
+    element_id=grid%InsertNextCell(VTK_TETRA,[n0,n6,n4,n7])
+    if(element_id<0) error stop 'Tetra 4 insertion failed'
+    element_id=grid%InsertNextCell(VTK_TETRA,[n0,n4,n5,n7])
+    if(element_id<0) error stop 'Tetra 5 insertion failed'
+    element_id=grid%InsertNextCell(VTK_TETRA,[n0,n5,n1,n7])
+    if(element_id<0) error stop 'Tetra 6 insertion failed'
    enddo
   enddo
  enddo
- if(grid%GetNumberOfPoints()/=int(nx*ny*nz,int64)) error stop '3D point count'
- if(grid%GetNumberOfCells()/=int(6*(nx-1)*(ny-1)*(nz-1),int64)) &
+ if(grid%GetNumberOfPoints()/=int(nx*ny*nz,id)) error stop '3D point count'
+ if(grid%GetNumberOfCells()/=int(6*(nx-1)*(ny-1)*(nz-1),id)) &
    error stop '3D tetra count'
  call temp%New()
  call temp%SetName('temperature')
@@ -109,45 +109,45 @@ program example_tetra_volume_contour
  do kz=0,nz-1
   do j=0,ny-1
    do i=0,nx-1
-    xyz=[real(i,real64)/real(nx-1,real64), &
-         real(j,real64)/real(ny-1,real64), &
-         real(kz,real64)/real(nz-1,real64)]
-    tv=100._real64+200._real64*xyz(1)+ &
-       35._real64*sin(pi*xyz(2))*sin(pi*xyz(1))+ &
-       20._real64*xyz(3)
-    pv=10._real64+20._real64*xyz(2)+ &
-       4._real64*sin(2._real64*pi*xyz(1))*sin(pi*xyz(2))+ &
-       3._real64*xyz(3)
-    id=temp%InsertNextTuple([tv])
-    id=pressure%InsertNextTuple([pv])
+    xyz=[real(i,rp)/real(nx-1,rp), &
+         real(j,rp)/real(ny-1,rp), &
+         real(kz,rp)/real(nz-1,rp)]
+    tv=100._rp+200._rp*xyz(1)+ &
+       35._rp*sin(pi*xyz(2))*sin(pi*xyz(1))+ &
+       20._rp*xyz(3)
+    pv=10._rp+20._rp*xyz(2)+ &
+       4._rp*sin(2._rp*pi*xyz(1))*sin(pi*xyz(2))+ &
+       3._rp*xyz(3)
+    element_id=temp%InsertNextTuple([tv])
+    element_id=pressure%InsertNextTuple([pv])
    enddo
   enddo
  enddo
  print *, '3D volume nodes=',nx*ny*nz, &
     ' tetrahedra=',6*(nx-1)*(ny-1)*(nz-1)
  call grid%GetPointData(pd)
- id=pd%AddArray(temp)
- if(id<0) error stop 'AddArray temperature failed'
- id=pd%AddArray(pressure)
- if(id<0) error stop 'AddArray pressure failed'
+ element_id=pd%AddArray(temp)
+ if(element_id<0) error stop 'AddArray temperature failed'
+ element_id=pd%AddArray(pressure)
+ if(element_id<0) error stop 'AddArray pressure failed'
  call pd%SetActiveScalars('missing_field',ok)
  if(ok) error stop 'unknown scalar unexpectedly accepted'
  call lut%New()
  call lut%SetNumberOfTableValues(ncolors)
- call lut%SetRange(0._real64,1._real64)
+ call lut%SetRange(0._rp,1._rp)
  call lut%Build()
  call fill_gradient(lut)
  call lut%GetTableValue(0,rgba)
- if(any(abs(rgba-[0._real64,0._real64,1._real64,1._real64])>tol)) &
+ if(any(abs(rgba-[0._rp,0._rp,1._rp,1._rp])>tol)) &
   error stop 'LUT lower table entry'
  call lut%GetTableValue(ncolors-1,rgba)
- if(any(abs(rgba-[1._real64,0._real64,0._real64,1._real64])>tol)) &
+ if(any(abs(rgba-[1._rp,0._rp,0._rp,1._rp])>tol)) &
   error stop 'LUT upper table entry'
  call lut%GetTableValue(127,rgba)
- t=127._real64/255._real64
+ t=127._rp/255._rp
  ! vtkLookupTable stores channels in 8-bit bytes (<=1/255 round-trip error).
- if(abs(rgba(1)-t)>1._real64/255._real64+tol .or. &
-    abs(rgba(3)-(1._real64-t))>1._real64/255._real64+tol) &
+ if(abs(rgba(1)-t)>1._rp/255._rp+tol .or. &
+    abs(rgba(3)-(1._rp-t))>1._rp/255._rp+tol) &
    error stop 'intermediate gradient color mismatch'
  print *, 'LUT colors=',ncolors,' intermediate RGB=',rgba(1:3)
  call mapper%New()
@@ -162,22 +162,22 @@ program example_tetra_volume_contour
  do step=step,step
   if(mode==1) then
    call pd%SetActiveScalars('pressure',ok)
-   call contour%SetValue(0,20._real64)
+   call contour%SetValue(0,20._rp)
   else
    call pd%SetActiveScalars('temperature',ok)
-   call contour%SetValue(0,200._real64)
+   call contour%SetValue(0,200._rp)
   endif
   if(.not.ok) error stop 'SetActiveScalars failed'
   call pd%GetArray('temperature',ot)
   call pd%GetArray('pressure',opr)
-  if(ot%GetNumberOfTuples()/=int(nx*ny*nz,int64).or. &
-     opr%GetNumberOfTuples()/=int(nx*ny*nz,int64)) &
+  if(ot%GetNumberOfTuples()/=int(nx*ny*nz,id).or. &
+     opr%GetNumberOfTuples()/=int(nx*ny*nz,id)) &
    error stop 'input arrays lost'
   call ot%Delete()
   call opr%Delete()
   call contour%Update()
   call contour%GetOutput(out)
-  if(out%GetNumberOfPoints()<20_int64.or.out%GetNumberOfCells()<10_int64) &
+  if(out%GetNumberOfPoints()<20_id.or.out%GetNumberOfCells()<10_id) &
    error stop 'contour geometry mismatch'
   if(color_choice==1) then
    color_name='temperature'
@@ -187,11 +187,11 @@ program example_tetra_volume_contour
   call mapper%SetInputData(out)
   call mapper%SelectColorArray(trim(color_name))
   if(trim(color_name)=='temperature') then
-   lo=100._real64
-   hi=300._real64
+   lo=100._rp
+   hi=300._rp
   else
-   lo=10._real64
-   hi=30._real64
+   lo=10._rp
+   hi=30._rp
   endif
   if(range_choice==2) then
    print *, 'Enter scalar range lower and upper limits:'
@@ -219,17 +219,17 @@ program example_tetra_volume_contour
   if(ot%GetNumberOfTuples()/=out%GetNumberOfPoints().or. &
      opr%GetNumberOfTuples()/=out%GetNumberOfPoints()) &
    error stop 'output arrays lost'
-  do i=0_int64,out%GetNumberOfPoints()-1_int64
+  do i=0_id,out%GetNumberOfPoints()-1_id
    call op%GetPoint(i,xyz,ok)
    if(.not.ok) error stop 'GetPoint failed'
    tv=ot%GetComponent(i,0)
    pv=opr%GetComponent(i,0)
    ! Both scalar fields must be interpolated and remain in their source ranges.
-   if(tv<99._real64.or.tv>356._real64) error stop 'Temperature out of bounds'
-   if(pv<5._real64.or.pv>38._real64) error stop 'Pressure out of bounds'
-   if(mode==1.and.abs(pv-20._real64)>1.e-7_real64) &
+   if(tv<99._rp.or.tv>356._rp) error stop 'Temperature out of bounds'
+   if(pv<5._rp.or.pv>38._rp) error stop 'Pressure out of bounds'
+   if(mode==1.and.abs(pv-20._rp)>1.e-7_rp) &
     error stop 'Pressure contour level mismatch'
-   if(mode==2.and.abs(tv-200._real64)>1.e-7_real64) &
+   if(mode==2.and.abs(tv-200._rp)>1.e-7_rp) &
     error stop 'Temperature contour level mismatch'
   enddo
   print *, 'step=',step,' mode=',mode,' color=',trim(color_name), &
@@ -258,7 +258,7 @@ program example_tetra_volume_contour
  call mesh_mapper%SetColorModeToMapScalars()
  call mesh_mapper%SelectColorArray(trim(color_name))
  call mesh_mapper%SetScalarRange(lo,hi)
- if(mesh_mapper%ForVtkGetInputNumberOfPoints()/=int(nx*ny*nz,int64)) &
+ if(mesh_mapper%ForVtkGetInputNumberOfPoints()/=int(nx*ny*nz,id)) &
   error stop 'original mesh mapper mismatch'
  call mesh_actor%New()
  call mesh_actor%SetMapper(mesh_mapper)
@@ -273,7 +273,7 @@ program example_tetra_volume_contour
  case(3)
   call mesh_property%SetRepresentationToSurface()
   call mesh_property%SetEdgeVisibility(.true.)
-  call mesh_property%SetEdgeColor([0.10_real64,0.10_real64,0.10_real64])
+  call mesh_property%SetEdgeColor([0.10_rp,0.10_rp,0.10_rp])
  end select
  if(display_mode==2) then
   if(mesh_property%GetRepresentation()/= VTK_WIREFRAME) error stop 'Wireframe state mismatch'
@@ -289,7 +289,7 @@ program example_tetra_volume_contour
  call renderer%AddActor(mesh_actor)
  call renderer%AddActor(actor)
  if(bar_choice==1) call renderer%AddActor2D(bar)
- call renderer%SetBackground(0.12_real64,0.16_real64,0.22_real64)
+ call renderer%SetBackground(0.12_rp,0.16_rp,0.22_rp)
  call renderer%ResetCamera()
  call window%New()
  call window%SetSize(1000,750)
@@ -324,10 +324,10 @@ contains
  subroutine fill_gradient(table)
   type(vtkLookupTable),intent(inout) :: table
   integer :: j
-  real(real64) :: u
+  real(rp) :: u
   do j=0,ncolors-1
-   u=real(j,real64)/real(ncolors-1,real64)
-   call table%SetTableValue(j,u,0._real64,1._real64-u,1._real64)
+   u=real(j,rp)/real(ncolors-1,rp)
+   call table%SetTableValue(j,u,0._rp,1._rp-u,1._rp)
   enddo
  end subroutine fill_gradient
 end program

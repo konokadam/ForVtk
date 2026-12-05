@@ -1,6 +1,7 @@
 ! VTK XML VTU read -> write -> independent read -> compare.
 ! Native-style Fortran OOP reader/writer; ForVtk-specific comparison helper.
 program test_vtu_roundtrip
+    use vtk_precision_m, only: rp, ip
     use, intrinsic :: iso_c_binding, only: c_ptr, c_int, c_double
     use vtkXMLUnstructuredGridReader_m, only: vtkXMLUnstructuredGridReader
     use vtkXMLUnstructuredGridWriter_m, only: vtkXMLUnstructuredGridWriter
@@ -28,8 +29,8 @@ program test_vtu_roundtrip
     type(vtkUnstructuredGrid) :: original, restored
     character(2048) :: input_path, output_path
     logical :: ok
-    integer :: write_status, compare_status
-    real(c_double), parameter :: tolerance = 1.0e-10_c_double
+    integer(ip) :: write_status, compare_status
+    real(rp), parameter :: tolerance = 1.0e-10_rp
 
     call parse_paths(input_path, output_path)
     call read_grid(first_reader, original, trim(input_path))
@@ -43,17 +44,17 @@ program test_vtu_roundtrip
 
     call read_grid(second_reader, restored, trim(output_path))
     compare_status = forvtk_vtu_roundtrip_compare( &
-        original%GetInternalHandle(), restored%GetInternalHandle(), tolerance)
+        original%GetInternalHandle(), restored%GetInternalHandle(), real(tolerance, c_double))
     if (compare_status /= 1) error stop 'EI_ROUNDTRIP_FAIL'
 
     if (command_argument_count() == 3) then
         block
             character(32) :: mode
-            integer(c_int) :: negative_status
+            integer(ip) :: negative_status
             call get_command_argument(3, mode)
             if (trim(mode) /= '--negative') error stop 'EI_INVALID_MODE'
             negative_status = forvtk_vtu_roundtrip_negative_probe( &
-                original%GetInternalHandle(), restored%GetInternalHandle(), tolerance)
+                original%GetInternalHandle(), restored%GetInternalHandle(), real(tolerance, c_double))
             if (negative_status /= 1) error stop 'EI_NEGATIVE_PROBE_FAILED'
         end block
     end if

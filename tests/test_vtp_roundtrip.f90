@@ -1,6 +1,7 @@
 ! VTP read/write/read and strict polydata comparison.
 ! ForVtk-specific validation helper is separate from the native-style VTK OOP API.
 program test_vtp_roundtrip
+    use vtk_precision_m, only: rp, ip
     use, intrinsic :: iso_c_binding, only: c_ptr, c_int, c_double
     use vtkXMLPolyDataReader_m, only: vtkXMLPolyDataReader
     use vtkXMLPolyDataWriter_m, only: vtkXMLPolyDataWriter
@@ -27,7 +28,8 @@ program test_vtp_roundtrip
     type(vtkXMLPolyDataWriter) :: writer
     type(vtkPolyData) :: source, result
     character(2048) :: input_path, output_path
-    integer :: write_status, compare_status
+    integer(ip) :: write_status, compare_status
+    real(rp), parameter :: tolerance = 1.0e-10_rp
     logical :: ok
 
     call get_paths(input_path, output_path)
@@ -42,17 +44,17 @@ program test_vtp_roundtrip
 
     call read_polydata(result_reader, result, trim(output_path))
     compare_status = forvtk_vtp_roundtrip_compare( &
-        source%GetInternalHandle(), result%GetInternalHandle(), 1.0e-10_c_double)
+        source%GetInternalHandle(), result%GetInternalHandle(), real(tolerance, c_double))
     if (compare_status /= 1) error stop 'EJ_ROUNDTRIP_FAIL'
 
     if (command_argument_count() == 3) then
         block
             character(32) :: mode
-            integer(c_int) :: negative_status
+            integer(ip) :: negative_status
             call get_command_argument(3, mode)
             if (trim(mode) /= '--negative') error stop 'EJ_INVALID_MODE'
             negative_status = forvtk_vtp_roundtrip_negative_probe( &
-                source%GetInternalHandle(), result%GetInternalHandle(), 1.0e-10_c_double)
+                source%GetInternalHandle(), result%GetInternalHandle(), real(tolerance, c_double))
             if (negative_status /= 1) error stop 'EJ_NEGATIVE_PROBE_FAILED'
         end block
     end if

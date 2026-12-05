@@ -1,4 +1,5 @@
 module vtkUnstructuredGrid_m
+use vtk_precision_m, only: ip, id
 use vtkObjectHandle_m, only: vtkObjectHandle
 use ForVtkObjectHandleABI_m, only: c_grid_cell_ids
 use ForVtkObjectHandleABI_m, only: c_grid_cell_size
@@ -62,34 +63,35 @@ if(c_associated(this%GetInternalHandle()))call pts%AdoptInternalHandle(c_grid_ge
 end subroutine
 function grid_np(this) result(n)
 class(vtkUnstructuredGrid),intent(in)::this
-integer(c_long_long)::n
+integer(id)::n
 n=-1
 if(c_associated(this%GetInternalHandle()))n=c_grid_np(this%GetInternalHandle())
 end function
 function grid_nc(this) result(n)
 class(vtkUnstructuredGrid),intent(in)::this
-integer(c_long_long)::n
+integer(id)::n
 n=-1
 if(c_associated(this%GetInternalHandle()))n=c_grid_nc(this%GetInternalHandle())
 end function
 function grid_tri(this,a,b,c) result(n)
 class(vtkUnstructuredGrid),intent(inout)::this
-integer(c_long_long),intent(in)::a,b,c
-integer(c_long_long)::n
+integer(id),intent(in)::a,b,c
+integer(id)::n
 n=-1
-if(c_associated(this%GetInternalHandle()))n=c_grid_triangle(this%GetInternalHandle(),a,b,c)
+if(c_associated(this%GetInternalHandle())) &
+ n=c_grid_triangle(this%GetInternalHandle(),int(a,c_long_long),int(b,c_long_long),int(c,c_long_long))
 end function
 function grid_insert_cell(this,cellType,pointIds) result(n)
     class(vtkUnstructuredGrid), intent(inout) :: this
-    integer, intent(in) :: cellType
-    integer(c_long_long), intent(in) :: pointIds(:)
-    integer(c_long_long) :: n
+    integer(ip), intent(in) :: cellType
+    integer(id), intent(in) :: pointIds(:)
+    integer(id) :: n
 
-    n = -1_c_long_long
+    n = -1_id
     if (.not. c_associated(this%GetInternalHandle())) return
     if (size(pointIds) == 0) return
     n = c_grid_insert_cell(this%GetInternalHandle(), int(cellType, c_int), &
-        int(size(pointIds), c_long_long), pointIds)
+        size(pointIds, kind=c_long_long), int(pointIds,c_long_long))
 end function grid_insert_cell
 
 subroutine grid_getpd(this,d)
@@ -120,35 +122,37 @@ end subroutine
 ! ForVtk native VTK cell type and helper to retrieve 0-based point IDs.
 function grid_get_cell_type(this,cellId) result(cellType)
 class(vtkUnstructuredGrid),intent(in)::this
-integer(c_long_long),intent(in)::cellId
-integer(c_int)::cellType
-cellType=-1_c_int
+integer(id),intent(in)::cellId
+integer(ip)::cellType
+cellType=-1_ip
 if (.not.c_associated(this%GetInternalHandle())) return
-cellType=c_grid_cell_type(this%GetInternalHandle(),cellId)
+cellType=c_grid_cell_type(this%GetInternalHandle(),int(cellId,c_long_long))
 end function
 subroutine grid_get_cell_ids(this,cellId,pointIds,status)
 class(vtkUnstructuredGrid),intent(in)::this
-integer(c_long_long),intent(in)::cellId
-integer(c_long_long),allocatable,intent(out)::pointIds(:)
-integer(c_int),intent(out),optional::status
-integer(c_long_long)::n,got
+integer(id),intent(in)::cellId
+integer(id),allocatable,intent(out)::pointIds(:)
+integer(ip),intent(out),optional::status
+integer(id)::n,got
+integer(c_long_long), allocatable :: native_ids(:)
 allocate(pointIds(0))
-if(present(status))status=-1_c_int
+if(present(status))status=-1_ip
 if (.not.c_associated(this%GetInternalHandle())) return
-n=c_grid_cell_size(this%GetInternalHandle(),cellId)
-if(n<0_c_long_long)return
-if(n==0_c_long_long)then
- if(present(status))status=0_c_int
+n=c_grid_cell_size(this%GetInternalHandle(),int(cellId,c_long_long))
+if(n<0_id)return
+if(n==0_id)then
+ if(present(status))status=0_ip
  return
 end if
 deallocate(pointIds)
-allocate(pointIds(n))
-got=c_grid_cell_ids(this%GetInternalHandle(),cellId,pointIds,n)
+allocate(pointIds(n), native_ids(n))
+got=c_grid_cell_ids(this%GetInternalHandle(),int(cellId,c_long_long),native_ids,int(n,c_long_long))
 if(got/=n)then
  deallocate(pointIds)
  allocate(pointIds(0))
  return
 end if
-if(present(status))status=0_c_int
+pointIds = int(native_ids,id)
+if(present(status))status=0_ip
 end subroutine
 end module

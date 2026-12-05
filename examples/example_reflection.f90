@@ -71,7 +71,7 @@ program example_reflection
     if (input_grid%GetNumberOfCells() /= 5 .or. output_grid%GetNumberOfCells() /= 10) &
         error stop 'Unexpected cell count'
     if (output_grid%GetNumberOfPoints() /= 40) error stop 'Unexpected point count'
-    print *, 'REFLECTION_COUNTS_PASS input=5 output=10'
+    print *, 'Cells before reflection: 5; after reflection: 10'
 
     ! Both views share the same full input scalar range and lookup table.
     call lut%New()
@@ -110,7 +110,7 @@ program example_reflection
     call interactor%SetRenderWindow(window)
     call interactor%Initialize()
     call window%Render()
-    print *, 'REFLECTION_RENDER_RETURNED'
+
     call interactor%Start()
 
     ! Release references in reverse pipeline order.
@@ -129,5 +129,5 @@ program example_reflection
     call temperature%Delete()
     call input_grid%Delete()
     call points%Delete()
-    print *, 'REFLECTION_EXAMPLE_COMPLETED'
+
 end program example_reflection

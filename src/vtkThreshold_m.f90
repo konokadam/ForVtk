@@ -241,7 +241,7 @@ contains
     ! The association argument uses vtkDataObject FIELD_ASSOCIATION_* values.
     subroutine threshold_set_input_array_to_process(this, array_index, port, connection, association, name)
         class(vtkThreshold), intent(inout) :: this
-        integer, intent(in) :: array_index, port, connection, association
+        integer(ip), intent(in) :: array_index, port, connection, association
         character(len=*), intent(in) :: name
 
         if (.not. c_associated(this%GetInternalHandle())) return

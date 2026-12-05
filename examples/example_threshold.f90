@@ -71,7 +71,7 @@ program example_threshold
     call filter%GetOutput(output_grid)
     if (input_grid%GetNumberOfCells() /= 5 .or. output_grid%GetNumberOfCells() /= 3) &
         error stop 'Unexpected cell count'
-    print *, 'TH06_COUNTS_PASS input=5 output=3'
+    print *, 'Cells before threshold: 5; after threshold: 3'
 
     ! Both views share the same full input scalar range and lookup table.
     call lut%New()
@@ -110,7 +110,7 @@ program example_threshold
     call interactor%SetRenderWindow(window)
     call interactor%Initialize()
     call window%Render()
-    print *, 'TH06_RENDER_RETURNED'
+
     call interactor%Start()
 
     ! Release references in reverse pipeline order.
@@ -129,5 +129,5 @@ program example_threshold
     call temperature%Delete()
     call input_grid%Delete()
     call points%Delete()
-    print *, 'TH06_EXAMPLE_COMPLETED'
+
 end program example_threshold

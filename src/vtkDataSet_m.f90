@@ -1,5 +1,6 @@
 module vtkDataSet_m
  use iso_c_binding, only: c_associated,c_long_long,c_double,c_null_char,c_int
+ use vtk_precision_m, only: rp, ip, id
  use vtkObjectHandle_m, only: vtkObjectHandle
  use vtk_dataset_access_abi_m
  use vtk_generic_array_abi_m, only:c_generic_pointdata,c_generic_celldata
@@ -36,48 +37,60 @@ contains
  end subroutine
  function ds_np(this) result(n)
   class(vtkDataSet),intent(in)::this
-  integer(c_long_long)::n
-  n=-1_c_long_long
+  integer(id)::n
+  n=-1_id
   if(c_associated(this%GetInternalHandle())) n=c_ds_np(this%GetInternalHandle())
  end function
  function ds_nc(this) result(n)
   class(vtkDataSet),intent(in)::this
-  integer(c_long_long)::n
-  n=-1_c_long_long
+  integer(id)::n
+  n=-1_id
   if(c_associated(this%GetInternalHandle())) n=c_ds_nc(this%GetInternalHandle())
  end function
  subroutine ds_point(this,i,xyz,ok)
   class(vtkDataSet),intent(in)::this
-  integer(c_long_long),intent(in)::i
-  real(c_double),intent(out)::xyz(3)
+  integer(id),intent(in)::i
+  real(rp),intent(out)::xyz(3)
   logical,intent(out)::ok
-  xyz=0;ok=.false.
-  if(c_associated(this%GetInternalHandle())) ok=c_ds_point(this%GetInternalHandle(),i,xyz)==1
+  real(c_double) :: native_xyz(3)
+
+  xyz = 0.0_rp
+  ok = .false.
+  if (c_associated(this%GetInternalHandle())) then
+   ok = c_ds_point(this%GetInternalHandle(), int(i,c_long_long), native_xyz) == 1
+   if (ok) xyz = real(native_xyz, rp)
+  end if
  end subroutine
  subroutine ds_scalar(this,association,name,i,value,ok)
   class(vtkDataSet),intent(in)::this
-  integer,intent(in)::association
+  integer(ip),intent(in)::association
   character(*),intent(in)::name
-  integer(c_long_long),intent(in)::i
-  real(c_double),intent(out)::value
+  integer(id),intent(in)::i
+  real(rp),intent(out)::value
   logical,intent(out)::ok
-  value=0;ok=.false.
-  if(c_associated(this%GetInternalHandle())) &
-   ok=c_ds_scalar(this%GetInternalHandle(),int(association,c_int),trim(name)//c_null_char,i,value)==1
+  real(c_double) :: native_value
+
+  value = 0.0_rp
+  ok = .false.
+  if (c_associated(this%GetInternalHandle())) then
+   ok = c_ds_scalar(this%GetInternalHandle(), int(association,c_int), &
+                    trim(name)//c_null_char, int(i,c_long_long), native_value) == 1
+   if (ok) value = real(native_value, rp)
+  end if
  end subroutine
  subroutine ds_point_default(this,i,xyz,ok)
   class(vtkDataSet),intent(in)::this
-  integer,intent(in)::i
-  real(c_double),intent(out)::xyz(3)
+  integer(ip),intent(in)::i
+  real(rp),intent(out)::xyz(3)
   logical,intent(out)::ok
-  call this%ds_point(int(i,c_long_long),xyz,ok)
+  call this%ds_point(int(i,id),xyz,ok)
  end subroutine
  subroutine ds_scalar_default(this,association,name,i,value,ok)
   class(vtkDataSet),intent(in)::this
-  integer,intent(in)::association,i
+  integer(ip),intent(in)::association,i
   character(*),intent(in)::name
-  real(c_double),intent(out)::value
+  real(rp),intent(out)::value
   logical,intent(out)::ok
-  call this%ds_scalar(association,name,int(i,c_long_long),value,ok)
+  call this%ds_scalar(association,name,int(i,id),value,ok)
  end subroutine
 end module

@@ -1,4 +1,5 @@
 module vtkRenderWindow_m
+    use vtk_precision_m, only: ip
     use iso_c_binding, only: c_ptr, c_int, c_char, c_null_char, c_associated
     use vtkObjectHandle_m, only: vtkObjectHandle
     use vtkRenderer_m, only: vtkRenderer
@@ -60,10 +61,10 @@ contains
         if (c_associated(this%GetInternalHandle()) .and. c_associated(renderer%GetInternalHandle())) &
             call add_c(this%GetInternalHandle(), renderer%GetInternalHandle())
     end subroutine
-    integer function count(this)
+    integer(ip) function count(this)
         class(vtkRenderWindow), intent(in) :: this
         count = -1
-        if (c_associated(this%GetInternalHandle())) count = count_c(this%GetInternalHandle())
+        if (c_associated(this%GetInternalHandle())) count = int(count_c(this%GetInternalHandle()), ip)
     end function
     subroutine offscreen(this, enabled)
         class(vtkRenderWindow), intent(inout) :: this
@@ -76,7 +77,7 @@ contains
     end subroutine
     subroutine set_size(this,width,height)
         class(vtkRenderWindow), intent(inout) :: this
-        integer, intent(in) :: width,height
+        integer(ip), intent(in) :: width,height
         if (c_associated(this%GetInternalHandle())) call set_size_c(this%GetInternalHandle(),int(width,c_int),int(height,c_int))
     end subroutine
     subroutine set_window_name(this,name)

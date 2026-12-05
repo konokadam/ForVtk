@@ -192,7 +192,7 @@ program example_camera_directions
     if (abs(camera%GetParallelScale()-scale) > 1.e-6_rp) error stop 'Scale'
     if (clipping_range(1) <= 0._rp .or. clipping_range(2) <= clipping_range(1)) &
         error stop 'Clipping range'
-    print *, 'VIEW05_DATA_PASS ', trim(mode)
+    print *, 'Camera view: ', trim(mode)
     print *, 'DIRECTION=', direction
     print *, 'PARALLEL_SCALE=', camera%GetParallelScale()
     print *, 'CLIPPING_RANGE=', clipping_range
@@ -201,7 +201,7 @@ program example_camera_directions
     call interactor%SetRenderWindow(window)
     call interactor%Initialize()
     call window%Render()
-    print *, 'VIEW05_RENDER_RETURNED'
+
     call interactor%Start()
 
     call interactor%Delete()
@@ -219,7 +219,7 @@ program example_camera_directions
     call temperature%Delete()
     call input_grid%Delete()
     call points%Delete()
-    print *, 'VIEW05_EXAMPLE_COMPLETED'
+
 contains
 
     ! Convert structured indices to native zero-based VTK point IDs.

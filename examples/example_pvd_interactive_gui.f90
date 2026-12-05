@@ -1,6 +1,6 @@
 ! Stage 14K1: two PVD steps, sequential interactive windows, point scalar coloring.
 program example_pvd_interactive_gui
- use, intrinsic :: iso_fortran_env, only: real64,int64
+ use vtk_precision_m, only: rp, id
  use ForVtkPVDCollection_m, only: ForVtkPVDEntry,ForVtkPVDRead,ForVtkPVDWrite
  use vtkXMLUnstructuredGridReader_m, only: vtkXMLUnstructuredGridReader
  use vtkUnstructuredGrid_m, only: vtkUnstructuredGrid
@@ -31,7 +31,7 @@ program example_pvd_interactive_gui
    call get_command_argument(i,path(i))
    inquire(file=trim(path(i)),exist=exists)
    if(.not.exists) error stop 'INPUT MISSING'
-   entries(i)%timestep=real(i-1,real64)
+   entries(i)%timestep=real(i-1,rp)
    entries(i)%part=0
    entries(i)%file=trim(path(i))
  enddo
@@ -45,7 +45,7 @@ program example_pvd_interactive_gui
  call reader%Update(ok)
  if(.not.ok) error stop 'VTU READ'
  call reader%GetOutput(grid)
- if(grid%GetNumberOfPoints()<=0_int64) error stop 'EMPTY DATA'
+ if(grid%GetNumberOfPoints()<=0_id) error stop 'EMPTY DATA'
  call mapper%New()
  call mapper%SetInputData(grid)
  call mapper%ScalarVisibilityOn()

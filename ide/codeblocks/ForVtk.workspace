@@ -2,7 +2,9 @@
   <Workspace title="ForVtk">
     <Project filename="projects/forvtk.cbp" active="1" />
     <Project filename="projects/forvtk_fortran.cbp" active="0" />
-    <Project filename="projects/forvtk_pvd_collection.cbp" active="0" />
+    <Project filename="projects/forvtk_pvd_collection.cbp" active="0">
+      <Depends filename="projects/forvtk_fortran.cbp" />
+    </Project>
     <Project filename="projects/example_unstructured_grid.cbp" active="0" />
     <Project filename="projects/example_polydata.cbp" active="0" />
     <Project filename="projects/example_rectilinear_grid.cbp" active="0" />

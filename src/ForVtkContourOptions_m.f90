@@ -1,6 +1,6 @@
 ! ForVtk-specific convenience helpers (not native VTK API).
 module ForVtk_contour_options_m
- use iso_fortran_env, only: real64
+ use vtk_precision_m, only: rp
  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
  implicit none
  private
@@ -12,15 +12,15 @@ contains
  end function
  subroutine ForVtk_parse_contour_level(text,lo,hi,level,ok)
   character(*),intent(in) :: text
-  real(real64),intent(in) :: lo,hi
-  real(real64),intent(out) :: level
+  real(rp),intent(in) :: lo,hi
+  real(rp),intent(out) :: level
   logical,intent(out) :: ok
   integer :: ios
-  level=0.0_real64
+  level=0.0_rp
   ok=.false.
   if(.not.ieee_is_finite(lo).or..not.ieee_is_finite(hi)) return
   if(lo>=hi) return
-  level=lo+0.5_real64*(hi-lo)
+  level=lo+0.5_rp*(hi-lo)
   if(len_trim(text)>0) then
    read(text,*,iostat=ios) level
    if(ios/=0) return

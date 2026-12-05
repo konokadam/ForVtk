@@ -1,4 +1,5 @@
 module vtkScalarBarActor_m
+    use vtk_precision_m, only: ip
     use iso_c_binding, only: c_ptr,c_int,c_char,c_null_char,c_associated
     use vtkObjectHandle_m, only: vtkObjectHandle
     use vtkLookupTable_m, only: vtkLookupTable
@@ -49,7 +50,7 @@ contains
     end subroutine
     subroutine bar_labels(this,n)
         class(vtkScalarBarActor),intent(inout) :: this
-        integer,intent(in) :: n
+        integer(ip),intent(in) :: n
         if(c_associated(this%GetInternalHandle())) call labels_c(this%GetInternalHandle(),int(n,c_int))
     end subroutine
 end module

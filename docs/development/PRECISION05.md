@@ -1,0 +1,3 @@
+# PRECISION-05 — precision regression inventory
+
+Run `python tools/audit_precision.py` from the repository. Exit 0 means no new matching lines compared with the checked-in baseline; exit 1 means additions, exit 2 means input error. The baseline is an inventory, not an approved exception list or proof of FBS compliance. Review each new line, including legitimate C ABI additions. Removed occurrences are reported but do not fail the check. Update the baseline with `--write-baseline` only after review. The scanner is lexical, not a Fortran parser: continued declarations, aliases, default kinds and some literals may escape detection. It does not validate ownership or source quality. No build integration yet.

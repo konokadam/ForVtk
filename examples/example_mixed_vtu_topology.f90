@@ -62,20 +62,20 @@ program example_mixed_vtu_topology
         if (abs(xyz(1, i) - real(i - 1, rp)) > 1.0e-8_rp) &
             error stop 'geometry values'
     end do
-    print *, 'PASS mixed VTU geometry (21 points)'
+    print *, 'Verified: mixed VTU geometry (21 points)'
 
     call GetUnstructuredGridTopology(loadedGrid, offsets, connectivity, cellTypes)
     if (size(offsets) /= nCells + 1) error stop 'offset size'
     if (any(offsets /= expectedOffsets)) error stop 'offsets'
-    print *, 'PASS mixed VTU offsets'
+    print *, 'Verified: mixed VTU offsets'
 
     if (size(connectivity) /= nPoints) error stop 'connectivity size'
     if (any(connectivity /= expectedConnectivity)) error stop 'connectivity'
-    print *, 'PASS mixed VTU connectivity'
+    print *, 'Verified: mixed VTU connectivity'
 
     if (size(cellTypes) /= nCells) error stop 'cell type size'
     if (any(cellTypes /= expectedTypes)) error stop 'cell types'
-    print *, 'PASS line, triangle, quad, tetra, hexa types'
+    print *, 'Verified: line, triangle, quad, tetra, hexa types'
     print *, 'Mixed VTU topology checks completed successfully.'
 
 end program example_mixed_vtu_topology

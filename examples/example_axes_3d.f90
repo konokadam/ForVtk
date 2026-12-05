@@ -190,7 +190,7 @@ program example_axes_3d
     call interactor%SetRenderWindow(window)
     call interactor%Initialize()
     call window%Render()
-    print *, 'AXES_3D_RENDER_RETURNED'
+
     call interactor%Start()
 
     call interactor%Delete()
@@ -208,5 +208,5 @@ program example_axes_3d
     call temperature%Delete()
     call input_grid%Delete()
     call points%Delete()
-    print *, 'AXES_3D_EXAMPLE_COMPLETED'
+
 end program example_axes_3d

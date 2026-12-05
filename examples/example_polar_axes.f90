@@ -33,7 +33,7 @@ program example_polar_axes
     call interactor%SetRenderWindow(window)
     call interactor%Initialize()
     call window%Render()
-    print *, 'POLAR_AXES_RENDER_RETURNED'
+
     call interactor%Start()
 
     call interactor%Delete()
@@ -42,7 +42,7 @@ program example_polar_axes
     call right%Delete()
     call circular%Delete()
     call elliptical%Delete()
-    print *, 'POLAR_AXES_EXAMPLE_COMPLETED'
+
 
 contains
 

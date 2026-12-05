@@ -4,7 +4,10 @@
 
 English | [Türkçe](docs/README_TR.md)
 
-# ForVtk v0.1.6-beta
+# ForVtk v0.1.7-beta
+
+New in v0.1.7-beta: centralized public numeric kinds, cleaner examples, PVD precision regression and native IDE rebuild validation. See [precision and release notes](docs/RELEASE_NOTES_v0.1.7-beta.md).
+
 
 Fortran object-oriented bindings for VTK 9.6. Native VTK class and method names are preferred; ForVtk-prefixed helpers are project-specific. [Türkçe](docs/README_TR.md).
 

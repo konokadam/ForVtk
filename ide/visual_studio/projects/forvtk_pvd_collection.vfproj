@@ -5,7 +5,7 @@
   </Platforms>
   <Configurations>
     <Configuration Name="Release|x64" UseCompiler="ifxCompiler" OutputDirectory="..\..\..\build_vs\bin\Release" IntermediateDirectory="..\..\..\build_vs\obj\forvtk_pvd_collection\Release" TargetName="forvtk_pvd_collection" ConfigurationType="typeStaticLibrary">
-      <Tool Name="VFFortranCompilerTool" AdditionalOptions="/O2" SuppressStartupBanner="true" Preprocess="preprocessYes" PreprocessorDefinitions="NDEBUG" ModulePath="$(IntDir)" RuntimeLibrary="rtMultiThreadedDLL" ExceptionHandling="0" />
+      <Tool Name="VFFortranCompilerTool" AdditionalOptions="/O2" SuppressStartupBanner="true" Preprocess="preprocessYes" PreprocessorDefinitions="NDEBUG" ModulePath="$(IntDir)" RuntimeLibrary="rtMultiThreadedDLL" ExceptionHandling="0" AdditionalIncludeDirectories="$(ProjectDir)..\..\..\build_vs\obj\forvtk_fortran\Release" />
       <Tool Name="VFLibrarianTool" AdditionalOptions="/machine:x64" OutputFile="$(OutDir)\forvtk_pvd_collection.lib" />
       <Tool Name="VFResourceCompilerTool" />
       <Tool Name="VFMidlTool" />

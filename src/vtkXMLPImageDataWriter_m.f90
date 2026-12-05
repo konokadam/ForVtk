@@ -3,6 +3,7 @@ use vtkObjectHandle_m, only:vtkObjectHandle
 use vtkImageData_m, only:vtkImageData
 use vtk_parallel_structured_writer_abi_m
 use iso_c_binding, only:c_associated,c_null_char,c_int
+use vtk_precision_m, only: ip
 implicit none
 private
 public::vtkXMLPImageDataWriter
@@ -34,15 +35,15 @@ if(c_associated(this%GetInternalHandle()).and.c_associated(d%GetInternalHandle()
 end subroutine
 subroutine set_pieces(this,n)
 class(vtkXMLPImageDataWriter),intent(inout)::this
-integer(c_int),intent(in)::n
+integer(ip),intent(in)::n
 if(c_associated(this%GetInternalHandle())) &
- call c_psw_pieces(this%GetInternalHandle(),1_c_int,n)
+ call c_psw_pieces(this%GetInternalHandle(),1_c_int,int(n,c_int))
 end subroutine
 function write_obj(this) result(ok)
 class(vtkXMLPImageDataWriter),intent(inout)::this
-integer(c_int)::ok
-ok=0_c_int
+integer(ip)::ok
+ok=0_ip
 if(c_associated(this%GetInternalHandle())) &
- ok=c_psw_write(this%GetInternalHandle(),1_c_int)
+ ok=int(c_psw_write(this%GetInternalHandle(),1_c_int),ip)
 end function
 end module

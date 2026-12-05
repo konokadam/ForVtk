@@ -4,7 +4,10 @@
 
 [English](../README.md) | Türkçe
 
-# ForVtk v0.1.6-beta
+# ForVtk v0.1.7-beta
+
+v0.1.7-beta yenilikleri: merkezi public sayısal türler, sadeleştirilmiş örnekler, PVD precision regresyon testi ve native IDE derleme doğrulaması. [Sürüm notları](RELEASE_NOTES_v0.1.7-beta.md).
+
 
 VTK 9.6 için nesne yönelimli Fortran binding. Native VTK isimleri önceliklidir; ForVtk önekli yardımcılar projeye özgüdür.
 

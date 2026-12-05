@@ -1,5 +1,6 @@
 module vtkDataSetMapper_m
     use iso_c_binding, only: c_ptr, c_int64_t, c_associated, c_double, c_null_char, c_char, c_int
+    use vtk_precision_m, only: rp, ip
     use vtkObjectHandle_m, only: vtkObjectHandle
     use vtkUnstructuredGrid_m, only: vtkUnstructuredGrid
     use vtkPolyData_m, only: vtkPolyData
@@ -178,8 +179,8 @@ contains
     end subroutine
     subroutine scalar_range(this,lo,hi)
         class(vtkDataSetMapper), intent(inout) :: this
-        real(c_double), intent(in) :: lo,hi
-        if(c_associated(this%GetInternalHandle())) call scalar_range_c(this%GetInternalHandle(),lo,hi)
+        real(rp), intent(in) :: lo,hi
+        if(c_associated(this%GetInternalHandle())) call scalar_range_c(this%GetInternalHandle(),real(lo,c_double),real(hi,c_double))
     end subroutine
     subroutine mapper_lut(this,lut)
         class(vtkDataSetMapper),intent(inout) :: this
@@ -190,20 +191,25 @@ contains
         class(vtkDataSetMapper),intent(inout) :: this
         if(c_associated(this%GetInternalHandle())) call map_scalars_c(this%GetInternalHandle())
     end subroutine
-    integer function mapper_color_mode(this) result(v)
+    integer(ip) function mapper_color_mode(this) result(v)
         class(vtkDataSetMapper),intent(in) :: this
         v=-1
-        if(c_associated(this%GetInternalHandle())) v=color_mode_c(this%GetInternalHandle())
+        if(c_associated(this%GetInternalHandle())) v=int(color_mode_c(this%GetInternalHandle()), ip)
     end function
-    integer function mapper_scalar_mode(this) result(v)
+    integer(ip) function mapper_scalar_mode(this) result(v)
         class(vtkDataSetMapper),intent(in) :: this
         v=-1
-        if(c_associated(this%GetInternalHandle())) v=scalar_mode_c(this%GetInternalHandle())
+        if(c_associated(this%GetInternalHandle())) v=int(scalar_mode_c(this%GetInternalHandle()), ip)
     end function
     subroutine mapper_get_range(this,rng)
         class(vtkDataSetMapper),intent(in) :: this
-        real(c_double),intent(out) :: rng(2)
-        rng=-huge(1.0_c_double)
-        if(c_associated(this%GetInternalHandle())) call get_range_c(this%GetInternalHandle(),rng)
+        real(rp), intent(out) :: rng(2)
+        real(c_double) :: native_range(2)
+
+        rng = -huge(1.0_rp)
+        if (c_associated(this%GetInternalHandle())) then
+            call get_range_c(this%GetInternalHandle(), native_range)
+            rng = real(native_range, rp)
+        end if
     end subroutine
 end module

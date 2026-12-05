@@ -1,6 +1,5 @@
 module camera_interactive_m
     use iso_c_binding, only: c_char, c_ptr, c_int
-    use iso_fortran_env, only: output_unit
     use vtk_precision_m, only: rp, ip, id
     use vtkPoints_m, only: vtkPoints
     use vtkUnstructuredGrid_m, only: vtkUnstructuredGrid
@@ -51,7 +50,6 @@ module camera_interactive_m
     real(rp), parameter :: scale = 11._rp, radius = 30._rp
 
     integer(id) :: observer_tag
-    integer :: visits(8) = 0
 contains
     subroutine run_example()
     mode = "isometric"
@@ -165,58 +163,25 @@ contains
     if (observer_tag <= 0_id) error stop "Observer registration"
     call apply_direction("isometric")
     print *, "Keys 1-8: +X -X +Y -Y +Z -Z isometric custom"
-    print *, "VIEW06B_READY"
     call interactor%Start()
 
     call interactor%RemoveObserver(observer_tag)
-    print *, "VIEW06B_KEY_VISITS=", visits
-    if (all(visits > 0)) print *, "VIEW06B_ALL_KEYS_PASS"
-    print *, 'VIEW06C_CLEANUP_BEGIN interactor'
-    flush(output_unit)
     call interactor%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN window'
-    flush(output_unit)
     call window%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN renderer'
-    flush(output_unit)
     call renderer%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN axes'
-    flush(output_unit)
     call axes%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN camera'
-    flush(output_unit)
     call camera%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN bar'
-    flush(output_unit)
     call bar%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN actor'
-    flush(output_unit)
     call actor%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN mapper'
-    flush(output_unit)
     call mapper%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN lut'
-    flush(output_unit)
     call lut%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN cell_data'
-    flush(output_unit)
     call cell_data%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN point_data'
-    flush(output_unit)
     call point_data%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN pressure'
-    flush(output_unit)
     call pressure%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN temperature'
-    flush(output_unit)
     call temperature%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN input_grid'
-    flush(output_unit)
     call input_grid%Delete()
-    print *, 'VIEW06C_CLEANUP_BEGIN points'
-    flush(output_unit)
     call points%Delete()
-    print *, 'VIEW06B_EXAMPLE_COMPLETED'
+
     end subroutine run_example
 
     integer(c_int) function on_key(key, context) bind(C) result(consumed)
@@ -231,7 +196,6 @@ contains
         index = key - iachar('1', kind=c_int) + 1
         if (index == 0) return
         call apply_direction(trim(names(index)))
-        visits(index) = visits(index) + 1
         consumed = 1_c_int
     end function on_key
 
@@ -278,7 +242,7 @@ contains
     if (abs(camera%GetParallelScale()-scale) > 1.e-6_rp) error stop 'Scale'
     if (clipping_range(1) <= 0._rp .or. clipping_range(2) <= clipping_range(1)) &
         error stop 'Clipping range'
-    print *, 'VIEW06B_DIRECTION_PASS ', trim(mode)
+    print *, 'Camera view: ', trim(mode)
     print *, 'DIRECTION=', direction
     print *, 'PARALLEL_SCALE=', camera%GetParallelScale()
     print *, 'CLIPPING_RANGE=', clipping_range

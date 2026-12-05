@@ -1,5 +1,4 @@
 program example_background
-    use iso_c_binding, only: c_double
     use vtk_precision_m, only: rp, ip, vtk_id_kind => id
     use vtkCellType_m, only: VTK_TETRA
     use vtkPoints_m, only: vtkPoints
@@ -68,7 +67,7 @@ program example_background
     call actor%New()
     call actor%SetMapper(mapper)
     call actor%GetProperty(property)
-    call property%SetColor([0.95_c_double, 0.70_c_double, 0.25_c_double])
+    call property%SetColor([0.95_rp, 0.70_rp, 0.25_rp])
     call property%SetEdgeVisibility(.true.)
 
     ! Set both RGB colors using the two native-style overloads.
@@ -100,7 +99,7 @@ program example_background
     call interactor%SetRenderWindow(window)
     call interactor%Initialize()
     call window%Render()
-    print *, 'BG06_RENDER_RETURNED mode=', choice
+
     call interactor%Start()
 
     ! Release references in reverse pipeline order.
@@ -112,5 +111,5 @@ program example_background
     call mapper%Delete()
     call grid%Delete()
     call points%Delete()
-    print *, 'BG06_EXAMPLE_COMPLETED mode=', choice
+
 end program example_background

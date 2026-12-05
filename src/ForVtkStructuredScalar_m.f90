@@ -2,6 +2,7 @@
 module ForVtk_structured_scalar_m
  use iso_c_binding, only: c_char,c_null_char,c_int,c_double
  use ForVtk_structured_format_m, only: ForVtk_detect_structured_format,ForVtk_FORMAT_UNKNOWN
+ use vtk_precision_m, only: rp
  implicit none
  private
  public :: ForVtk_probe_structured_scalar_array
@@ -21,18 +22,21 @@ contains
   integer,intent(in) :: association,index ! 1=PointData, 2=CellData; 0-based index
   logical,intent(out) :: ok
   character(*),intent(out) :: name
-  real(c_double),intent(out) :: minimum,maximum
+  real(rp),intent(out) :: minimum,maximum
+  real(c_double) :: native_minimum, native_maximum
   character(c_char) :: buffer(256)
   integer(c_int) :: fmt,rc
   integer :: i
-  name='';minimum=0.0_c_double;maximum=0.0_c_double;ok=.false.
+  name='';minimum=0.0_rp;maximum=0.0_rp;ok=.false.
   if(len_trim(path)==0.or.index<0.or.(association/=1.and.association/=2))return
   fmt=int(ForVtk_detect_structured_format(trim(path)),c_int)
   if(fmt==ForVtk_FORMAT_UNKNOWN)return
   buffer=c_null_char
   rc=native_scalar(trim(path)//c_null_char,fmt,int(association,c_int),int(index,c_int), &
-   buffer,int(size(buffer),c_int),minimum,maximum)
+   buffer,int(size(buffer),c_int),native_minimum,native_maximum)
   if(rc/=1)return
+  minimum=real(native_minimum,rp)
+  maximum=real(native_maximum,rp)
   do i=1,min(len(name),size(buffer))
    if(buffer(i)==c_null_char)exit
    name(i:i)=buffer(i)

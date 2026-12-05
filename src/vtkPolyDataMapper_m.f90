@@ -2,6 +2,7 @@
 ! SetInputConnection currently accepts a vtkContourFilter producer.
 module vtkPolyDataMapper_m
     use iso_c_binding, only: c_ptr, c_char, c_double, c_null_char, c_associated
+    use vtk_precision_m, only: rp
     use vtkObjectHandle_m, only: vtkObjectHandle
     use vtkContourFilter_m, only: vtkContourFilter
     use vtkPolyData_m, only: vtkPolyData
@@ -105,8 +106,9 @@ contains
     end subroutine
     subroutine mapper_scalar_range(this, lo, hi)
         class(vtkPolyDataMapper), intent(inout) :: this
-        real(c_double), intent(in) :: lo, hi
-        if (c_associated(this%GetInternalHandle())) call scalar_range_c(this%GetInternalHandle(), lo, hi)
+        real(rp), intent(in) :: lo, hi
+        if (c_associated(this%GetInternalHandle())) &
+            call scalar_range_c(this%GetInternalHandle(), real(lo,c_double), real(hi,c_double))
     end subroutine
 
     subroutine mapper_use_lut_range(this)

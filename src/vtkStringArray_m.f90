@@ -1,6 +1,7 @@
 module vtkStringArray_m
     use iso_c_binding, only: c_ptr, c_char, c_int, c_long_long, c_associated, c_null_char
     use vtkObjectHandle_m, only: vtkObjectHandle
+    use vtk_precision_m, only: ip, id
     implicit none
     private
     public :: vtkStringArray
@@ -67,31 +68,31 @@ contains
     function string_insert_next(this, value) result(index)
         class(vtkStringArray), intent(inout) :: this
         character(*), intent(in) :: value
-        integer(c_long_long) :: index
-        index = -1_c_long_long
+        integer(id) :: index
+        index = -1_id
         if (.not. c_associated(this%GetInternalHandle())) return
-        index = c_string_insert_next(this%GetInternalHandle(), trim(value)//c_null_char)
+        index = int(c_string_insert_next(this%GetInternalHandle(), trim(value)//c_null_char), id)
     end function
 
     function string_components(this) result(n)
         class(vtkStringArray), intent(in) :: this
-        integer :: n
-        n = -1
+        integer(ip) :: n
+        n = -1_ip
         if (c_associated(this%GetInternalHandle())) &
-            n = c_string_components(this%GetInternalHandle())
+            n = int(c_string_components(this%GetInternalHandle()), ip)
     end function
 
     function string_values(this) result(n)
         class(vtkStringArray), intent(in) :: this
-        integer(c_long_long) :: n
-        n = -1_c_long_long
+        integer(id) :: n
+        n = -1_id
         if (c_associated(this%GetInternalHandle())) &
-            n = c_string_values(this%GetInternalHandle())
+            n = int(c_string_values(this%GetInternalHandle()), id)
     end function
 
     function string_value(this, index) result(value)
         class(vtkStringArray), intent(in) :: this
-        integer(c_long_long), intent(in) :: index
+        integer(id), intent(in) :: index
         character(:), allocatable :: value
         character(c_char) :: buffer(4096)
         integer(c_int) :: n
@@ -99,7 +100,7 @@ contains
 
         value = ''
         if (.not. c_associated(this%GetInternalHandle())) return
-        n = c_string_value(this%GetInternalHandle(), index, buffer, size(buffer))
+        n = c_string_value(this%GetInternalHandle(), int(index, c_long_long), buffer, size(buffer, kind=c_int))
         if (n < 0) error stop 'vtkStringArray GetValue: invalid index, type, or buffer capacity'
         do j = 1, n
             value = value // buffer(j)

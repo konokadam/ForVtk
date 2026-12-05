@@ -9,6 +9,7 @@ use ForVtkObjectHandleABI_m, only: c_double_name
 use ForVtkObjectHandleABI_m, only: c_double_new
 use ForVtkObjectHandleABI_m, only: c_double_set
 use iso_c_binding, only:c_ptr,c_associated,c_null_char,c_int,c_long_long,c_double
+use vtk_precision_m, only: rp, ip, id
 implicit none
 private
 public :: vtkDoubleArray
@@ -60,76 +61,80 @@ if(c_associated(this%GetInternalHandle()))call c_double_name(this%GetInternalHan
 end subroutine
 subroutine arr_components(this,n)
 class(vtkDoubleArray),intent(inout)::this
-integer,intent(in)::n
+integer(ip),intent(in)::n
 if(c_associated(this%GetInternalHandle()).and.n>0)call c_double_components(this%GetInternalHandle(),int(n,c_int))
 end subroutine
 function arr_getcomponents(this) result(n)
 class(vtkDoubleArray),intent(in)::this
-integer::n
+integer(ip)::n
 n=-1
-if(c_associated(this%GetInternalHandle()))n=c_double_getcomponents(this%GetInternalHandle())
+if(c_associated(this%GetInternalHandle()))n=int(c_double_getcomponents(this%GetInternalHandle()),ip)
 end function
 function arr_ntuples(this) result(n)
 class(vtkDoubleArray),intent(in)::this
-integer(c_long_long)::n
+integer(id)::n
 n=-1
-if(c_associated(this%GetInternalHandle()))n=c_double_getntuples(this%GetInternalHandle())
+if(c_associated(this%GetInternalHandle()))n=int(c_double_getntuples(this%GetInternalHandle()),id)
 end function
 function arr_insert(this,x) result(i)
 class(vtkDoubleArray),intent(inout)::this
-real(c_double),intent(in)::x(:)
-integer(c_long_long)::i
+real(rp),intent(in)::x(:)
+integer(id)::i
 i=-1
 if(.not.c_associated(this%GetInternalHandle()))return
 if(size(x)/=this%GetNumberOfComponents())return
-i=c_double_insert(this%GetInternalHandle(),x,int(size(x),c_int))
+i=int(c_double_insert(this%GetInternalHandle(),real(x,c_double),int(size(x),c_int)),id)
 end function
 subroutine arr_get(this,i,x,ok)
 class(vtkDoubleArray),intent(in)::this
-integer(c_long_long),intent(in)::i
-real(c_double),intent(out)::x(:)
+integer(id),intent(in)::i
+real(rp),intent(out)::x(:)
 logical,intent(out)::ok
+real(c_double) :: native_x(size(x))
 ok=.false.
 if(.not.c_associated(this%GetInternalHandle()))return
 if(size(x)/=this%GetNumberOfComponents())return
-ok=c_double_get(this%GetInternalHandle(),i,x,int(size(x),c_int))==1
+ok=c_double_get(this%GetInternalHandle(),int(i,c_long_long),native_x,int(size(x),c_int))==1
+if (ok) x = real(native_x, rp)
 end subroutine
 subroutine arr_set(this,i,x,ok)
 class(vtkDoubleArray),intent(inout)::this
-integer(c_long_long),intent(in)::i
-real(c_double),intent(in)::x(:)
+integer(id),intent(in)::i
+real(rp),intent(in)::x(:)
 logical,intent(out)::ok
 ok=.false.
 if(.not.c_associated(this%GetInternalHandle()))return
 if(size(x)/=this%GetNumberOfComponents())return
-ok=c_double_set(this%GetInternalHandle(),i,x,int(size(x),c_int))==1
+ok=c_double_set(this%GetInternalHandle(),int(i,c_long_long),real(x,c_double),int(size(x),c_int))==1
 end subroutine
 
 subroutine arr_resize(this,n,ok)
 class(vtkDoubleArray),intent(inout)::this
-integer(c_long_long),intent(in)::n
+integer(id),intent(in)::n
 logical,intent(out)::ok
 ok=.false.
-if (.not.c_associated(this%GetInternalHandle()).or.n<0_c_long_long) return
-ok=c_c4_resize(this%GetInternalHandle(),n)==1
+if (.not.c_associated(this%GetInternalHandle()).or.n<0_id) return
+ok=c_c4_resize(this%GetInternalHandle(),int(n,c_long_long))==1
 end subroutine
 subroutine arr_setvalue(this,i,value,ok)
 class(vtkDoubleArray),intent(inout)::this
-integer(c_long_long),intent(in)::i
-real(c_double),intent(in)::value
+integer(id),intent(in)::i
+real(rp),intent(in)::value
 logical,intent(out)::ok
 ok=.false.
-if (.not.c_associated(this%GetInternalHandle()).or.i<0_c_long_long) return
-ok=c_c4_setvalue(this%GetInternalHandle(),i,value)==1
+if (.not.c_associated(this%GetInternalHandle()).or.i<0_id) return
+ok=c_c4_setvalue(this%GetInternalHandle(),int(i,c_long_long),real(value,c_double))==1
 end subroutine
 subroutine arr_getvalue(this,i,value,ok)
 class(vtkDoubleArray),intent(in)::this
-integer(c_long_long),intent(in)::i
-real(c_double),intent(out)::value
+integer(id),intent(in)::i
+real(rp),intent(out)::value
 logical,intent(out)::ok
-value=0.0_c_double
+real(c_double) :: native_value
+value=0.0_rp
 ok=.false.
-if (.not.c_associated(this%GetInternalHandle()).or.i<0_c_long_long) return
-ok=c_c4_getvalue(this%GetInternalHandle(),i,value)==1
+if (.not.c_associated(this%GetInternalHandle()).or.i<0_id) return
+ok=c_c4_getvalue(this%GetInternalHandle(),int(i,c_long_long),native_value)==1
+if (ok) value = real(native_value, rp)
 end subroutine
 end module

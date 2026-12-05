@@ -7,6 +7,9 @@ EndProject
 Project("{6989167D-11E4-40FE-8C1A-2192A86A7C42}") = "forvtk_fortran", "projects\forvtk_fortran.vfproj", "{8ED30ECE-5D03-510F-BB45-7287F9470C4E}"
 EndProject
 Project("{6989167D-11E4-40FE-8C1A-2192A86A7C42}") = "forvtk_pvd_collection", "projects\forvtk_pvd_collection.vfproj", "{0EC758BB-DF25-5908-A93D-D85F0580D0CA}"
+	ProjectSection(ProjectDependencies) = postProject
+		{8ED30ECE-5D03-510F-BB45-7287F9470C4E} = {8ED30ECE-5D03-510F-BB45-7287F9470C4E}
+	EndProjectSection
 EndProject
 Project("{6989167D-11E4-40FE-8C1A-2192A86A7C42}") = "example_unstructured_grid", "projects\example_unstructured_grid.vfproj", "{8AF75CE5-FDA9-533E-A843-82F8583125D6}"
 	ProjectSection(ProjectDependencies) = postProject

@@ -46,7 +46,7 @@ program example_axes_2d
     call interactor%SetRenderWindow(window)
     call interactor%Initialize()
     call window%Render()
-    print *, 'AXES_2D_RENDER_RETURNED'
+
     call interactor%Start()
 
     call interactor%Delete()
@@ -55,7 +55,7 @@ program example_axes_2d
     call x_axis%Delete()
     call y_axis%Delete()
     call y_heading%Delete()
-    print *, 'AXES_2D_EXAMPLE_COMPLETED'
+
 
 contains
 

@@ -1,4 +1,5 @@
 module vtkPolyData_m
+use vtk_precision_m, only: ip, id
 use vtkObjectHandle_m, only: vtkObjectHandle
 use ForVtkObjectHandleABI_m, only: c_poly_insert_cell
 use ForVtkObjectHandleABI_m, only: c_poly_addcell
@@ -65,13 +66,13 @@ if(c_associated(this%GetInternalHandle()))call p%AdoptInternalHandle(c_poly_getp
 end subroutine
 function poly_np(this) result(n)
 class(vtkPolyData),intent(in)::this
-integer(c_long_long)::n
+integer(id)::n
 n=-1
 if(c_associated(this%GetInternalHandle()))n=c_poly_np(this%GetInternalHandle())
 end function
 function poly_nc(this) result(n)
 class(vtkPolyData),intent(in)::this
-integer(c_long_long)::n
+integer(id)::n
 n=-1
 if(c_associated(this%GetInternalHandle()))n=c_poly_nc(this%GetInternalHandle())
 end function
@@ -79,38 +80,41 @@ end function
 ! Point IDs and returned global cell IDs are zero-based; -1 means rejected.
 function poly_insert_cell(this, cellType, pointIds) result(n)
     class(vtkPolyData), intent(inout) :: this
-    integer, intent(in) :: cellType
-    integer(c_long_long), intent(in) :: pointIds(:)
-    integer(c_long_long) :: n
+    integer(ip), intent(in) :: cellType
+    integer(id), intent(in) :: pointIds(:)
+    integer(id) :: n
 
-    n = -1_c_long_long
+    n = -1_id
     if (.not. c_associated(this%GetInternalHandle())) return
     if (size(pointIds, kind=c_long_long) == 0) return
 
     n = c_poly_insert_cell(this%GetInternalHandle(), int(cellType, c_int), &
-        size(pointIds, kind=c_long_long), pointIds)
+        size(pointIds, kind=c_long_long), int(pointIds,c_long_long))
 end function poly_insert_cell
 
 function poly_vertex(this,a) result(i)
 class(vtkPolyData),intent(inout)::this
-integer(c_long_long),intent(in)::a
-integer(c_long_long)::i
+integer(id),intent(in)::a
+integer(id)::i
 i=-1
-if(c_associated(this%GetInternalHandle()))i=c_poly_addcell(this%GetInternalHandle(),1_c_int,[a],1_c_int)
+if(c_associated(this%GetInternalHandle())) &
+ i=c_poly_addcell(this%GetInternalHandle(),1_c_int,int([a],c_long_long),1_c_int)
 end function
 function poly_line(this,a,b) result(i)
 class(vtkPolyData),intent(inout)::this
-integer(c_long_long),intent(in)::a,b
-integer(c_long_long)::i
+integer(id),intent(in)::a,b
+integer(id)::i
 i=-1
-if(c_associated(this%GetInternalHandle()))i=c_poly_addcell(this%GetInternalHandle(),2_c_int,[a,b],2_c_int)
+if(c_associated(this%GetInternalHandle())) &
+ i=c_poly_addcell(this%GetInternalHandle(),2_c_int,int([a,b],c_long_long),2_c_int)
 end function
 function poly_triangle(this,a,b,c) result(i)
 class(vtkPolyData),intent(inout)::this
-integer(c_long_long),intent(in)::a,b,c
-integer(c_long_long)::i
+integer(id),intent(in)::a,b,c
+integer(id)::i
 i=-1
-if(c_associated(this%GetInternalHandle()))i=c_poly_addcell(this%GetInternalHandle(),3_c_int,[a,b,c],3_c_int)
+if(c_associated(this%GetInternalHandle())) &
+ i=c_poly_addcell(this%GetInternalHandle(),3_c_int,int([a,b,c],c_long_long),3_c_int)
 end function
 subroutine poly_getpd(this,d)
 class(vtkPolyData),intent(in)::this
@@ -140,35 +144,37 @@ end subroutine
 ! ForVtk native VTK cell type and helper to retrieve 0-based point IDs.
 function poly_get_cell_type(this,cellId) result(cellType)
 class(vtkPolyData),intent(in)::this
-integer(c_long_long),intent(in)::cellId
-integer(c_int)::cellType
-cellType=-1_c_int
+integer(id),intent(in)::cellId
+integer(ip)::cellType
+cellType=-1_ip
 if (.not.c_associated(this%GetInternalHandle())) return
-cellType=c_poly_cell_type(this%GetInternalHandle(),cellId)
+cellType=c_poly_cell_type(this%GetInternalHandle(),int(cellId,c_long_long))
 end function
 subroutine poly_get_cell_ids(this,cellId,pointIds,status)
 class(vtkPolyData),intent(in)::this
-integer(c_long_long),intent(in)::cellId
-integer(c_long_long),allocatable,intent(out)::pointIds(:)
-integer(c_int),intent(out),optional::status
-integer(c_long_long)::n,got
+integer(id),intent(in)::cellId
+integer(id),allocatable,intent(out)::pointIds(:)
+integer(ip),intent(out),optional::status
+integer(id)::n,got
+integer(c_long_long), allocatable :: native_ids(:)
 allocate(pointIds(0))
-if(present(status))status=-1_c_int
+if(present(status))status=-1_ip
 if (.not.c_associated(this%GetInternalHandle())) return
-n=c_poly_cell_size(this%GetInternalHandle(),cellId)
-if(n<0_c_long_long)return
-if(n==0_c_long_long)then
- if(present(status))status=0_c_int
+n=c_poly_cell_size(this%GetInternalHandle(),int(cellId,c_long_long))
+if(n<0_id)return
+if(n==0_id)then
+ if(present(status))status=0_ip
  return
 end if
 deallocate(pointIds)
-allocate(pointIds(n))
-got=c_poly_cell_ids(this%GetInternalHandle(),cellId,pointIds,n)
+allocate(pointIds(n), native_ids(n))
+got=c_poly_cell_ids(this%GetInternalHandle(),int(cellId,c_long_long),native_ids,int(n,c_long_long))
 if(got/=n)then
  deallocate(pointIds)
  allocate(pointIds(0))
  return
 end if
-if(present(status))status=0_c_int
+pointIds = int(native_ids,id)
+if(present(status))status=0_ip
 end subroutine
 end module

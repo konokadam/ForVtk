@@ -1,4 +1,5 @@
 module vtk_structured_common_m
+use vtk_precision_m, only: rp, ip, id
 use vtkObjectHandle_m, only: vtkObjectHandle
 use ForVtkObjectHandleABI_m, only: c_struct_celldata
 use ForVtkObjectHandleABI_m, only: c_struct_dimensions
@@ -110,28 +111,30 @@ end subroutine structured_copy_assignment_metadata
 
 subroutine set_dims(this,d)
 class(vtkStructuredBase),intent(inout)::this
-integer(c_int),intent(in)::d(3)
-if(c_associated(this%GetInternalHandle()))call c_struct_dimensions(this%GetInternalHandle(),this%kind,d)
+integer(ip), intent(in) :: d(3)
+if(c_associated(this%GetInternalHandle()))call c_struct_dimensions(this%GetInternalHandle(),this%kind,int(d,c_int))
 end subroutine
 ! Original VTK GetDimensions method; not a ForVtk helper.
 subroutine get_dims(this,d)
 class(vtkStructuredBase),intent(in)::this
-integer(c_int),intent(out)::d(3)
-integer(c_int)::status
-d=0_c_int
+integer(ip), intent(out) :: d(3)
+integer(c_int) :: status, native_d(3)
+d = 0_ip
 if(.not.c_associated(this%GetInternalHandle()))return
-status=c_struct_get_dimensions(this%GetInternalHandle(),this%kind,d)
-if(status/=1_c_int)d=0_c_int
+status=c_struct_get_dimensions(this%GetInternalHandle(),this%kind,native_d)
+if (status == 1_c_int) d = int(native_d, ip)
 end subroutine
 subroutine set_origin(this,x)
 class(vtkStructuredBase),intent(inout)::this
-real(c_double),intent(in)::x(3)
-if(c_associated(this%GetInternalHandle()))call c_struct_origin(this%GetInternalHandle(),this%kind,x)
+real(rp), intent(in) :: x(3)
+if (c_associated(this%GetInternalHandle())) &
+    call c_struct_origin(this%GetInternalHandle(), this%kind, real(x, c_double))
 end subroutine
 subroutine set_spacing(this,x)
 class(vtkStructuredBase),intent(inout)::this
-real(c_double),intent(in)::x(3)
-if(c_associated(this%GetInternalHandle()))call c_struct_spacing(this%GetInternalHandle(),this%kind,x)
+real(rp), intent(in) :: x(3)
+if (c_associated(this%GetInternalHandle())) &
+    call c_struct_spacing(this%GetInternalHandle(), this%kind, real(x, c_double))
 end subroutine
 subroutine set_points(this,p)
 class(vtkStructuredBase),intent(inout)::this
@@ -147,15 +150,15 @@ if(c_associated(this%GetInternalHandle()))call p%AdoptInternalHandle(c_struct_ge
 end subroutine
 function np(this) result(n)
 class(vtkStructuredBase),intent(in)::this
-integer(c_long_long)::n
-n=-1
-if(c_associated(this%GetInternalHandle()))n=c_struct_np(this%GetInternalHandle(),this%kind)
+integer(id) :: n
+n = -1_id
+if(c_associated(this%GetInternalHandle()))n=int(c_struct_np(this%GetInternalHandle(),this%kind),id)
 end function
 function nc(this) result(n)
 class(vtkStructuredBase),intent(in)::this
-integer(c_long_long)::n
-n=-1
-if(c_associated(this%GetInternalHandle()))n=c_struct_nc(this%GetInternalHandle(),this%kind)
+integer(id) :: n
+n = -1_id
+if(c_associated(this%GetInternalHandle()))n=int(c_struct_nc(this%GetInternalHandle(),this%kind),id)
 end function
 subroutine get_pd(this,d)
 class(vtkStructuredBase),intent(in)::this

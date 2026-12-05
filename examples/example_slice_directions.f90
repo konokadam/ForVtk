@@ -62,7 +62,7 @@ program example_slice_directions
     call get_command_argument(2, option)
     if (len_trim(mode) == 0) mode = "multi-x"
     show_edges = trim(option) /= "--no-edges"
-    print *, "SLICE_EDGE_VISIBILITY=", show_edges
+    print *, "Show cell edges: ", show_edges
 
     ! Create one conforming hexahedral mesh with shared point IDs.
     call points%New()
@@ -164,10 +164,10 @@ program example_slice_directions
     call section_temperature%Delete()
     call section_pd%Delete()
     call section_pts%Delete()
-    print *, 'SLICE06_DATA_PASS mode=', trim(mode)
-    print *, 'INPUT_CELLS=', input_grid%GetNumberOfCells()
-    print *, 'OUTPUT_CELLS=', output_grid%GetNumberOfCells()
-    print *, 'OUTPUT_POINTS=', output_grid%GetNumberOfPoints()
+    print *, 'Slice mode: ', trim(mode)
+    print *, 'Input cells: ', input_grid%GetNumberOfCells()
+    print *, 'Output cells: ', output_grid%GetNumberOfCells()
+    print *, 'Output points: ', output_grid%GetNumberOfPoints()
 
     ! Both views share the same full input scalar range and lookup table.
     call lut%New()
@@ -240,14 +240,10 @@ program example_slice_directions
         ! Leave room for the scalar bar in each viewport.
         call camera%ParallelProjectionOn()
         call camera%SetParallelScale(11._rp)
-        print *, 'SLICE_PARALLEL_SCALE viewport=', i, camera%GetParallelScale()
         if (abs(camera%GetParallelScale()-11._rp) > 1.e-8_rp) &
             error stop 'Unexpected parallel scale'
-        call camera%GetClippingRange(clipping_range)
-        print *, 'SLICE_RANGE_BEFORE viewport=', i, clipping_range
         call renderer(i)%ResetCameraClippingRange()
         call camera%GetClippingRange(clipping_range)
-        print *, 'SLICE_RANGE_AFTER viewport=', i, clipping_range
         if (clipping_range(1) <= 0._rp .or. clipping_range(2) <= clipping_range(1)) &
             error stop 'Invalid camera clipping range'
         if (i == 2) then
@@ -264,7 +260,7 @@ program example_slice_directions
     call interactor%SetRenderWindow(window)
     call interactor%Initialize()
     call window%Render()
-    print *, 'SLICE_RENDER_RETURNED'
+
     call interactor%Start()
 
     ! Release references in reverse pipeline order.
@@ -287,7 +283,7 @@ program example_slice_directions
     call temperature%Delete()
     call input_grid%Delete()
     call points%Delete()
-    print *, 'SLICE06_EXAMPLE_COMPLETED'
+
 contains
 
     ! Convert structured indices to native zero-based VTK point IDs.

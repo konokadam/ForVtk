@@ -1,5 +1,6 @@
 module vtkLookupTable_m
     use iso_c_binding, only: c_ptr, c_double, c_int, c_associated
+    use vtk_precision_m, only: rp, ip
     use vtkObjectHandle_m, only: vtkObjectHandle
     implicit none
     private
@@ -78,64 +79,74 @@ contains
     end subroutine
     subroutine lut_range(this,lo,hi)
         class(vtkLookupTable),intent(inout) :: this
-        real(c_double),intent(in) :: lo,hi
-        if(c_associated(this%GetInternalHandle())) call range_c(this%GetInternalHandle(),lo,hi)
+        real(rp),intent(in) :: lo,hi
+        if(c_associated(this%GetInternalHandle())) call range_c(this%GetInternalHandle(), real(lo,c_double), real(hi,c_double))
     end subroutine
     subroutine lut_hue_range(this,lo,hi)
         class(vtkLookupTable),intent(inout) :: this
-        real(c_double),intent(in) :: lo,hi
-        if(c_associated(this%GetInternalHandle())) call hue_c(this%GetInternalHandle(),lo,hi)
+        real(rp),intent(in) :: lo,hi
+        if(c_associated(this%GetInternalHandle())) call hue_c(this%GetInternalHandle(), real(lo,c_double), real(hi,c_double))
     end subroutine
     subroutine lut_table_count(this, n)
         class(vtkLookupTable), intent(inout) :: this
-        integer, intent(in) :: n
+        integer(ip), intent(in) :: n
         if (c_associated(this%GetInternalHandle()) .and. n > 0) &
             call table_count_c(this%GetInternalHandle(), int(n, c_int))
     end subroutine
 
     subroutine lut_table_value(this, i, r, g, b, a)
         class(vtkLookupTable), intent(inout) :: this
-        integer, intent(in) :: i
-        real(c_double), intent(in) :: r, g, b, a
+        integer(ip), intent(in) :: i
+        real(rp), intent(in) :: r, g, b, a
         if (c_associated(this%GetInternalHandle()) .and. i >= 0) &
-            call table_value_c(this%GetInternalHandle(), int(i, c_int), r, g, b, a)
+            call table_value_c(this%GetInternalHandle(), int(i, c_int), &
+                real(r,c_double), real(g,c_double), real(b,c_double), real(a,c_double))
     end subroutine
 
     subroutine lut_get_table_value(this, i, rgba)
         class(vtkLookupTable), intent(in) :: this
-        integer, intent(in) :: i
-        real(c_double), intent(out) :: rgba(4)
-        rgba = 0.0_c_double
-        if (c_associated(this%GetInternalHandle()) .and. i >= 0) &
-            call get_table_value_c(this%GetInternalHandle(), int(i, c_int), rgba)
+        integer(ip), intent(in) :: i
+        real(rp), intent(out) :: rgba(4)
+        real(c_double) :: native_rgba(4)
+        rgba = 0.0_rp
+        if (c_associated(this%GetInternalHandle()) .and. i >= 0) then
+            call get_table_value_c(this%GetInternalHandle(), int(i, c_int), native_rgba)
+            rgba = real(native_rgba, rp)
+        end if
     end subroutine
 
     subroutine lut_get_range(this, range)
         class(vtkLookupTable), intent(in) :: this
-        real(c_double), intent(out) :: range(2)
-        range = 0.0_c_double
-        if (c_associated(this%GetInternalHandle())) call get_range_c(this%GetInternalHandle(), range)
+        real(rp), intent(out) :: range(2)
+        real(c_double) :: native_range(2)
+        range = 0.0_rp
+        if (c_associated(this%GetInternalHandle())) then
+            call get_range_c(this%GetInternalHandle(), native_range)
+            range = real(native_range, rp)
+        end if
     end subroutine
 
     subroutine lut_get_color(this, value, rgb)
         class(vtkLookupTable), intent(in) :: this
-        real(c_double), intent(in) :: value
-        real(c_double), intent(out) :: rgb(3)
+        real(rp), intent(in) :: value
+        real(rp), intent(out) :: rgb(3)
+        real(c_double) :: native_rgb(3)
 
-        rgb = 0.0_c_double
+        rgb = 0.0_rp
         if (c_associated(this%GetInternalHandle())) then
-            call get_color_c(this%GetInternalHandle(), value, rgb)
+            call get_color_c(this%GetInternalHandle(), real(value,c_double), native_rgb)
+            rgb = real(native_rgb, rp)
         end if
     end subroutine
 
     function lut_get_opacity(this, value) result(opacity)
         class(vtkLookupTable), intent(in) :: this
-        real(c_double), intent(in) :: value
-        real(c_double) :: opacity
+        real(rp), intent(in) :: value
+        real(rp) :: opacity
 
-        opacity = 0.0_c_double
+        opacity = 0.0_rp
         if (c_associated(this%GetInternalHandle())) then
-            opacity = get_opacity_c(this%GetInternalHandle(), value)
+            opacity = real(get_opacity_c(this%GetInternalHandle(), real(value,c_double)), rp)
         end if
     end function
 

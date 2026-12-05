@@ -1,5 +1,6 @@
 ! native-style VTK OOP read/write, ForVtk-specific strict comparison.
 program test_vtr_roundtrip
+    use vtk_precision_m, only: rp, ip
     use, intrinsic :: iso_c_binding, only: c_ptr, c_int, c_double
     use vtkXMLRectilinearGridReader_m, only: vtkXMLRectilinearGridReader
     use vtkXMLRectilinearGridWriter_m, only: vtkXMLRectilinearGridWriter
@@ -26,7 +27,8 @@ program test_vtr_roundtrip
     type(vtkXMLRectilinearGridWriter) :: writer
     type(vtkRectilinearGrid) :: source, result
     character(2048) :: input_path, output_path
-    integer :: status
+    integer(ip) :: status
+    real(rp), parameter :: tolerance = 1.0e-10_rp
     logical :: ok
 
     call get_paths(input_path, output_path)
@@ -41,17 +43,17 @@ program test_vtr_roundtrip
 
     call read_grid(result_reader, result, trim(output_path))
     status = forvtk_vtr_roundtrip_compare( &
-        source%GetInternalHandle(), result%GetInternalHandle(), 1.0e-10_c_double)
+        source%GetInternalHandle(), result%GetInternalHandle(), real(tolerance, c_double))
     if (status /= 1) error stop 'EK_ROUNDTRIP_FAIL'
 
     if (command_argument_count() == 3) then
         block
             character(32) :: mode
-            integer(c_int) :: negative_status
+            integer(ip) :: negative_status
             call get_command_argument(3, mode)
             if (trim(mode) /= '--negative') error stop 'EK_INVALID_MODE'
             negative_status = forvtk_vtr_roundtrip_negative_probe( &
-                source%GetInternalHandle(), result%GetInternalHandle(), 1.0e-10_c_double)
+                source%GetInternalHandle(), result%GetInternalHandle(), real(tolerance, c_double))
             if (negative_status /= 1) error stop 'EK_NEGATIVE_PROBE_FAILED'
         end block
     end if

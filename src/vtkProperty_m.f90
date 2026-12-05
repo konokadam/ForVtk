@@ -1,24 +1,24 @@
 module vtkProperty_m
     use iso_c_binding, only: c_ptr, c_double, c_int, c_associated
     use vtkObjectHandle_m, only: vtkObjectHandle
-    use vtk_precision_m, only: rp
+    use vtk_precision_m, only: rp, ip
     implicit none
     private
     public :: vtkProperty
 
     ! Native vtkProperty.h constants (VTK 9.6).
-    integer(c_int), parameter, public :: VTK_FLAT = 0_c_int
-    integer(c_int), parameter, public :: VTK_GOURAUD = 1_c_int
-    integer(c_int), parameter, public :: VTK_PHONG = 2_c_int
-    integer(c_int), parameter, public :: VTK_PBR = 3_c_int
-    integer(c_int), parameter, public :: VTK_POINTS = 0_c_int
-    integer(c_int), parameter, public :: VTK_WIREFRAME = 1_c_int
-    integer(c_int), parameter, public :: VTK_SURFACE = 2_c_int
-    integer(c_int), parameter, public :: Point2DShapeType_Round = 0_c_int
-    integer(c_int), parameter, public :: Point2DShapeType_Square = 1_c_int
-    integer(c_int), parameter, public :: LineJoinType_RoundCapRoundJoin = 0_c_int
-    integer(c_int), parameter, public :: LineJoinType_MiterJoin = 1_c_int
-    integer(c_int), parameter, public :: LineJoinType_NoJoin = 2_c_int
+    integer(ip), parameter, public :: VTK_FLAT = 0_ip
+    integer(ip), parameter, public :: VTK_GOURAUD = 1_ip
+    integer(ip), parameter, public :: VTK_PHONG = 2_ip
+    integer(ip), parameter, public :: VTK_PBR = 3_ip
+    integer(ip), parameter, public :: VTK_POINTS = 0_ip
+    integer(ip), parameter, public :: VTK_WIREFRAME = 1_ip
+    integer(ip), parameter, public :: VTK_SURFACE = 2_ip
+    integer(ip), parameter, public :: Point2DShapeType_Round = 0_ip
+    integer(ip), parameter, public :: Point2DShapeType_Square = 1_ip
+    integer(ip), parameter, public :: LineJoinType_RoundCapRoundJoin = 0_ip
+    integer(ip), parameter, public :: LineJoinType_MiterJoin = 1_ip
+    integer(ip), parameter, public :: LineJoinType_NoJoin = 2_ip
 
 
     type, extends(vtkObjectHandle) :: vtkProperty
@@ -140,21 +140,21 @@ contains
     end subroutine
     subroutine property_surface(this)
         class(vtkProperty), intent(inout) :: this
-        if (c_associated(this%GetInternalHandle())) call property_rep_c(this%GetInternalHandle(), VTK_SURFACE)
+        if (c_associated(this%GetInternalHandle())) call property_rep_c(this%GetInternalHandle(), int(VTK_SURFACE, c_int))
     end subroutine
     subroutine property_wireframe(this)
         class(vtkProperty), intent(inout) :: this
-        if (c_associated(this%GetInternalHandle())) call property_rep_c(this%GetInternalHandle(), VTK_WIREFRAME)
+        if (c_associated(this%GetInternalHandle())) call property_rep_c(this%GetInternalHandle(), int(VTK_WIREFRAME, c_int))
     end subroutine
     subroutine property_points(this)
         class(vtkProperty), intent(inout) :: this
-        if (c_associated(this%GetInternalHandle())) call property_rep_c(this%GetInternalHandle(), VTK_POINTS)
+        if (c_associated(this%GetInternalHandle())) call property_rep_c(this%GetInternalHandle(), int(VTK_POINTS, c_int))
     end subroutine
     function property_get_representation(this) result(mode)
         class(vtkProperty), intent(in) :: this
-        integer :: mode
-        mode = -1
-        if (c_associated(this%GetInternalHandle())) mode = property_get_rep_c(this%GetInternalHandle())
+        integer(ip) :: mode
+        mode = -1_ip
+        if (c_associated(this%GetInternalHandle())) mode = int(property_get_rep_c(this%GetInternalHandle()), ip)
     end function
     subroutine property_set_edge_visibility(this, enabled)
         class(vtkProperty), intent(inout) :: this
@@ -170,52 +170,58 @@ contains
     end function
     subroutine property_set_edge_color(this, rgb)
         class(vtkProperty), intent(inout) :: this
-        real(c_double), intent(in) :: rgb(3)
-        if (c_associated(this%GetInternalHandle())) call property_color_c(this%GetInternalHandle(), rgb)
+        real(rp), intent(in) :: rgb(3)
+        if (c_associated(this%GetInternalHandle())) call property_color_c(this%GetInternalHandle(), real(rgb, c_double))
     end subroutine
     subroutine property_get_edge_color(this, rgb)
         class(vtkProperty), intent(in) :: this
-        real(c_double), intent(out) :: rgb(3)
-        rgb = 0.0_c_double
-        if (c_associated(this%GetInternalHandle())) call property_get_edge_color_c(this%GetInternalHandle(), rgb)
+        real(rp), intent(out) :: rgb(3)
+        real(c_double) :: native_rgb(3)
+        rgb = 0.0_rp
+        if (c_associated(this%GetInternalHandle())) then
+            call property_get_edge_color_c(this%GetInternalHandle(), native_rgb)
+            rgb = real(native_rgb, rp)
+        end if
     end subroutine
 
     ! Native vtkProperty methods; not ForVtk-specific helpers.
     subroutine property_set_opacity(this, opacity)
         class(vtkProperty), intent(inout) :: this
-        real(c_double), intent(in) :: opacity
+        real(rp), intent(in) :: opacity
 
         if (c_associated(this%GetInternalHandle())) then
-            call property_set_opacity_c(this%GetInternalHandle(), opacity)
+            call property_set_opacity_c(this%GetInternalHandle(), real(opacity, c_double))
         end if
     end subroutine property_set_opacity
 
     function property_get_opacity(this) result(opacity)
         class(vtkProperty), intent(in) :: this
-        real(c_double) :: opacity
+        real(rp) :: opacity
 
-        opacity = 0.0_c_double
+        opacity = 0.0_rp
         if (c_associated(this%GetInternalHandle())) then
-            opacity = property_get_opacity_c(this%GetInternalHandle())
+            opacity = real(property_get_opacity_c(this%GetInternalHandle()), rp)
         end if
     end function property_get_opacity
 
     subroutine property_set_color(this, rgb)
         class(vtkProperty), intent(inout) :: this
-        real(c_double), intent(in) :: rgb(3)
+        real(rp), intent(in) :: rgb(3)
 
         if (c_associated(this%GetInternalHandle())) then
-            call property_set_color_c(this%GetInternalHandle(), rgb)
+            call property_set_color_c(this%GetInternalHandle(), real(rgb, c_double))
         end if
     end subroutine property_set_color
 
     subroutine property_get_color(this, rgb)
         class(vtkProperty), intent(in) :: this
-        real(c_double), intent(out) :: rgb(3)
+        real(rp), intent(out) :: rgb(3)
+        real(c_double) :: native_rgb(3)
 
-        rgb = 0.0_c_double
+        rgb = 0.0_rp
         if (c_associated(this%GetInternalHandle())) then
-            call property_get_color_c(this%GetInternalHandle(), rgb)
+            call property_get_color_c(this%GetInternalHandle(), native_rgb)
+            rgb = real(native_rgb, rp)
         end if
     end subroutine property_get_color
 

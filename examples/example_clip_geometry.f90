@@ -60,7 +60,7 @@ program example_clip_geometry
     if (len_trim(shape) == 0) shape = 'sphere'
     call get_command_argument(2, option)
     show_edges = trim(option) /= "--no-edges"
-    print *, "CLIP_EDGE_VISIBILITY=", show_edges
+    print *, "Show cell edges: ", show_edges
 
     ! Create one conforming hexahedral mesh with shared point IDs.
     call points%New()
@@ -140,10 +140,10 @@ program example_clip_geometry
     if (input_grid%GetNumberOfCells() /= 2304_id) error stop 'Input cell count'
     if (input_grid%GetNumberOfPoints() /= 2925_id) error stop 'Input point count'
     if (output_grid%GetNumberOfCells() <= 0_id) error stop 'Empty output'
-    print *, 'CLIP_SHAPE=', trim(shape)
-    print *, 'INPUT_CELLS=', input_grid%GetNumberOfCells()
-    print *, 'OUTPUT_CELLS=', output_grid%GetNumberOfCells()
-    print *, 'OUTPUT_POINTS=', output_grid%GetNumberOfPoints()
+    print *, 'Clip shape: ', trim(shape)
+    print *, 'Input cells: ', input_grid%GetNumberOfCells()
+    print *, 'Output cells: ', output_grid%GetNumberOfCells()
+    print *, 'Output points: ', output_grid%GetNumberOfPoints()
 
     ! Both views share the same full input scalar range and lookup table.
     call lut%New()
@@ -209,14 +209,10 @@ program example_clip_geometry
         ! Leave room for the scalar bar in each viewport.
         call camera%ParallelProjectionOn()
         call camera%SetParallelScale(11._rp)
-        print *, 'CLIP_PARALLEL_SCALE viewport=', i, camera%GetParallelScale()
         if (abs(camera%GetParallelScale()-11._rp) > 1.e-8_rp) &
             error stop 'Unexpected parallel scale'
-        call camera%GetClippingRange(clipping_range)
-        print *, 'CLIP_RANGE_BEFORE viewport=', i, clipping_range
         call renderer(i)%ResetCameraClippingRange()
         call camera%GetClippingRange(clipping_range)
-        print *, 'CLIP_RANGE_AFTER viewport=', i, clipping_range
         if (clipping_range(1) <= 0._rp .or. clipping_range(2) <= clipping_range(1)) &
             error stop 'Invalid camera clipping range'
         call camera%Delete()
@@ -227,7 +223,7 @@ program example_clip_geometry
     call interactor%SetRenderWindow(window)
     call interactor%Initialize()
     call window%Render()
-    print *, 'CLIP_RENDER_RETURNED'
+
     call interactor%Start()
 
     ! Release references in reverse pipeline order.
@@ -253,7 +249,7 @@ program example_clip_geometry
     call temperature%Delete()
     call input_grid%Delete()
     call points%Delete()
-    print *, 'CLIP_GEOMETRY_EXAMPLE_COMPLETED'
+
 contains
 
     ! Convert structured indices to native zero-based VTK point IDs.

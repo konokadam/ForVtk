@@ -55,7 +55,12 @@ try {
     Write-Host "FORVTK_GNU_MODULE_BUILD_PASS SOURCES=$($objects.Count)"
 } finally { Pop-Location }
 } else {
-    & gfortran -O2 -J $out -c (Join-Path $root 'src\ForVtkPVDCollection_m.f90') -o (Join-Path $out 'pvd.o')
+    $precisionMod = Join-Path $root 'build_cb\Release\fortran\mod'
+    if (!(Test-Path (Join-Path $precisionMod 'vtk_precision_m.mod'))) {
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath -Target fortran
+        if ($LASTEXITCODE -ne 0) { throw 'Fortran dependency build failed' }
+    }
+    & gfortran -O2 -I $precisionMod -J $out -c (Join-Path $root 'src\ForVtkPVDCollection_m.f90') -o (Join-Path $out 'pvd.o')
     if ($LASTEXITCODE -ne 0) { throw 'PVD compile failed' }
     & ar rcs (Join-Path $out 'libforvtk_pvd_collection.a') (Join-Path $out 'pvd.o')
     if ($LASTEXITCODE -ne 0) { throw 'PVD archive failed' }

@@ -1,4 +1,5 @@
 module vtkPointData_m
+use vtk_precision_m, only: ip
 use iso_c_binding, only: c_signed_char
 use vtkObjectHandle_m, only: vtkObjectHandle
 use ForVtkObjectHandleABI_m, only: c_data_add
@@ -83,7 +84,7 @@ end subroutine
 function data_add(this,a) result(n)
 class(vtkPointData),intent(inout)::this
 type(vtkDoubleArray),intent(in)::a
-integer::n
+integer(ip)::n
 n=-1
 if(c_associated(this%GetInternalHandle()).and.c_associated(a%GetInternalHandle())) &
  n=c_data_add(this%GetInternalHandle(),a%GetInternalHandle())
@@ -91,7 +92,7 @@ end function
 function data_add_string(this, array) result(index)
     class(vtkPointData), intent(inout) :: this
     type(vtkStringArray), intent(in) :: array
-    integer :: index
+    integer(ip) :: index
     index = -1
     if (.not. c_associated(this%GetInternalHandle())) return
     if (.not. c_associated(array%GetInternalHandle())) return
@@ -108,7 +109,7 @@ if(c_associated(this%GetInternalHandle()))call a%AdoptInternalHandle(c_data_get_
 end subroutine
 subroutine data_get_indexed(this, index, array)
     class(vtkPointData), intent(in) :: this
-    integer, intent(in) :: index
+    integer(ip), intent(in) :: index
     type(vtkDataArray), intent(inout) :: array
 
     call array%Delete()
@@ -152,16 +153,16 @@ end subroutine
 
 function data_number_of_arrays(this) result(n)
  class(vtkPointData),intent(in) :: this
- integer :: n
+ integer(ip) :: n
  n=0
  if(c_associated(this%GetInternalHandle())) n=vtkDataSetAttributes_GetNumberOfArrays(this%GetInternalHandle())
 end function
 function data_array_name(this,index) result(name)
  class(vtkPointData),intent(in) :: this
- integer,intent(in) :: index
+ integer(ip),intent(in) :: index
  character(:),allocatable :: name
  integer(c_signed_char) :: bytes(1024)
- integer :: n,i
+ integer(ip) :: n,i
  name=''
  if(.not.c_associated(this%GetInternalHandle())) return
  if(index<0.or.index>=this%GetNumberOfArrays()) return

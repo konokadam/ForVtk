@@ -1,11 +1,12 @@
 ! ForVtk-specific helper, NOT a native VTK class/API.
 ! PVD collection metadata read/write (not dataset payload I/O).
 module ForVtkPVDCollection_m
+  use vtk_precision_m, only: rp
   implicit none
   private
   integer, parameter :: path_len=1024
   type, public :: ForVtkPVDEntry
-    real(8) :: timestep=0.0d0
+    real(rp) :: timestep = 0.0_rp
     integer :: part=0
     character(path_len) :: file=''
     character(128) :: group=''

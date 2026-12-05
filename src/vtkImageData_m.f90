@@ -1,4 +1,5 @@
 module vtkImageData_m
+use vtk_precision_m, only: rp, ip
 use vtk_structured_common_m
 use ForVtkObjectHandleABI_m, only: c_struct_new
 use iso_c_binding,only:c_int,c_ptr,c_double,c_associated
@@ -38,30 +39,38 @@ end interface
 contains
     subroutine get_origin(this, x)
         class(vtkImageData), intent(in) :: this
-        real(c_double), intent(out) :: x(3)
+        real(rp), intent(out) :: x(3)
+        real(c_double) :: native_x(3)
+
         if (.not. c_associated(this%GetInternalHandle())) error stop "Invalid ImageData"
-        call get_origin_c(this%GetInternalHandle(), x)
+        call get_origin_c(this%GetInternalHandle(), native_x)
+        x = real(native_x, rp)
     end subroutine
 
     subroutine get_spacing(this, x)
         class(vtkImageData), intent(in) :: this
-        real(c_double), intent(out) :: x(3)
+        real(rp), intent(out) :: x(3)
+        real(c_double) :: native_x(3)
+
         if (.not. c_associated(this%GetInternalHandle())) error stop "Invalid ImageData"
-        call get_spacing_c(this%GetInternalHandle(), x)
+        call get_spacing_c(this%GetInternalHandle(), native_x)
+        x = real(native_x, rp)
     end subroutine
 
     subroutine get_extent(this, x)
         class(vtkImageData), intent(in) :: this
-        integer(c_int), intent(out) :: x(6)
+        integer(ip), intent(out) :: x(6)
+        integer(c_int) :: native_x(6)
         if (.not. c_associated(this%GetInternalHandle())) error stop "Invalid ImageData"
-        call get_extent_c(this%GetInternalHandle(), x)
+        call get_extent_c(this%GetInternalHandle(), native_x)
+        x = int(native_x, ip)
     end subroutine
 
     subroutine set_extent(this, x)
         class(vtkImageData), intent(inout) :: this
-        integer(c_int), intent(in) :: x(6)
+        integer(ip), intent(in) :: x(6)
         if (.not. c_associated(this%GetInternalHandle())) error stop "Invalid ImageData"
-        call set_extent_c(this%GetInternalHandle(), x)
+        call set_extent_c(this%GetInternalHandle(), int(x, c_int))
     end subroutine
 
 

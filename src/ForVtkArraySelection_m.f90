@@ -1,7 +1,8 @@
 ! ForVtk-specific convenience helpers (not native VTK APIs).
 ! Shared scalar range and zero-based index checks for Fortran viewers.
 module ForVtk_array_selection_m
- use iso_fortran_env, only: real64, int64
+ use iso_fortran_env, only: int64
+ use vtk_precision_m, only: rp
  use vtkDataArray_m, only: vtkDataArray
  implicit none
  private
@@ -13,9 +14,9 @@ contains
  end function
  subroutine ForVtk_array_range(array,minimum,maximum)
   type(vtkDataArray),intent(in) :: array
-  real(real64),intent(out) :: minimum,maximum
+  real(rp),intent(out) :: minimum,maximum
   integer(int64) :: k,n
-  real(real64) :: value
+  real(rp) :: value
   n=array%GetNumberOfTuples()
   if(n<1_int64) error stop 'ForVtk_array_range: empty array'
   if(array%GetNumberOfComponents()/=1) error stop 'ForVtk_array_range: scalar array required'

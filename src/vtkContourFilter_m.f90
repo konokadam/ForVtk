@@ -1,5 +1,6 @@
 module vtkContourFilter_m
     use iso_c_binding, only: c_ptr, c_int, c_double, c_associated, c_char, c_null_char
+    use vtk_precision_m, only: rp, ip
     use vtkObjectHandle_m, only: vtkObjectHandle
     use vtkUnstructuredGrid_m, only: vtkUnstructuredGrid
     use vtkPolyData_m, only: vtkPolyData
@@ -79,34 +80,35 @@ contains
     end subroutine
     subroutine contour_value(this,i,v)
         class(vtkContourFilter), intent(inout) :: this
-        integer, intent(in) :: i
-        real(c_double), intent(in) :: v
-        if(c_associated(this%GetInternalHandle())) call value_c(this%GetInternalHandle(),int(i,c_int),v)
+        integer(ip), intent(in) :: i
+        real(rp), intent(in) :: v
+        if(c_associated(this%GetInternalHandle())) call value_c(this%GetInternalHandle(),int(i,c_int),real(v,c_double))
     end subroutine
     function contour_get_value(this,i) result(v)
         class(vtkContourFilter), intent(in) :: this
-        integer, intent(in) :: i
-        real(c_double) :: v
-        v=0.0_c_double
-        if(c_associated(this%GetInternalHandle())) v=get_value_c(this%GetInternalHandle(),int(i,c_int))
+        integer(ip), intent(in) :: i
+        real(rp) :: v
+        v=0.0_rp
+        if(c_associated(this%GetInternalHandle())) v=real(get_value_c(this%GetInternalHandle(),int(i,c_int)),rp)
     end function
     function contour_count(this) result(n)
         class(vtkContourFilter), intent(in) :: this
-        integer :: n
+        integer(ip) :: n
         n=0
-        if(c_associated(this%GetInternalHandle())) n=int(count_c(this%GetInternalHandle()))
+        if(c_associated(this%GetInternalHandle())) n=int(count_c(this%GetInternalHandle()), ip)
     end function
     subroutine contour_generate(this,n,lo,hi)
         class(vtkContourFilter), intent(inout) :: this
-        integer, intent(in) :: n
-        real(c_double), intent(in) :: lo,hi
-        if(c_associated(this%GetInternalHandle())) call generate_c(this%GetInternalHandle(),int(n,c_int),lo,hi)
+        integer(ip), intent(in) :: n
+        real(rp), intent(in) :: lo,hi
+        if(c_associated(this%GetInternalHandle())) &
+            call generate_c(this%GetInternalHandle(),int(n,c_int),real(lo,c_double),real(hi,c_double))
     end subroutine
     ! Native VTK method: vtkAlgorithm::SetInputArrayToProcess.
     ! The association argument uses vtkDataObject FIELD_ASSOCIATION_* values.
     subroutine contour_set_input_array_to_process(this, array_index, port, connection, association, name)
         class(vtkContourFilter), intent(inout) :: this
-        integer, intent(in) :: array_index, port, connection, association
+        integer(ip), intent(in) :: array_index, port, connection, association
         character(len=*), intent(in) :: name
 
         if (.not. c_associated(this%GetInternalHandle())) return

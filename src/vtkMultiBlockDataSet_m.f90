@@ -1,4 +1,5 @@
 module vtkMultiBlockDataSet_m
+use vtk_precision_m, only: ip, id
 use vtkObjectHandle_m, only: vtkObjectHandle
 use vtk_multiblock_abi_m
 use iso_c_binding, only: c_ptr,c_int,c_long_long,c_char,c_null_char,c_associated,c_null_ptr
@@ -41,28 +42,28 @@ call this%AdoptInternalHandle(c_mb_new())
 end subroutine
 subroutine mb_resize(this,n)
 class(vtkMultiBlockDataSet),intent(inout)::this
-integer(c_long_long),intent(in)::n
-if(c_associated(this%GetInternalHandle()).and.n>=0)call c_mb_resize(this%GetInternalHandle(),n)
+integer(id),intent(in)::n
+if(c_associated(this%GetInternalHandle()).and.n>=0)call c_mb_resize(this%GetInternalHandle(),int(n,c_long_long))
 end subroutine
 function mb_count(this) result(n)
 class(vtkMultiBlockDataSet),intent(in)::this
-integer(c_long_long)::n
+integer(id)::n
 n=-1
-if(c_associated(this%GetInternalHandle()))n=c_mb_count(this%GetInternalHandle())
+if(c_associated(this%GetInternalHandle()))n=int(c_mb_count(this%GetInternalHandle()),id)
 end function
 subroutine mb_set(this,i,block,ok)
 class(vtkMultiBlockDataSet),intent(inout)::this
-integer(c_long_long),intent(in)::i
+integer(id),intent(in)::i
 class(vtkObjectHandle),intent(in)::block
 logical,intent(out)::ok
 ok=.false.
 if(.not.c_associated(this%GetInternalHandle()))return
 if(.not.c_associated(block%GetInternalHandle()))return
-ok=c_mb_set(this%GetInternalHandle(),i,block%GetInternalHandle())==1
+ok=c_mb_set(this%GetInternalHandle(),int(i,c_long_long),block%GetInternalHandle())==1
 end subroutine
 subroutine mb_get(this, i, block)
     class(vtkMultiBlockDataSet), intent(in) :: this
-    integer(c_long_long), intent(in) :: i
+    integer(id), intent(in) :: i
     class(vtkObjectHandle), intent(inout) :: block
     type(c_ptr) :: incoming
     character(32) :: native_type
@@ -94,36 +95,36 @@ subroutine mb_get(this, i, block)
 
     incoming = c_null_ptr
     if (c_associated(this%GetInternalHandle()) .and. len_trim(native_type) > 0) then
-        incoming = c_mb_get_typed(this%GetInternalHandle(), i, trim(native_type)//c_null_char)
+        incoming = c_mb_get_typed(this%GetInternalHandle(), int(i,c_long_long), trim(native_type)//c_null_char)
     end if
 
     call block%AdoptInternalHandle(incoming)
 end subroutine
 function mb_type(this,i) result(k)
 class(vtkMultiBlockDataSet),intent(in)::this
-integer(c_long_long),intent(in)::i
-integer(c_int)::k
+integer(id),intent(in)::i
+integer(ip)::k
 k=0
-if(c_associated(this%GetInternalHandle()))k=c_mb_type(this%GetInternalHandle(),i)
+if(c_associated(this%GetInternalHandle()))k=int(c_mb_type(this%GetInternalHandle(),int(i,c_long_long)),ip)
 end function
 subroutine mb_name(this,i,name,ok)
 class(vtkMultiBlockDataSet),intent(inout)::this
-integer(c_long_long),intent(in)::i
+integer(id),intent(in)::i
 character(*),intent(in)::name
 logical,intent(out)::ok
 ok=.false.
-if(c_associated(this%GetInternalHandle()))ok=c_mb_name(this%GetInternalHandle(),i,trim(name)//c_null_char)==1
+if(c_associated(this%GetInternalHandle()))ok=c_mb_name(this%GetInternalHandle(),int(i,c_long_long),trim(name)//c_null_char)==1
 end subroutine
 subroutine mb_get_name(this,i,name,ok)
 class(vtkMultiBlockDataSet),intent(in)::this
-integer(c_long_long),intent(in)::i
+integer(id),intent(in)::i
 character(*),intent(out)::name
 logical,intent(out)::ok
 character(c_char)::buf(256)
-integer::j
+integer(ip)::j
 name='';ok=.false.
 if(.not.c_associated(this%GetInternalHandle()))return
-ok=c_mb_get_name(this%GetInternalHandle(),i,buf,256_c_int)==1
+ok=c_mb_get_name(this%GetInternalHandle(),int(i,c_long_long),buf,256_c_int)==1
 if(.not.ok)return
 do j=1,min(len(name),255)
  if(buf(j)==c_null_char)exit
@@ -132,40 +133,40 @@ enddo
 end subroutine
 subroutine mb_resize_default(this,n)
 class(vtkMultiBlockDataSet),intent(inout)::this
-integer,intent(in)::n
-call this%mb_resize(int(n,c_long_long))
+integer(ip),intent(in)::n
+call this%mb_resize(int(n,id))
 end subroutine
 subroutine mb_set_default(this,i,block,ok)
 class(vtkMultiBlockDataSet),intent(inout)::this
-integer,intent(in)::i
+integer(ip),intent(in)::i
 class(vtkObjectHandle),intent(in)::block
 logical,intent(out)::ok
-call this%mb_set(int(i,c_long_long),block,ok)
+call this%mb_set(int(i,id),block,ok)
 end subroutine
 subroutine mb_get_default(this,i,block)
 class(vtkMultiBlockDataSet),intent(in)::this
-integer,intent(in)::i
+integer(ip),intent(in)::i
 class(vtkObjectHandle),intent(inout)::block
-call this%mb_get(int(i,c_long_long),block)
+call this%mb_get(int(i,id),block)
 end subroutine
 function mb_type_default(this,i) result(k)
 class(vtkMultiBlockDataSet),intent(in)::this
-integer,intent(in)::i
-integer(c_int)::k
-k=this%mb_type(int(i,c_long_long))
+integer(ip),intent(in)::i
+integer(ip)::k
+k=this%mb_type(int(i,id))
 end function
 subroutine mb_name_default(this,i,name,ok)
 class(vtkMultiBlockDataSet),intent(inout)::this
-integer,intent(in)::i
+integer(ip),intent(in)::i
 character(*),intent(in)::name
 logical,intent(out)::ok
-call this%mb_name(int(i,c_long_long),name,ok)
+call this%mb_name(int(i,id),name,ok)
 end subroutine
 subroutine mb_get_name_default(this,i,name,ok)
 class(vtkMultiBlockDataSet),intent(in)::this
-integer,intent(in)::i
+integer(ip),intent(in)::i
 character(*),intent(out)::name
 logical,intent(out)::ok
-call this%mb_get_name(int(i,c_long_long),name,ok)
+call this%mb_get_name(int(i,id),name,ok)
 end subroutine
 end module vtkMultiBlockDataSet_m

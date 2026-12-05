@@ -106,13 +106,13 @@ program example_vtu_topology
     if (any(abs(coordinates(:, 2) - [1.0_rp, 0.0_rp, 0.0_rp]) > 1.0e-6_rp)) &
         error stop 'coordinates values'
 
-    print *, 'PASS VTU geometry extraction into real(rp) array'
+    print *, 'Verified: VTU geometry extraction into real(rp) array'
 
     call GetUnstructuredGridTopology(loadedGrid, offsets, connectivity, cellTypes)
     if (any(offsets /= [0_id, 3_id])) error stop 'offsets'
     if (any(connectivity /= [0_id, 1_id, 2_id])) error stop 'connectivity'
     if (any(cellTypes /= [VTK_TRIANGLE])) error stop 'cell type'
-    print *, 'PASS VTU topology extraction (triangle)'
+    print *, 'Verified: VTU topology extraction (triangle)'
 
 
     call loadedGrid%GetPointData(loadedPointData)
@@ -135,7 +135,7 @@ program example_vtu_topology
     if (abs(pressure(1) - 1500.0_rp) > 1.0e-6_rp) &
         error stop 'pressure value'
 
-    print *, 'PASS VTU PointData/CellData scalar extraction'
+    print *, 'Verified: VTU PointData/CellData scalar extraction'
 
     if (size(velocity, 1) /= 3 .or. size(velocity, 2) /= 3) &
         error stop 'velocity shape'
@@ -143,7 +143,7 @@ program example_vtu_topology
     if (any(abs(velocity(:, 3) - [7.0_rp, 8.0_rp, 9.0_rp]) > 1.0e-6_rp)) &
         error stop 'velocity values'
 
-    print *, 'PASS VTU vector extraction into real(rp) matrix'
+    print *, 'Verified: VTU vector extraction into real(rp) matrix'
     print *, 'VTU topology checks completed successfully.'
 
 end program example_vtu_topology

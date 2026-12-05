@@ -146,7 +146,7 @@ contains
         if (any(abs(values(:, 1) - [11._rp, 22._rp, 33._rp]) > tol)) &
             error stop 'Stress values mismatch'
 
-        print *, 'PASS ', label, ' PointData vector, CellData scalar/vector, counts'
+        print *, 'Verified: ', label, ' PointData vector, CellData scalar/vector, counts'
     end subroutine verify_fields
 
 end program example_structured_vectors_cells

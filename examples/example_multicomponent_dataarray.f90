@@ -1,28 +1,35 @@
 program example_multicomponent_dataarray
-use vtkDataArray_m,only:vtkDataArray
-use ForVtkVectorFixture_m,only:ForVtkMakeTestVelocityArray
-implicit none
-type(vtkDataArray)::v
-real(kind(1.0d0))::xyz(3), expected(3)
-integer::i,j
-call ForVtkMakeTestVelocityArray(v)
-if(v%GetNumberOfComponents()/=3)error stop 'FAIL components'
-if(v%GetNumberOfTuples()/=2)error stop 'FAIL tuples'
-print *, 'PASS vtkDataArray vector metadata components=3 tuples=2'
-do i=0,1
- call v%GetTuple3(i,xyz)
- if(i==0)then
-  expected=[1.0d0,2.0d0,3.0d0]
- else
-  expected=[-4.0d0,5.5d0,6.0d0]
- endif
- if(any(abs(xyz-expected)>1.0d-12))error stop 'FAIL GetTuple3'
- do j=0,2
-  if(abs(v%GetComponent(i,j)-expected(j+1))>1.0d-12)error stop 'FAIL GetComponent'
- enddo
-enddo
-print *, 'PASS vtkDataArray GetTuple3 vectors (2 tuples)'
-print *, 'PASS vtkDataArray default-integer GetComponent (6 values)'
-call v%Delete()
-print *, 'Multicomponent array checks completed successfully.'
-end program
+    use vtkDataArray_m, only: vtkDataArray
+    use ForVtkVectorFixture_m, only: ForVtkMakeTestVelocityArray
+    use vtk_precision_m, only: rp, ip
+    implicit none
+
+    type(vtkDataArray) :: velocity
+    real(rp) :: xyz(3), expected(3)
+    integer(ip) :: i, j
+
+    call ForVtkMakeTestVelocityArray(velocity)
+
+    ! Each tuple contains three vector components.
+    if (velocity%GetNumberOfComponents() /= 3_ip) error stop 'Unexpected component count'
+    if (velocity%GetNumberOfTuples() /= 2) error stop 'Unexpected tuple count'
+
+    ! VTK tuple and component indices start at zero.
+    do i = 0_ip, 1_ip
+        call velocity%GetTuple3(i, xyz)
+        if (i == 0_ip) then
+            expected = [1.0_rp, 2.0_rp, 3.0_rp]
+        else
+            expected = [-4.0_rp, 5.5_rp, 6.0_rp]
+        end if
+
+        if (any(abs(xyz - expected) > 1.0e-12_rp)) error stop 'Unexpected tuple values'
+        do j = 0_ip, 2_ip
+            if (abs(velocity%GetComponent(i, j) - expected(j + 1)) > 1.0e-12_rp) &
+                error stop 'Unexpected component value'
+        end do
+        print *, 'Velocity tuple ', i, ': ', xyz
+    end do
+
+    call velocity%Delete()
+end program example_multicomponent_dataarray
