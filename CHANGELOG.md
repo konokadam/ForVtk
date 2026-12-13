@@ -1,5 +1,15 @@
 # Changelog / Değişiklik günlüğü
 
+## v0.1.8-beta
+
+- Surface I/O, normal and edge filters, time-dependent sampling, integration, gradients, mesh deformation and custom labels. [Release notes](docs/RELEASE_NOTES_v0.1.8-beta.md)
+- Yüzey dosyaları, normal ve kenar filtreleri, zamana bağlı örnekleme, integral, gradyan, ağ deformasyonu ve özel etiketler. [Sürüm notları](docs/RELEASE_NOTES_v0.1.8-beta.md)
+
+## v0.1.7-beta
+
+- Central numeric kinds and PVD precision checks. [Release notes](docs/RELEASE_NOTES_v0.1.7-beta.md)
+- Merkezi sayısal türler ve PVD hassasiyet kontrolleri. [Sürüm notları](docs/RELEASE_NOTES_v0.1.7-beta.md)
+
 ## v0.1.6-beta
 
 ### English

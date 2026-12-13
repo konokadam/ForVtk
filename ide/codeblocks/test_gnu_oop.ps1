@@ -19,7 +19,10 @@ if (!$dumpbinPath) { throw 'dumpbin not found' }
 $lines = & $dumpbinPath /nologo /exports $dll
 if ($LASTEXITCODE -ne 0) { throw 'dumpbin failed' }
 $names = @($lines | ForEach-Object { if ($_ -match '^\s*\d+\s+[0-9A-Fa-f]+\s+[0-9A-Fa-f]+\s+(\S+)') { $Matches[1] } })
-if ($names.Count -ne 1000) { throw "Unexpected export count: $($names.Count)" }
+$required = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'required_exports.txt')
+if (!$required -or !$names) { throw 'Missing ABI inventory or DLL exports' }
+$missing = @($required | Where-Object { $names -cnotcontains $_ })
+if ($missing.Count) { throw "Missing DLL exports: $($missing -join ', ')" }
 Write-Host "FORVTK_GNU_PROBE_EXPORTS=$($names.Count)"
 $def = Join-Path $out 'forvtk.def'
 @('LIBRARY forvtk.dll','EXPORTS') + $names | Set-Content -Encoding ASCII $def

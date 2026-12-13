@@ -1,0 +1,44 @@
+solid offset_pyramid
+  facet normal 0 0 -1
+    outer loop
+      vertex 0 0 0
+      vertex 4 3 0
+      vertex 4 0 0
+    endloop
+  endfacet
+  facet normal 0 0 -1
+    outer loop
+      vertex 0 0 0
+      vertex 0 3 0
+      vertex 4 3 0
+    endloop
+  endfacet
+  facet normal 0 -0.894427191 0.4472135955
+    outer loop
+      vertex 0 0 0
+      vertex 4 0 0
+      vertex 1 1 2
+    endloop
+  endfacet
+  facet normal 0.554700196225 0 0.832050294338
+    outer loop
+      vertex 4 0 0
+      vertex 4 3 0
+      vertex 1 1 2
+    endloop
+  endfacet
+  facet normal 0 0.707106781187 0.707106781187
+    outer loop
+      vertex 4 3 0
+      vertex 0 3 0
+      vertex 1 1 2
+    endloop
+  endfacet
+  facet normal -0.894427191 0 0.4472135955
+    outer loop
+      vertex 0 3 0
+      vertex 0 0 0
+      vertex 1 1 2
+    endloop
+  endfacet
+endsolid offset_pyramid

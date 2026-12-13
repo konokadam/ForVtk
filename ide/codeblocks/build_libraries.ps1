@@ -25,7 +25,10 @@ if (!$dumpbinPath) { throw 'dumpbin not found' }
 $lines = & $dumpbinPath /nologo /exports $dll
 if ($LASTEXITCODE -ne 0) { throw 'dumpbin failed' }
 $names = @($lines | ForEach-Object { if ($_ -match '^\s*\d+\s+[0-9A-Fa-f]+\s+[0-9A-Fa-f]+\s+(\S+)') { $Matches[1] } })
-if ($names.Count -ne 1000) { throw "Unexpected export count: $($names.Count)" }
+$required = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'required_exports.txt')
+if (!$required -or !$names) { throw 'Missing ABI inventory or DLL exports' }
+$missing = @($required | Where-Object { $names -cnotcontains $_ })
+if ($missing.Count) { throw "Missing DLL exports: $($missing -join ', ')" }
 $def = Join-Path $out 'forvtk.def'
 @('LIBRARY forvtk.dll','EXPORTS') + $names | Set-Content -Encoding ASCII $def
 $import = Join-Path $out 'libforvtk.dll.a'
@@ -57,12 +60,14 @@ try {
 } else {
     $precisionMod = Join-Path $root 'build_cb\Release\fortran\mod'
     if (!(Test-Path (Join-Path $precisionMod 'vtk_precision_m.mod'))) {
-        & powershell -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath -Target fortran
+        & $PSCommandPath -Target fortran
         if ($LASTEXITCODE -ne 0) { throw 'Fortran dependency build failed' }
     }
     & gfortran -O2 -I $precisionMod -J $out -c (Join-Path $root 'src\ForVtkPVDCollection_m.f90') -o (Join-Path $out 'pvd.o')
     if ($LASTEXITCODE -ne 0) { throw 'PVD compile failed' }
-    & ar rcs (Join-Path $out 'libforvtk_pvd_collection.a') (Join-Path $out 'pvd.o')
+    & gfortran -O2 -I $precisionMod -I $out -J $out -c (Join-Path $root 'src\ForVtkPVDSeriesViewer_m.f90') -o (Join-Path $out 'viewer.o')
+    if ($LASTEXITCODE -ne 0) { throw 'PVD viewer compile failed' }
+    & ar rcs (Join-Path $out 'libforvtk_pvd_collection.a') (Join-Path $out 'pvd.o') (Join-Path $out 'viewer.o')
     if ($LASTEXITCODE -ne 0) { throw 'PVD archive failed' }
     Write-Host 'FORVTK_CB_PVD_PASS'
 }

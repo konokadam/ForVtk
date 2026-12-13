@@ -81,8 +81,16 @@
     <ClCompile Include="..\..\..\src\ForVtkPVDSeriesViewer_bridge.cpp" />
     <ClCompile Include="..\..\..\src\ForVtkObjectLifecycle_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkPolyDataMapper_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkPolyDataNormals_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkFeatureEdges_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkStringArray_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkProbeFilter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkIntegrateAttributes_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkDataSetSurfaceFilter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkTriangleFilter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkArrayCalculator_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkGradientFilter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkWarpVector_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkCellDataToPointData_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkProperty_bridge.cpp" />
   </ItemGroup>

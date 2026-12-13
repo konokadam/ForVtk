@@ -11,6 +11,12 @@ endif()
 if(NOT EXISTS "${_forvtk_prefix}/include/forvtk/vtkxmlunstructuredgridreader_m.mod")
   message(FATAL_ERROR "ForVtk SDK missing vtkXMLUnstructuredGridReader_m.mod")
 endif()
+foreach(_module vtk_precision_m forvtkpvdcollection_m)
+  if(NOT EXISTS "${_forvtk_prefix}/include/forvtk/${_module}.mod")
+    message(FATAL_ERROR "ForVtk SDK missing ${_module}.mod")
+  endif()
+endforeach()
+unset(_module)
 add_library(ForVtk::bridge SHARED IMPORTED)
 set_target_properties(ForVtk::bridge PROPERTIES
   IMPORTED_LOCATION "${_forvtk_prefix}/bin/forvtk.dll"

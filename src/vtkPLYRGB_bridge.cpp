@@ -32,7 +32,7 @@ __declspec(dllexport) int fv_jd_poly_get_rgb(void* poly,unsigned char* rgb,int n
  auto* a=vtkUnsignedCharArray::SafeDownCast(p->GetPointData()->GetArray("RGB"));
  if(!a)a=vtkUnsignedCharArray::SafeDownCast(p->GetPointData()->GetScalars());
  if(!a || a->GetNumberOfComponents()<3 || a->GetNumberOfTuples()!=n)return 0;
- for(int i=0;i<n;++i){ auto* t=a->GetPointer(3*i);std::memcpy(rgb+3*i,t,3); }
+ for(int i=0;i<n;++i){ auto* t=a->GetPointer(static_cast<vtkIdType>(i) * a->GetNumberOfComponents());std::memcpy(rgb+3*i,t,3); }
  return 1;
 }
 }

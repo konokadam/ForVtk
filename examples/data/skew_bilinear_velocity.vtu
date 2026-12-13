@@ -1,0 +1,43 @@
+<VTKFile type="UnstructuredGrid" version="0.1" byte_order="LittleEndian">
+  <UnstructuredGrid>
+    <Piece NumberOfPoints="12" NumberOfCells="2">
+      <PointData Vectors="Velocity">
+        <DataArray type="Float64" Name="Velocity" NumberOfComponents="3" format="ascii">
+-1 0 0
+-3 0 0
+-5 0 0
+2 0 0
+6 0 0
+10 0 0
+-1.5 0 0
+-3.5 0 0
+-5.5 0 0
+3 0 0
+7 0 0
+11 0 0
+</DataArray>
+      </PointData>
+      <Points>
+        <DataArray type="Float64" NumberOfComponents="3" format="ascii">
+1 -1 2
+3 -1 2
+5 -1 2
+1 2 2
+3 2 2
+5 2 2
+1.5 -1 6
+3.5 -1 6
+5.5 -1 6
+1.5 2 6
+3.5 2 6
+5.5 2 6
+</DataArray>
+      </Points>
+      <Cells>
+        <DataArray type="Int32" Name="connectivity" format="ascii">0 1 4 3 6 7 10 9 1 2 5 4 7 8 11 10</DataArray>
+        <DataArray type="Int32" Name="offsets" format="ascii">8 16</DataArray>
+        <DataArray type="UInt8" Name="types" format="ascii">12 12</DataArray>
+      </Cells>
+    </Piece>
+  </UnstructuredGrid>
+</VTKFile>

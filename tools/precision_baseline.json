@@ -1412,7 +1412,7 @@
   [
     "src/vtkCubeAxesActor_m.f90",
     "integer(c_int), value :: axis",
-    2
+    4
   ],
   [
     "src/vtkCubeAxesActor_m.f90",
@@ -1903,6 +1903,51 @@
     "src/vtkEnSightGoldReader_m.f90",
     "integer(c_int)::a,b",
     1
+  ],
+  [
+    "src/vtkFeatureEdges_m.f90",
+    "integer(c_int) :: enabled",
+    5
+  ],
+  [
+    "src/vtkFeatureEdges_m.f90",
+    "integer(c_int), value :: enabled",
+    5
+  ],
+  [
+    "src/vtkFeatureEdges_m.f90",
+    "real(c_double) :: angle",
+    1
+  ],
+  [
+    "src/vtkFeatureEdges_m.f90",
+    "real(c_double), value :: value",
+    1
+  ],
+  [
+    "src/vtkGradientFilter_m.f90",
+    "call set_compute_divergence_c(this%getinternalhandle(), merge(1_c_int, 0_c_int, enabled))",
+    1
+  ],
+  [
+    "src/vtkGradientFilter_m.f90",
+    "call set_compute_q_criterion_c(this%getinternalhandle(), merge(1_c_int, 0_c_int, enabled))",
+    1
+  ],
+  [
+    "src/vtkGradientFilter_m.f90",
+    "call set_compute_vorticity_c(this%getinternalhandle(), merge(1_c_int, 0_c_int, enabled))",
+    1
+  ],
+  [
+    "src/vtkGradientFilter_m.f90",
+    "integer(c_int), value :: association",
+    1
+  ],
+  [
+    "src/vtkGradientFilter_m.f90",
+    "integer(c_int), value :: enabled",
+    3
   ],
   [
     "src/vtkImageData_m.f90",
@@ -2530,6 +2575,26 @@
     1
   ],
   [
+    "src/vtkPolyDataNormals_m.f90",
+    "integer(c_int) :: enabled",
+    4
+  ],
+  [
+    "src/vtkPolyDataNormals_m.f90",
+    "integer(c_int), value :: enabled",
+    7
+  ],
+  [
+    "src/vtkPolyDataNormals_m.f90",
+    "real(c_double) :: angle",
+    1
+  ],
+  [
+    "src/vtkPolyDataNormals_m.f90",
+    "real(c_double), value :: value",
+    1
+  ],
+  [
     "src/vtkPolyData_m.f90",
     "i=c_poly_addcell(this%getinternalhandle(),1_c_int,int([a],c_long_long),1_c_int)",
     1
@@ -2782,6 +2847,21 @@
   [
     "src/vtkSTLWriter_m.f90",
     "if(c_associated(this%getinternalhandle()))call stl_writer_type(this%getinternalhandle(),1_c_int)",
+    1
+  ],
+  [
+    "src/vtkScalarBarActor_m.f90",
+    "integer(c_int) :: value",
+    2
+  ],
+  [
+    "src/vtkScalarBarActor_m.f90",
+    "integer(c_int), value :: count",
+    1
+  ],
+  [
+    "src/vtkScalarBarActor_m.f90",
+    "integer(c_int), value :: enabled",
     1
   ],
   [
@@ -3107,6 +3187,16 @@
   [
     "src/vtkUnstructuredGrid_m.f90",
     "integer(c_long_long), allocatable :: native_ids(:)",
+    1
+  ],
+  [
+    "src/vtkWarpVector_m.f90",
+    "integer(c_int), value :: idx, port, connection, association",
+    1
+  ],
+  [
+    "src/vtkWarpVector_m.f90",
+    "real(c_double), value :: scale",
     1
   ],
   [
@@ -4973,6 +5063,11 @@
     "tests/test_native_enum_values.f90",
     "integer(c_int), value :: index",
     4
+  ],
+  [
+    "tests/test_ply_colors.f90",
+    "integer(c_signed_char) :: rgb(3,4), actual(3,4)",
+    1
   ],
   [
     "tests/test_reflection_active.f90",

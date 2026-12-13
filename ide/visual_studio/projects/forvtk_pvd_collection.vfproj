@@ -19,6 +19,7 @@
   <Files>
     <Filter Name="Source Files">
       <File RelativePath="..\..\..\src\ForVtkPVDCollection_m.f90" />
+      <File RelativePath="..\..\..\src\ForVtkPVDSeriesViewer_m.f90" />
     </Filter>
   </Files>
   <Globals />

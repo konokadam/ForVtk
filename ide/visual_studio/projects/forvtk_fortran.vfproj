@@ -75,8 +75,16 @@
       <File RelativePath="..\..\..\src\vtkPointData_m.f90" />
       <File RelativePath="..\..\..\src\vtkPoints_m.f90" />
       <File RelativePath="..\..\..\src\vtkPolyData_m.f90" />
+      <File RelativePath="..\..\..\src\vtkPolyDataNormals_m.f90" />
+      <File RelativePath="..\..\..\src\vtkFeatureEdges_m.f90" />
       <File RelativePath="..\..\..\src\vtkPolyDataMapper_m.f90" />
       <File RelativePath="..\..\..\src\vtkProbeFilter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkIntegrateAttributes_m.f90" />
+      <File RelativePath="..\..\..\src\vtkDataSetSurfaceFilter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkTriangleFilter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkArrayCalculator_m.f90" />
+      <File RelativePath="..\..\..\src\vtkGradientFilter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkWarpVector_m.f90" />
       <File RelativePath="..\..\..\src\vtkProperty_m.f90" />
       <File RelativePath="..\..\..\src\vtkRectilinearGrid_m.f90" />
       <File RelativePath="..\..\..\src\vtkRenderer_m.f90" />

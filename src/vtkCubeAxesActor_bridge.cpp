@@ -1,6 +1,22 @@
 #include <vtkProperty.h>
 #include <vtkTextProperty.h>
 #include <vtkCubeAxesActor.h>
+#include <vtkStringArray.h>
+
+extern "C" __declspec(dllexport) void vtkCubeAxesActor_SetAxisLabels(void* p, int axis, void* labels) {
+    if (p && axis >= 0 && axis < 3) {
+        static_cast<vtkCubeAxesActor*>(p)->SetAxisLabels(axis, static_cast<vtkStringArray*>(labels));
+    }
+}
+
+extern "C" __declspec(dllexport) void* vtkCubeAxesActor_GetAxisLabels(void* p, int axis) {
+    if (!p || axis < 0 || axis >= 3) return nullptr;
+    auto* labels = static_cast<vtkCubeAxesActor*>(p)->GetAxisLabels(axis);
+    // Transfer one retained reference to the Fortran output wrapper.
+    if (labels) labels->Register(nullptr);
+    return labels;
+}
+
 extern "C" __declspec(dllexport) void* vtkCubeAxesActor_New() { return vtkCubeAxesActor::New(); }
 #include <vtkCamera.h>
 #include <algorithm>

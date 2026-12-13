@@ -4,9 +4,9 @@
 
 [English](../README.md) | Türkçe
 
-# ForVtk v0.1.7-beta
+# ForVtk v0.1.8-beta
 
-v0.1.7-beta yenilikleri: merkezi public sayısal türler, sadeleştirilmiş örnekler, PVD precision regresyon testi ve native IDE derleme doğrulaması. [Sürüm notları](RELEASE_NOTES_v0.1.7-beta.md).
+Yüzey işleme, alan analizi, zaman serileri ve özel etiketler eklendi. [Sürüm notları](RELEASE_NOTES_v0.1.8-beta.md) · [Doğrulama](VALIDATION.md)
 
 
 VTK 9.6 için nesne yönelimli Fortran binding. Native VTK isimleri önceliklidir; ForVtk önekli yardımcılar projeye özgüdür.
@@ -31,8 +31,8 @@ Nightly API referansı, doğrulanan VTK 9.6 sürümünden farklılık gösterebi
 - Geometri, topoloji, PointData ve CellData erişimi; seçili alanların Fortran dizilerine aktarılması ve bağımsız veri setlerinin oluşturulması.
 - Mesh, kontur, scalar bar, lookup table, etkileşimli görüntüleme ve PVD zaman serisi örnekleri.
 - Düz ve gradyan arka plan, threshold, yansıma ve 2B/3B eksenler. Bkz. [arka plan](BACKGROUND.md), [threshold](THRESHOLD.md), [yansıma](REFLECTION.md) ve [eksenler](AXIS.md).
-- Windows Release x64 doğrulaması: ifx ile 82 CTest başarılı; GNU 113 kaynak, genel OOP ve kamera/callback testleri başarılı; üç derleme yolunda 1000 DLL export adı eşleşti.
-- 36 ana örnek hedefi ve bir bağımsız SDK örneği.
+- STL ve PLY okuma/yazma, OBJ okuma ve VTP dönüşümü, yüzey normalleri ve kenar sınıflandırması.
+- Windows x64 Release ortamında 132 ana test ve SOURCE ve SDK için dokuzar tüketici testi geçti.
 
 v0.1.6-beta yenilikleri: dairesel ve eliptik sektörleri kapsayan [polar eksenler](POLAR_AXIS.md) ve [geometrik/skaler kesme](CLIP.md), [kesit alma (Slice)](SLICE.md) ve [kamera yönleri ve klavye callback altyapısı](CAMERA.md). Güncel doğrulama için [doğrulama](VALIDATION.md).
 
@@ -62,7 +62,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\ide\codeblocks\open_codebl
 
 ## Kurulum ve derleme (CMake)
 
-Windows x64, Visual Studio 2022 C++ araçları, Intel ifx 2025.2.x, CMake 3.24+ ve uyumlu MSVC ile derlenmiş VTK 9.6 gerekir. Intel/Visual Studio ortamını başlatın; yolları kurulumunuza göre değiştirin. Komutları kaynak kökünde çalıştırın. VTK ve derleyici çalışma zamanı DLL dosyaları ayrıca edinilmelidir.
+Testleri çalıştırmak için Python 3 kullanın. GNU Fortran modüllerini ifx modüllerinden ayrı tutun. Windows x64, Visual Studio 2022 C++ araçları, Intel ifx 2025.2.x, CMake 3.24+ ve uyumlu MSVC ile derlenmiş VTK 9.6 gerekir. Intel/Visual Studio ortamını başlatın; yolları kurulumunuza göre değiştirin. Komutları kaynak kökünde çalıştırın. VTK ve derleyici çalışma zamanı DLL dosyaları ayrıca edinilmelidir.
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DVTK_DIR="C:/Program Files (x86)/VTK/lib/cmake/vtk-9.6" -T "fortran=ifx" -DFORVTK_ENABLE_RELEASE_INSTALL=ON

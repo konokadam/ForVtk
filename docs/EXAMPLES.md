@@ -1,11 +1,22 @@
 # Examples / Örnekler
 
-32 main CMake targets (29 in v0.1.5-beta) and one independent SDK consumer. / 32 ana CMake hedefi (v0.1.5-beta sürümünde 29) ve bir bağımsız SDK örneği. Run from the source root. / Kaynak kökünden çalıştırın.
+Run from the source root. / Kaynak kökünden çalıştırın.
 
 [Six XML tutorials / Altı XML öğreticisi](../examples/tutorials/README.md)
 
 | Target | Source |
 |---|---|
+| `example_warp_vector` | [`example_warp_vector.f90`](../examples/example_warp_vector.f90) |
+| `example_vtu_to_stl` | [`example_vtu_to_stl.f90`](../examples/example_vtu_to_stl.f90) |
+| `example_velocity_gradient` | [`example_velocity_gradient.f90`](../examples/example_velocity_gradient.f90) |
+| `example_temperature_gradient` | [`example_temperature_gradient.f90`](../examples/example_temperature_gradient.f90) |
+| `example_surface_flux` | [`example_surface_flux.f90`](../examples/example_surface_flux.f90) |
+| `example_stl_roundtrip` | [`example_stl_roundtrip.f90`](../examples/example_stl_roundtrip.f90) |
+| `example_probe_profile` | [`example_probe_profile.f90`](../examples/example_probe_profile.f90) |
+| `example_probe_history` | [`example_probe_history.f90`](../examples/example_probe_history.f90) |
+| `example_obj_to_vtp` | [`example_obj_to_vtp.f90`](../examples/example_obj_to_vtp.f90) |
+| `example_isovolume_comparison` | [`example_isovolume_comparison.f90`](../examples/example_isovolume_comparison.f90) |
+| `example_calculator_speed` | [`example_calculator_speed.f90`](../examples/example_calculator_speed.f90) |
 | `example_background` | [source](../examples/example_background.f90) |
 | `example_reflection` | [source](../examples/example_reflection.f90) |
 | `example_threshold` | [source](../examples/example_threshold.f90) |

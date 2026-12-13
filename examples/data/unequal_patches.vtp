@@ -1,0 +1,17 @@
+<VTKFile type="PolyData" version="0.1" byte_order="LittleEndian">
+  <PolyData>
+    <Piece NumberOfPoints="6" NumberOfPolys="2" NumberOfVerts="0" NumberOfLines="0" NumberOfStrips="0">
+      <CellData>
+        <DataArray type="Float64" Name="Pressure" format="ascii">2 6</DataArray>
+        <DataArray type="Float64" Name="Velocity" NumberOfComponents="3" format="ascii">4 -1 2  0 3 2</DataArray>
+      </CellData>
+      <Points><DataArray type="Float64" NumberOfComponents="3" format="ascii">
+        0 0 0  0.5 0 0  2 0 0  0 1 0  0.5 1 0  2 1 0
+      </DataArray></Points>
+      <Polys>
+        <DataArray type="Int32" Name="connectivity" format="ascii">0 1 4 3  1 2 5 4</DataArray>
+        <DataArray type="Int32" Name="offsets" format="ascii">4 8</DataArray>
+      </Polys>
+    </Piece>
+  </PolyData>
+</VTKFile>

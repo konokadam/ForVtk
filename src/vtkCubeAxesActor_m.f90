@@ -2,6 +2,8 @@ module vtkCubeAxesActor_m
     use iso_c_binding, only: c_ptr, c_associated, c_double, c_char, c_null_char, c_int
     use vtkActor_m, only: vtkActor
     use vtk_precision_m, only: rp, ip
+    use iso_c_binding, only: c_null_ptr
+    use vtkStringArray_m, only: vtkStringArray
     use vtkCamera_m, only: vtkCamera
     use vtkTextProperty_m, only: vtkTextProperty
     use vtkProperty_m, only: vtkProperty
@@ -27,6 +29,8 @@ module vtkCubeAxesActor_m
         procedure :: GetLabelOffset => visual_getlabeloffset
         procedure :: SetScreenSize => visual_setscreensize
         procedure :: New => make
+        procedure :: SetAxisLabels => set_axis_labels
+        procedure :: GetAxisLabels => get_axis_labels
         procedure :: SetCamera => set_camera
         procedure :: GetCamera => get_camera
         procedure :: SetBounds => set_bounds
@@ -182,6 +186,18 @@ module vtkCubeAxesActor_m
     end type
 
     interface
+        subroutine set_axis_labels_c(p, axis, labels) bind(C, name="vtkCubeAxesActor_SetAxisLabels")
+            import :: c_ptr, c_int
+            type(c_ptr), value :: p, labels
+            integer(c_int), value :: axis
+        end subroutine
+
+        function get_axis_labels_c(p, axis) bind(C, name="vtkCubeAxesActor_GetAxisLabels") result(labels)
+            import :: c_ptr, c_int
+            type(c_ptr), value :: p
+            integer(c_int), value :: axis
+            type(c_ptr) :: labels
+        end function
         function new_c() bind(c, name="vtkCubeAxesActor_New") result(p)
             import c_ptr
             type(c_ptr) :: p
@@ -720,6 +736,31 @@ module vtkCubeAxesActor_m
         end function
     end interface
 contains
+    ! X=0, Y=1, Z=2. Omitted labels or a null handle restore automatic labeling.
+    ! A null actor or out-of-range axis leaves the actor unchanged.
+    subroutine set_axis_labels(this, axis, labels)
+        class(vtkCubeAxesActor), intent(inout) :: this
+        integer(ip), intent(in) :: axis
+        type(vtkStringArray), optional, intent(in) :: labels
+        type(c_ptr) :: handle
+
+        handle = c_null_ptr
+        if (present(labels)) handle = labels%GetInternalHandle()
+        call set_axis_labels_c(this%GetInternalHandle(), int(axis,c_int), handle)
+    end subroutine
+
+    ! Adopt the retained result, replacing any previous reference. Delete or
+    ! finalization releases it. Automatic labels or invalid input yield null.
+    subroutine get_axis_labels(this, axis, labels_out)
+        class(vtkCubeAxesActor), intent(in) :: this
+        integer(ip), intent(in) :: axis
+        type(vtkStringArray), intent(inout) :: labels_out
+        type(c_ptr) :: retained
+
+        retained = get_axis_labels_c(this%GetInternalHandle(), int(axis,c_int))
+        call labels_out%AdoptInternalHandle(retained)
+    end subroutine
+
     subroutine make(this)
         class(vtkCubeAxesActor), intent(inout) :: this
         call this%AdoptInternalHandle(new_c())

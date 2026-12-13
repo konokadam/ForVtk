@@ -4,9 +4,9 @@
 
 English | [Türkçe](docs/README_TR.md)
 
-# ForVtk v0.1.7-beta
+# ForVtk v0.1.8-beta
 
-New in v0.1.7-beta: centralized public numeric kinds, cleaner examples, PVD precision regression and native IDE rebuild validation. See [precision and release notes](docs/RELEASE_NOTES_v0.1.7-beta.md).
+Surface processing, field analysis, time series and custom labels. [Release notes](docs/RELEASE_NOTES_v0.1.8-beta.md) · [Validation](docs/VALIDATION.md)
 
 
 Fortran object-oriented bindings for VTK 9.6. Native VTK class and method names are preferred; ForVtk-prefixed helpers are project-specific. [Türkçe](docs/README_TR.md).
@@ -31,8 +31,8 @@ The nightly API reference may differ from the validated VTK 9.6 release.
 - Geometry, topology, PointData and CellData access; extraction of selected fields into Fortran arrays and independent dataset reconstruction.
 - Mesh, contour, scalar bar, lookup table, interactive visualization and PVD time-series examples.
 - Solid and gradient backgrounds, threshold filtering, reflection, and 2D/3D axes. See [background](docs/BACKGROUND.md), [threshold](docs/THRESHOLD.md), [reflection](docs/REFLECTION.md) and [axes](docs/AXIS.md).
-- Windows Release x64 validation: 82 CTest cases passed with ifx; GNU 113 sources, general OOP and camera/callback tests passed; 1000 matching DLL export names across three build routes.
-- 36 main example targets and one independent SDK consumer.
+- STL and PLY I/O, OBJ input and VTP conversion, surface normals and edge classification.
+- Windows x64 Release passed 132 standalone tests and nine consumer tests each for SOURCE and SDK.
 
 New in v0.1.6-beta: [polar axes](docs/POLAR_AXIS.md), including circular and elliptical sectors, and [geometric and scalar clipping](docs/CLIP.md), [Slice](docs/SLICE.md), and [camera directions and keyboard callbacks](docs/CAMERA.md). See [validation](docs/VALIDATION.md) for validation results.
 
@@ -62,7 +62,7 @@ Build the three libraries in order, then the tutorials. See the [Code::Blocks bu
 
 ## Requirements and build (CMake)
 
-Windows x64, Visual Studio 2022 with C++ tools, Intel ifx 2025.2.x, CMake 3.24+, and compatible MSVC-built VTK 9.6 with the components requested in CMakeLists.txt. Use an initialized Intel/Visual Studio environment and adjust paths. Run from the source root. VTK and compiler runtime DLLs must be obtained separately.
+Use Python 3 for the test suite. Keep GNU Fortran modules separate from ifx modules. Windows x64, Visual Studio 2022 with C++ tools, Intel ifx 2025.2.x, CMake 3.24+, and compatible MSVC-built VTK 9.6 with the components requested in CMakeLists.txt. Use an initialized Intel/Visual Studio environment and adjust paths. Run from the source root. VTK and compiler runtime DLLs must be obtained separately.
 
 ```powershell
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DVTK_DIR="C:/Program Files (x86)/VTK/lib/cmake/vtk-9.6" -T "fortran=ifx" -DFORVTK_ENABLE_RELEASE_INSTALL=ON
