@@ -28,3 +28,4 @@
 /consumer-build/
 __pycache__/
 *.pyc
+/docs/development/

@@ -75,4 +75,4 @@ TR: Slice hacmi kesip bir bölümünü tutan Clip işleminden farklı olarak kes
 
 CMake/IFX Release x64: 78/78 CTest PASS (10.20 s), including test_cutter_basic, test_cutter_options and test_cutter_geometry. Visual input: 2304 hexahedra; single X section 96 cells/117 points; multi-X 288/351, Y 192/225, Z 288/325. All directional data checks and render completion passed. Single X and multi-X screenshots reviewed; Y and Z visuals accepted by the user. Both viewports report parallel scale 11 and final clipping range [17.1780257851377, 44.3000975827334]. Exact DLL export name parity: 980/980 against native VS and Code::Blocks. Code::Blocks MSVC bridge: zero warnings/errors; GNU 113 sources and general OOP/offscreen four-mode probe PASS. The GNU probe is not Cutter-specific; full native VS solution rebuild summary was not supplied. Export name parity is not full ABI validation.
 
-See [validation](VALIDATION.md) and [test evidence](development/TEST_EVIDENCE.md).
+See [validation](VALIDATION.md).
