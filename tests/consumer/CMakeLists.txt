@@ -19,7 +19,7 @@ foreach(name IN ITEMS bridge fortran pvd)
     message(FATAL_ERROR "Missing ForVtk::${name}")
   endif()
 endforeach()
-foreach(name IN ITEMS actor_mapper pvd_precision scalar_bar_custom_labels)
+foreach(name IN ITEMS actor_mapper point_size mapper_visibility property_lighting pvd_precision scalar_bar_custom_labels)
   add_executable(${name} "${CORE}/tests/test_${name}.f90")
   target_link_libraries(${name} PRIVATE ForVtk::pvd)
   add_test(NAME ${name} COMMAND ${name})
@@ -57,6 +57,50 @@ add_test(NAME feature_edges COMMAND feature_edges
 set_property(TEST feature_edges PROPERTY ENVIRONMENT_MODIFICATION
   "PATH=path_list_prepend:${VTK_BIN}"
   "PATH=path_list_prepend:$<TARGET_FILE_DIR:ForVtk::bridge>")
+add_executable(clean_polydata "${CORE}/tests/test_clean_polydata.f90")
+target_link_libraries(clean_polydata PRIVATE ForVtk::fortran)
+add_test(NAME clean_polydata COMMAND clean_polydata "${CORE}/tests/data/clean_patch.vtp")
+set_property(TEST clean_polydata PROPERTY ENVIRONMENT_MODIFICATION
+  "PATH=path_list_prepend:${VTK_BIN}"
+  "PATH=path_list_prepend:$<TARGET_FILE_DIR:ForVtk::bridge>")
+
+add_executable(connectivity "${CORE}/tests/test_connectivity.f90")
+target_link_libraries(connectivity PRIVATE ForVtk::fortran)
+add_test(NAME connectivity COMMAND connectivity "${CORE}/tests/data/islands.vtp")
+set_property(TEST connectivity PROPERTY ENVIRONMENT_MODIFICATION
+  "PATH=path_list_prepend:${VTK_BIN}"
+  "PATH=path_list_prepend:$<TARGET_FILE_DIR:ForVtk::bridge>")
+
+add_executable(mass_properties "${CORE}/tests/test_mass_properties.f90")
+target_link_libraries(mass_properties PRIVATE ForVtk::fortran)
+add_test(NAME mass_properties COMMAND mass_properties "${CORE}/tests/data/closed_box.vtp")
+set_property(TEST mass_properties PROPERTY ENVIRONMENT_MODIFICATION
+  "PATH=path_list_prepend:${VTK_BIN}"
+  "PATH=path_list_prepend:$<TARGET_FILE_DIR:ForVtk::bridge>")
+
+add_executable(mesh_quality "${CORE}/tests/test_mesh_quality.f90")
+target_link_libraries(mesh_quality PRIVATE ForVtk::fortran)
+add_test(NAME mesh_quality COMMAND mesh_quality "${CORE}/tests/data/quality_cells.vtu")
+set_property(TEST mesh_quality PROPERTY ENVIRONMENT_MODIFICATION
+  "PATH=path_list_prepend:${VTK_BIN}"
+  "PATH=path_list_prepend:$<TARGET_FILE_DIR:ForVtk::bridge>")
+
+add_executable(mesh_quality_mixed "${CORE}/tests/test_mesh_quality_mixed.f90")
+target_link_libraries(mesh_quality_mixed PRIVATE ForVtk::fortran)
+add_test(NAME mesh_quality_mixed COMMAND mesh_quality_mixed "${CORE}/tests/data/quality_mixed.vtu")
+set_property(TEST mesh_quality_mixed PROPERTY ENVIRONMENT_MODIFICATION
+  "PATH=path_list_prepend:${VTK_BIN}"
+  "PATH=path_list_prepend:$<TARGET_FILE_DIR:ForVtk::bridge>")
+
+add_executable(inverted_cells "${CORE}/examples/example_inverted_cells.f90")
+target_link_libraries(inverted_cells PRIVATE ForVtk::fortran)
+add_test(NAME inverted_cells COMMAND inverted_cells
+  "${CORE}/tests/data/quality_signed.vtu"
+  "${CMAKE_CURRENT_BINARY_DIR}/inverted_cells.vtu" --check)
+set_property(TEST inverted_cells PROPERTY ENVIRONMENT_MODIFICATION
+  "PATH=path_list_prepend:${VTK_BIN}"
+  "PATH=path_list_prepend:$<TARGET_FILE_DIR:ForVtk::bridge>")
+
 add_executable(surface_normals "${CORE}/tests/test_surface_normals.f90")
 target_link_libraries(surface_normals PRIVATE ForVtk::fortran)
 add_test(NAME surface_normals COMMAND surface_normals "${CORE}/tests/data/tilted_patch.vtp")
@@ -70,3 +114,45 @@ add_test(NAME feature_angle COMMAND feature_angle "${CORE}/tests/data/folded_pat
 set_property(TEST feature_angle PROPERTY ENVIRONMENT_MODIFICATION
   "PATH=path_list_prepend:${VTK_BIN}"
   "PATH=path_list_prepend:$<TARGET_FILE_DIR:ForVtk::bridge>")
+
+# Optional native checks require the VTK development files only for this test.
+if(FORVTK_DISPLAY_CHECKS)
+  find_package(VTK REQUIRED COMPONENTS CommonCore CommonDataModel RenderingCore RenderingOpenGL2)
+  add_executable(display_contract "${CORE}/tests/test_display_contract.cpp")
+  target_compile_features(display_contract PRIVATE cxx_std_17)
+  target_link_libraries(display_contract PRIVATE ForVtk::bridge ${VTK_LIBRARIES})
+  vtk_module_autoinit(TARGETS display_contract MODULES ${VTK_LIBRARIES})
+  add_test(NAME display_contract COMMAND display_contract)
+  set_property(TEST display_contract PROPERTY ENVIRONMENT_MODIFICATION
+    "PATH=path_list_prepend:${VTK_BIN}"
+    "PATH=path_list_prepend:$<TARGET_FILE_DIR:ForVtk::bridge>")
+endif()
+
+add_executable(test_stream_tracer "${CORE}/tests/test_stream_tracer.f90")
+target_link_libraries(test_stream_tracer PRIVATE ForVtk::fortran)
+foreach(mode IN ITEMS forward backward multi rot_forward rot_backward)
+  set(field uniform)
+  if(mode MATCHES "^rot_")
+    set(field rotation)
+  endif()
+  add_test(NAME stream_${mode} COMMAND test_stream_tracer
+    "${CORE}/tests/data/stream_${field}.vtu" "${mode}")
+  set_property(TEST stream_${mode} PROPERTY ENVIRONMENT_MODIFICATION
+    "PATH=path_list_prepend:${VTK_BIN}"
+    "PATH=path_list_prepend:$<TARGET_FILE_DIR:ForVtk::bridge>")
+endforeach()
+
+if(FORVTK_DISPLAY_CHECKS)
+  add_library(pick_pixels SHARED "${CORE}/tests/test_pick_pixels.cpp")
+  target_compile_features(pick_pixels PRIVATE cxx_std_17)
+  target_link_libraries(pick_pixels PRIVATE VTK::CommonCore VTK::CommonDataModel VTK::RenderingCore)
+  add_executable(test_pick "${CORE}/tests/test_pick_clicks_m.f90" "${CORE}/tests/test_pick.f90")
+  target_link_libraries(test_pick PRIVATE ForVtk::fortran pick_pixels)
+  foreach(pick_mode IN ITEMS point cell clicks fields overlay)
+    add_test(NAME pick_${pick_mode} COMMAND test_pick ${pick_mode})
+    set_property(TEST pick_${pick_mode} PROPERTY ENVIRONMENT_MODIFICATION
+      "PATH=path_list_prepend:${VTK_BIN}"
+      "PATH=path_list_prepend:$<TARGET_FILE_DIR:pick_pixels>"
+      "PATH=path_list_prepend:$<TARGET_FILE_DIR:ForVtk::bridge>")
+  endforeach()
+endif()

@@ -72,6 +72,15 @@
     <ClCompile Include="..\..\..\src\ForVtkObjectLifecycle_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkPolyDataMapper_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkPolyDataNormals_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkCleanPolyData_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkConnectivityFilter_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkMassProperties_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkMeshQuality_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkStreamTracer_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkPointPicker_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkCellPicker_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\vtkTextActor_bridge.cpp" />
+    <ClCompile Include="..\..\..\src\ForVtkMouseInteractor_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkFeatureEdges_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkStringArray_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkProbeFilter_bridge.cpp" />

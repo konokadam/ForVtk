@@ -1,11 +1,11 @@
 cmake_minimum_required(VERSION 3.24)
 cmake_policy(SET CMP0131 NEW)
-project(forvtk VERSION 0.1.8 LANGUAGES CXX Fortran)
-set(FORVTK_RELEASE_VERSION "0.1.8-beta")
+project(forvtk VERSION 0.1.9 LANGUAGES CXX Fortran)
+set(FORVTK_RELEASE_VERSION "0.1.9-beta")
 find_package(VTK 9.0 REQUIRED COMPONENTS
   CommonCore CommonDataModel CommonExecutionModel IOXML IOParallelXML
-  IOLegacy IOGeometry RenderingCore RenderingOpenGL2 RenderingUI
-  InteractionStyle FiltersCore FiltersGeometry FiltersParallel FiltersGeneral IOExodus IOPLY IOExport IOEnSight RenderingAnnotation)
+  IOLegacy IOGeometry RenderingCore RenderingFreeType RenderingOpenGL2 RenderingUI
+  InteractionStyle FiltersCore FiltersFlowPaths FiltersVerdict FiltersGeometry FiltersParallel FiltersGeneral IOExodus IOPLY IOExport IOEnSight RenderingAnnotation)
 add_library(forvtk SHARED
   src/ForVtk_exodus_link_anchor.cpp
   src/vtkPoints_bridge.cpp
@@ -49,6 +49,10 @@ add_library(forvtk SHARED
   src/vtkRenderer_bridge.cpp
   src/vtkRenderWindow_bridge.cpp
   src/vtkRenderWindowInteractor_bridge.cpp
+  src/vtkCellPicker_bridge.cpp
+  src/vtkPointPicker_bridge.cpp
+  src/vtkTextActor_bridge.cpp
+  src/ForVtkMouseInteractor_bridge.cpp
   src/vtkScalarBarActor_bridge.cpp
   src/vtkLookupTable_bridge.cpp
   src/vtkDataSet_bridge.cpp
@@ -84,9 +88,14 @@ add_library(forvtk SHARED
   src/vtkDataSetSurfaceFilter_bridge.cpp
   src/vtkTriangleFilter_bridge.cpp
   src/vtkPolyDataNormals_bridge.cpp
+  src/vtkCleanPolyData_bridge.cpp
+  src/vtkConnectivityFilter_bridge.cpp
+  src/vtkMassProperties_bridge.cpp
+  src/vtkMeshQuality_bridge.cpp
   src/vtkFeatureEdges_bridge.cpp
   src/vtkArrayCalculator_bridge.cpp
   src/vtkGradientFilter_bridge.cpp
+  src/vtkStreamTracer_bridge.cpp
   src/vtkWarpVector_bridge.cpp
   src/vtkCellDataToPointData_bridge.cpp
   src/vtkProperty_bridge.cpp
@@ -131,9 +140,14 @@ add_library(forvtk_fortran STATIC
   src/vtkDataSetSurfaceFilter_m.f90
   src/vtkTriangleFilter_m.f90
   src/vtkPolyDataNormals_m.f90
+  src/vtkCleanPolyData_m.f90
+  src/vtkConnectivityFilter_m.f90
+  src/vtkMassProperties_m.f90
+  src/vtkMeshQuality_m.f90
   src/vtkFeatureEdges_m.f90
   src/vtkArrayCalculator_m.f90
   src/vtkGradientFilter_m.f90
+  src/vtkStreamTracer_m.f90
   src/vtkWarpVector_m.f90
   src/vtk_parallel_writer_abi_m.f90
   src/vtkXMLPUnstructuredGridWriter_m.f90
@@ -203,6 +217,10 @@ add_library(forvtk_fortran STATIC
   src/vtkRenderer_m.f90
   src/vtkRenderWindow_m.f90
   src/vtkRenderWindowInteractor_m.f90
+  src/vtkCellPicker_m.f90
+  src/vtkPointPicker_m.f90
+  src/vtkTextActor_m.f90
+  src/ForVtkMouseInteractor_m.f90
   src/ForVtkDisplayHotkeys_m.f90
   src/ForVtkLifecycleDiagnostics_m.f90
   src/ForVtkDemoScalars_m.f90
@@ -465,6 +483,30 @@ if(FORVTK_BUILD_XML_REGRESSION)
   set_target_properties(test_normals_traversal PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
   add_test(NAME test_normals_traversal COMMAND test_normals_traversal
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/branched_patch.vtp")
+  add_library(pick_pixels SHARED "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_pick_pixels.cpp")
+  target_compile_features(pick_pixels PRIVATE cxx_std_17)
+  target_link_libraries(pick_pixels PRIVATE VTK::CommonCore VTK::CommonDataModel VTK::RenderingCore)
+  add_executable(test_pick "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_pick_clicks_m.f90" "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_pick.f90")
+  target_link_libraries(test_pick PRIVATE ForVtk::fortran pick_pixels)
+  foreach(pick_mode IN ITEMS point cell clicks fields overlay)
+    add_test(NAME pick_${pick_mode} COMMAND test_pick ${pick_mode})
+    set_property(TEST pick_${pick_mode} PROPERTY ENVIRONMENT_MODIFICATION
+      "PATH=path_list_prepend:$<TARGET_FILE_DIR:pick_pixels>"
+      "PATH=path_list_prepend:$<TARGET_FILE_DIR:ForVtk::bridge>")
+  endforeach()
+
+  add_executable(test_stream_tracer "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_stream_tracer.f90")
+  target_link_libraries(test_stream_tracer PRIVATE ForVtk::fortran)
+  foreach(mode IN ITEMS forward backward multi rot_forward rot_backward)
+    set(field uniform)
+    if(mode MATCHES "^rot_")
+      set(field rotation)
+    endif()
+    add_test(NAME stream_${mode} COMMAND test_stream_tracer
+      "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/stream_${field}.vtu" "${mode}")
+    set_property(TEST stream_${mode} PROPERTY ENVIRONMENT_MODIFICATION
+      "PATH=path_list_prepend:$<TARGET_FILE_DIR:ForVtk::bridge>")
+  endforeach()
   add_executable(test_feature_edges tests/test_feature_edges.f90)
   target_link_libraries(test_feature_edges PRIVATE ForVtk::fortran)
   set_target_properties(test_feature_edges PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
@@ -472,11 +514,55 @@ if(FORVTK_BUILD_XML_REGRESSION)
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/folded_patch.vtp"
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/inward_tetra.vtp"
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/branched_patch.vtp")
+  add_executable(test_clean_polydata tests/test_clean_polydata.f90)
+  target_link_libraries(test_clean_polydata PRIVATE ForVtk::fortran)
+  set_target_properties(test_clean_polydata PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
+  add_test(NAME test_clean_polydata COMMAND test_clean_polydata
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/clean_patch.vtp")
+
+  add_executable(test_connectivity tests/test_connectivity.f90)
+  target_link_libraries(test_connectivity PRIVATE ForVtk::fortran)
+  set_target_properties(test_connectivity PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
+  add_test(NAME test_connectivity COMMAND test_connectivity
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/islands.vtp")
+
+  add_executable(test_mass_properties tests/test_mass_properties.f90)
+  target_link_libraries(test_mass_properties PRIVATE ForVtk::fortran)
+  set_target_properties(test_mass_properties PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
+  add_test(NAME test_mass_properties COMMAND test_mass_properties
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/closed_box.vtp")
+
+  add_executable(test_mesh_quality tests/test_mesh_quality.f90)
+  target_link_libraries(test_mesh_quality PRIVATE ForVtk::fortran)
+  set_target_properties(test_mesh_quality PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
+  add_test(NAME test_mesh_quality COMMAND test_mesh_quality
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/quality_cells.vtu")
+
+  add_executable(test_mesh_quality_mixed tests/test_mesh_quality_mixed.f90)
+  target_link_libraries(test_mesh_quality_mixed PRIVATE ForVtk::fortran)
+  set_target_properties(test_mesh_quality_mixed PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
+  add_test(NAME test_mesh_quality_mixed COMMAND test_mesh_quality_mixed
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/quality_mixed.vtu")
+
+  add_executable(example_inverted_cells examples/example_inverted_cells.f90)
+  target_link_libraries(example_inverted_cells PRIVATE ForVtk::fortran)
+  set_target_properties(example_inverted_cells PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
+  add_test(NAME test_inverted_cells COMMAND example_inverted_cells
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/quality_signed.vtu"
+    "${CMAKE_CURRENT_BINARY_DIR}/inverted_cells.vtu" --check)
+
   add_executable(test_surface_normals tests/test_surface_normals.f90)
   target_link_libraries(test_surface_normals PRIVATE ForVtk::fortran)
   set_target_properties(test_surface_normals PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
   add_test(NAME test_surface_normals COMMAND test_surface_normals
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/data/tilted_patch.vtp")
+  foreach(name IN ITEMS point_size mapper_visibility property_lighting)
+    add_executable(test_${name} tests/test_${name}.f90)
+    target_link_libraries(test_${name} PRIVATE ForVtk::fortran)
+    set_target_properties(test_${name} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")
+    add_test(NAME test_${name} COMMAND test_${name})
+  endforeach()
+
   add_executable(test_actor_mapper tests/test_actor_mapper.f90)
   target_link_libraries(test_actor_mapper PRIVATE ForVtk::fortran)
   set_target_properties(test_actor_mapper PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")

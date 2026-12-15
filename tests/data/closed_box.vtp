@@ -1,0 +1,14 @@
+<VTKFile type="PolyData" version="0.1" byte_order="LittleEndian">
+<PolyData><Piece NumberOfPoints="8" NumberOfVerts="0" NumberOfLines="0" NumberOfStrips="0" NumberOfPolys="12">
+<Points><DataArray type="Float64" NumberOfComponents="3" format="ascii">
+10 -5 7  12 -5 7  12 -2 7  10 -2 7
+10 -5 11 12 -5 11 12 -2 11 10 -2 11
+</DataArray></Points>
+<Polys>
+<DataArray type="Int32" Name="connectivity" format="ascii">
+0 2 1  0 3 2  4 5 6  4 6 7
+0 1 5  0 5 4  1 2 6  1 6 5
+2 3 7  2 7 6  3 0 4  3 4 7
+</DataArray>
+<DataArray type="Int32" Name="offsets" format="ascii">3 6 9 12 15 18 21 24 27 30 33 36</DataArray>
+</Polys></Piece></PolyData></VTKFile>

@@ -4,12 +4,10 @@
 
 English | [Türkçe](docs/README_TR.md)
 
-# ForVtk v0.1.8-beta
+# ForVtk v0.1.9-beta
 
-Surface processing, field analysis, time series and custom labels. [Release notes](docs/RELEASE_NOTES_v0.1.8-beta.md) · [Validation](docs/VALIDATION.md)
+Mesh quality, surface analysis, display controls, stream tracing and interactive picking. [Release notes](docs/RELEASE_NOTES_v0.1.9-beta.md) · [Validation](docs/VALIDATION.md)
 
-
-Fortran object-oriented bindings for VTK 9.6. Native VTK class and method names are preferred; ForVtk-prefixed helpers are project-specific. [Türkçe](docs/README_TR.md).
 
 ## About VTK
 
@@ -32,9 +30,7 @@ The nightly API reference may differ from the validated VTK 9.6 release.
 - Mesh, contour, scalar bar, lookup table, interactive visualization and PVD time-series examples.
 - Solid and gradient backgrounds, threshold filtering, reflection, and 2D/3D axes. See [background](docs/BACKGROUND.md), [threshold](docs/THRESHOLD.md), [reflection](docs/REFLECTION.md) and [axes](docs/AXIS.md).
 - STL and PLY I/O, OBJ input and VTP conversion, surface normals and edge classification.
-- Windows x64 Release passed 132 standalone tests and nine consumer tests each for SOURCE and SDK.
-
-New in v0.1.6-beta: [polar axes](docs/POLAR_AXIS.md), including circular and elliptical sectors, and [geometric and scalar clipping](docs/CLIP.md), [Slice](docs/SLICE.md), and [camera directions and keyboard callbacks](docs/CAMERA.md). See [validation](docs/VALIDATION.md) for validation results.
+- Windows x64 Release passed 151/151 standalone tests, 29/29 SOURCE tests and 29/29 SDK tests.
 
 ## Library architecture
 

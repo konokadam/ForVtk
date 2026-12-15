@@ -75,6 +75,16 @@
     1
   ],
   [
+    "src/ForVtkMouseInteractor_m.f90",
+    "integer(c_int), value :: x,y",
+    2
+  ],
+  [
+    "src/ForVtkMouseInteractor_m.f90",
+    "integer(c_int64_t) :: tag",
+    1
+  ],
+  [
     "src/ForVtkPLYRGB_m.f90",
     "integer(c_signed_char),intent(in)::rgb(:,:)",
     1
@@ -1075,6 +1085,61 @@
     1
   ],
   [
+    "src/vtkCellPicker_m.f90",
+    "integer(c_int) :: hit",
+    1
+  ],
+  [
+    "src/vtkCellPicker_m.f90",
+    "integer(c_long_long) :: index",
+    1
+  ],
+  [
+    "src/vtkCellPicker_m.f90",
+    "real(c_double) :: tmp(3)",
+    2
+  ],
+  [
+    "src/vtkCellPicker_m.f90",
+    "real(c_double), intent(out) :: xyz(3)",
+    2
+  ],
+  [
+    "src/vtkCellPicker_m.f90",
+    "real(c_double), value :: v",
+    1
+  ],
+  [
+    "src/vtkCellPicker_m.f90",
+    "real(c_double), value :: x, y, z",
+    1
+  ],
+  [
+    "src/vtkCleanPolyData_m.f90",
+    "integer(c_int) :: enabled",
+    2
+  ],
+  [
+    "src/vtkCleanPolyData_m.f90",
+    "integer(c_int), value :: enabled",
+    2
+  ],
+  [
+    "src/vtkCleanPolyData_m.f90",
+    "real(c_double) :: absolute_tolerance",
+    1
+  ],
+  [
+    "src/vtkCleanPolyData_m.f90",
+    "real(c_double) :: tolerance",
+    1
+  ],
+  [
+    "src/vtkCleanPolyData_m.f90",
+    "real(c_double), value :: value",
+    2
+  ],
+  [
     "src/vtkClipDataSet_m.f90",
     "call set_clipped_c(this%getinternalhandle(), merge(1_c_int,0_c_int,v))",
     1
@@ -1202,6 +1267,21 @@
   [
     "src/vtkClipPolyData_m.f90",
     "v = get_scalars_c(this%getinternalhandle()) /= 0_c_int",
+    1
+  ],
+  [
+    "src/vtkConnectivityFilter_m.f90",
+    "integer(c_int) :: enabled",
+    1
+  ],
+  [
+    "src/vtkConnectivityFilter_m.f90",
+    "integer(c_int) :: n",
+    1
+  ],
+  [
+    "src/vtkConnectivityFilter_m.f90",
+    "integer(c_int), value :: enabled",
     1
   ],
   [
@@ -1781,6 +1861,11 @@
   ],
   [
     "src/vtkDataSetMapper_m.f90",
+    "integer(c_int) :: enabled",
+    1
+  ],
+  [
+    "src/vtkDataSetMapper_m.f90",
     "integer(c_int) :: ok",
     1
   ],
@@ -2085,6 +2170,21 @@
     2
   ],
   [
+    "src/vtkMassProperties_m.f90",
+    "real(c_double) :: value",
+    8
+  ],
+  [
+    "src/vtkMeshQuality_m.f90",
+    "integer(c_int) :: enabled",
+    1
+  ],
+  [
+    "src/vtkMeshQuality_m.f90",
+    "integer(c_int), value :: enabled",
+    1
+  ],
+  [
     "src/vtkMultiBlockDataSet_m.f90",
     "block%kind = 1_c_int",
     1
@@ -2312,6 +2412,36 @@
   [
     "src/vtkPointData_m.f90",
     "n=vtkdatasetattributes_getarrayname(this%getinternalhandle(),int(index,c_int),bytes,1024_c_int)",
+    1
+  ],
+  [
+    "src/vtkPointPicker_m.f90",
+    "integer(c_int) :: hit",
+    1
+  ],
+  [
+    "src/vtkPointPicker_m.f90",
+    "integer(c_long_long) :: index",
+    1
+  ],
+  [
+    "src/vtkPointPicker_m.f90",
+    "real(c_double) :: tmp(3)",
+    1
+  ],
+  [
+    "src/vtkPointPicker_m.f90",
+    "real(c_double), intent(out) :: xyz(3)",
+    1
+  ],
+  [
+    "src/vtkPointPicker_m.f90",
+    "real(c_double), value :: v",
+    1
+  ],
+  [
+    "src/vtkPointPicker_m.f90",
+    "real(c_double), value :: x, y, z",
     1
   ],
   [
@@ -2627,7 +2757,7 @@
   [
     "src/vtkProperty_m.f90",
     "integer(c_int) :: enabled",
-    1
+    2
   ],
   [
     "src/vtkProperty_m.f90",
@@ -2637,7 +2767,7 @@
   [
     "src/vtkProperty_m.f90",
     "integer(c_int), value :: enabled",
-    1
+    2
   ],
   [
     "src/vtkProperty_m.f90",
@@ -2657,7 +2787,7 @@
   [
     "src/vtkProperty_m.f90",
     "real(c_double) :: v",
-    3
+    6
   ],
   [
     "src/vtkProperty_m.f90",
@@ -2677,7 +2807,7 @@
   [
     "src/vtkProperty_m.f90",
     "real(c_double), value :: v",
-    3
+    6
   ],
   [
     "src/vtkRectilinearGrid_m.f90",
@@ -2905,6 +3035,26 @@
     2
   ],
   [
+    "src/vtkStreamTracer_m.f90",
+    "integer(c_int), value :: idx, port, connection, association",
+    1
+  ],
+  [
+    "src/vtkStreamTracer_m.f90",
+    "real(c_double), intent(in) :: xyz(3)",
+    1
+  ],
+  [
+    "src/vtkStreamTracer_m.f90",
+    "real(c_double), value :: scale",
+    1
+  ],
+  [
+    "src/vtkStreamTracer_m.f90",
+    "real(c_double), value :: step",
+    1
+  ],
+  [
     "src/vtkStringArray_m.f90",
     "integer(c_int) :: n",
     3
@@ -3042,6 +3192,11 @@
   [
     "src/vtkTableBasedClipDataSet_m.f90",
     "v = get_usevalueasoffset_c(this%getinternalhandle()) /= 0_c_int",
+    1
+  ],
+  [
+    "src/vtkTextActor_m.f90",
+    "integer(c_int), value :: x,y",
     1
   ],
   [
@@ -5063,6 +5218,21 @@
     "tests/test_native_enum_values.f90",
     "integer(c_int), value :: index",
     4
+  ],
+  [
+    "tests/test_pick_clicks_m.f90",
+    "integer(c_int) :: n",
+    1
+  ],
+  [
+    "tests/test_pick_clicks_m.f90",
+    "integer(c_int) :: pixels",
+    1
+  ],
+  [
+    "tests/test_pick_clicks_m.f90",
+    "integer(c_int), value :: x,y",
+    1
   ],
   [
     "tests/test_ply_colors.f90",

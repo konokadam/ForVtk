@@ -75,6 +75,13 @@ extern "C" __declspec(dllexport) double vtkProperty_GetLineWidth(void* p) {
     return p ? static_cast<vtkProperty*>(p)->GetLineWidth() : 0.0;
 }
 
+extern "C" __declspec(dllexport) void vtkProperty_SetPointSize(void* p, double v) {
+    if (p) static_cast<vtkProperty*>(p)->SetPointSize(static_cast<float>(v));
+}
+extern "C" __declspec(dllexport) double vtkProperty_GetPointSize(void* p) {
+    return p ? static_cast<vtkProperty*>(p)->GetPointSize() : 0.0;
+}
+
 extern "C" __declspec(dllexport) void vtkProperty_SetAmbient(void* p,double v) {
     if(p) static_cast<vtkProperty*>(p)->SetAmbient(v);
 }
@@ -87,4 +94,34 @@ extern "C" __declspec(dllexport) void vtkProperty_SetDiffuse(void* p,double v) {
 }
 extern "C" __declspec(dllexport) double vtkProperty_GetDiffuse(void* p) {
     return p ? static_cast<vtkProperty*>(p)->GetDiffuse() : 0.0;
+}
+
+extern "C" __declspec(dllexport) void vtkProperty_SetSpecular(void* p,double v) {
+    if(p) static_cast<vtkProperty*>(p)->SetSpecular(v);
+}
+extern "C" __declspec(dllexport) double vtkProperty_GetSpecular(void* p) {
+    return p ? static_cast<vtkProperty*>(p)->GetSpecular() : 0.0;
+}
+
+extern "C" __declspec(dllexport) void vtkProperty_SetSpecularPower(void* p,double v) {
+    if(p) static_cast<vtkProperty*>(p)->SetSpecularPower(v);
+}
+extern "C" __declspec(dllexport) double vtkProperty_GetSpecularPower(void* p) {
+    return p ? static_cast<vtkProperty*>(p)->GetSpecularPower() : 0.0;
+}
+
+extern "C" __declspec(dllexport) void vtkProperty_SetLighting(void* p, int enabled) {
+    if (p) static_cast<vtkProperty*>(p)->SetLighting(enabled != 0);
+}
+
+extern "C" __declspec(dllexport) int vtkProperty_GetLighting(void* p) {
+    return p && static_cast<vtkProperty*>(p)->GetLighting() ? 1 : 0;
+}
+
+extern "C" __declspec(dllexport) void vtkProperty_LightingOn(void* p) {
+    if (p) static_cast<vtkProperty*>(p)->LightingOn();
+}
+
+extern "C" __declspec(dllexport) void vtkProperty_LightingOff(void* p) {
+    if (p) static_cast<vtkProperty*>(p)->LightingOff();
 }

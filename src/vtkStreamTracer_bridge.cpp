@@ -1,0 +1,68 @@
+#include <vtkPolyData.h>
+#include <vtkStreamTracer.h>
+#include <vtkUnstructuredGrid.h>
+
+#ifdef _WIN32
+#define FV_API __declspec(dllexport)
+#else
+#define FV_API
+#endif
+
+extern "C" {
+FV_API void* vtkStreamTracer_New() {
+    return vtkStreamTracer::New();
+}
+
+FV_API void vtkStreamTracer_SetInputData(void* filter, void* data) {
+    auto* input = vtkUnstructuredGrid::SafeDownCast(static_cast<vtkObjectBase*>(data));
+    if (filter && input)
+        static_cast<vtkStreamTracer*>(filter)->SetInputData(input);
+}
+
+FV_API void vtkStreamTracer_SetSourceData(void* filter, void* data) {
+    auto* source = vtkPolyData::SafeDownCast(static_cast<vtkObjectBase*>(data));
+    if (filter && source)
+        static_cast<vtkStreamTracer*>(filter)->SetSourceData(source);
+}
+
+FV_API void vtkStreamTracer_Update(void* filter) {
+    if (filter) static_cast<vtkStreamTracer*>(filter)->Update();
+}
+
+FV_API void* vtkStreamTracer_GetOutput(void* filter) {
+    if (!filter) return nullptr;
+    auto* output = vtkPolyData::SafeDownCast(static_cast<vtkStreamTracer*>(filter)->GetOutputDataObject(0));
+    if (output) output->Register(nullptr);
+    return output;
+}
+
+FV_API void vtkStreamTracer_SetInputArrayToProcess(void* filter, int index, int port, int connection,
+                                                 int association, const char* name) {
+    if (filter && name)
+        static_cast<vtkStreamTracer*>(filter)->SetInputArrayToProcess(index, port, connection, association, name);
+}
+
+FV_API void vtkStreamTracer_SetMaximumPropagation(void* filter, double scale) {
+    if (filter) static_cast<vtkStreamTracer*>(filter)->SetMaximumPropagation(scale);
+}
+
+FV_API void vtkStreamTracer_SetStartPosition(void* p, const double* xyz) {
+    if (p && xyz) static_cast<vtkStreamTracer*>(p)->SetStartPosition(xyz[0], xyz[1], xyz[2]);
+}
+
+FV_API void vtkStreamTracer_SetInitialIntegrationStep(void* p, double step) {
+    if (p) static_cast<vtkStreamTracer*>(p)->SetInitialIntegrationStep(step);
+}
+
+FV_API void vtkStreamTracer_SetIntegrationDirectionToForward(void* p) {
+    if (p) static_cast<vtkStreamTracer*>(p)->SetIntegrationDirectionToForward();
+}
+
+FV_API void vtkStreamTracer_SetIntegrationDirectionToBackward(void* p) {
+    if (p) static_cast<vtkStreamTracer*>(p)->SetIntegrationDirectionToBackward();
+}
+
+FV_API void vtkStreamTracer_SetIntegratorTypeToRungeKutta4(void* p) {
+    if (p) static_cast<vtkStreamTracer*>(p)->SetIntegratorTypeToRungeKutta4();
+}
+}

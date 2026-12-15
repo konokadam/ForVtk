@@ -98,3 +98,7 @@ extern "C" FORVTK_API void vtkDataSetMapper_ScalarVisibilityOff(void* handle) {
         static_cast<vtkDataSetMapper*>(handle)->ScalarVisibilityOff();
     }
 }
+
+extern "C" __declspec(dllexport) int vtkDataSetMapper_GetScalarVisibility(void* p) {
+    return p && static_cast<vtkDataSetMapper*>(p)->GetScalarVisibility() ? 1 : 0;
+}

@@ -25,6 +25,7 @@ module vtkDataSetMapper_m
         procedure :: ForVtkGetColorMode => mapper_color_mode
         procedure :: ForVtkGetScalarMode => mapper_scalar_mode
         procedure :: ForVtkGetScalarRange => mapper_get_range
+        procedure :: GetScalarVisibility => get_scalar_visibility
         procedure :: ScalarVisibilityOn => scalar_on
         procedure :: ScalarVisibilityOff => scalar_off
         procedure :: SetScalarModeToUsePointFieldData => point_field
@@ -35,6 +36,11 @@ module vtkDataSetMapper_m
         procedure :: ForVtkGetInputNumberOfPoints => mapper_input_points
     end type
     interface
+        function visibility_c(m) bind(c, name="vtkDataSetMapper_GetScalarVisibility") result(enabled)
+            import :: c_ptr, c_int
+            type(c_ptr), value :: m
+            integer(c_int) :: enabled
+        end function
         function selected_c(m,name) bind(c,name="vtkDataSetMapper_ForVtkIsColorArraySelected") result(ok)
             import c_ptr,c_char,c_int
             type(c_ptr),value :: m
@@ -106,6 +112,14 @@ module vtkDataSetMapper_m
         end subroutine
     end interface
 contains
+    logical function get_scalar_visibility(this) result(enabled)
+        class(vtkDataSetMapper), intent(in) :: this
+
+        enabled = .false.
+        if (.not. c_associated(this%GetInternalHandle())) return
+        enabled = visibility_c(this%GetInternalHandle()) /= 0
+    end function
+
     subroutine mapper_new(this)
         class(vtkDataSetMapper), intent(inout) :: this
         call this%AdoptInternalHandle(new_c())

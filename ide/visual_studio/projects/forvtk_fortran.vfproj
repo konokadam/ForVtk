@@ -76,6 +76,9 @@
       <File RelativePath="..\..\..\src\vtkPoints_m.f90" />
       <File RelativePath="..\..\..\src\vtkPolyData_m.f90" />
       <File RelativePath="..\..\..\src\vtkPolyDataNormals_m.f90" />
+      <File RelativePath="..\..\..\src\vtkCleanPolyData_m.f90" />
+      <File RelativePath="..\..\..\src\vtkConnectivityFilter_m.f90" />
+      <File RelativePath="..\..\..\src\vtkMassProperties_m.f90" />
       <File RelativePath="..\..\..\src\vtkFeatureEdges_m.f90" />
       <File RelativePath="..\..\..\src\vtkPolyDataMapper_m.f90" />
       <File RelativePath="..\..\..\src\vtkProbeFilter_m.f90" />
@@ -98,6 +101,12 @@
       <File RelativePath="..\..\..\src\vtkStructuredGrid_m.f90" />
       <File RelativePath="..\..\..\src\vtkType_m.f90" />
       <File RelativePath="..\..\..\src\vtkUnstructuredGrid_m.f90" />
+      <File RelativePath="..\..\..\src\vtkMeshQuality_m.f90" />
+      <File RelativePath="..\..\..\src\vtkStreamTracer_m.f90" />
+      <File RelativePath="..\..\..\src\vtkPointPicker_m.f90" />
+      <File RelativePath="..\..\..\src\vtkCellPicker_m.f90" />
+      <File RelativePath="..\..\..\src\vtkTextActor_m.f90" />
+      <File RelativePath="..\..\..\src\ForVtkMouseInteractor_m.f90" />
       <File RelativePath="..\..\..\src\vtkThreshold_m.f90" />
       <File RelativePath="..\..\..\src\vtkReflectionFilter_m.f90" />
       <File RelativePath="..\..\..\src\vtkCamera_m.f90" />

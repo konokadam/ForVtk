@@ -27,6 +27,10 @@ module vtkProperty_m
         procedure :: GetDiffuse => visual_getdiffuse
         procedure :: SetAmbient => visual_setambient
         procedure :: GetAmbient => visual_getambient
+        procedure :: SetSpecular => visual_setspecular
+        procedure :: GetSpecular => visual_getspecular
+        procedure :: SetSpecularPower => visual_setspecular_power
+        procedure :: GetSpecularPower => visual_getspecular_power
         procedure :: New => property_new
         procedure :: SetRepresentationToSurface => property_surface
         procedure :: SetRepresentationToWireframe => property_wireframe
@@ -42,6 +46,13 @@ module vtkProperty_m
         procedure :: GetColor => property_get_color
         procedure :: SetLineWidth => set_line_width
         procedure :: GetLineWidth => get_line_width
+
+        procedure :: SetPointSize => set_point_size
+        procedure :: GetPointSize => get_point_size
+        procedure :: SetLighting => set_lighting
+        procedure :: GetLighting => get_lighting
+        procedure :: LightingOn => lighting_on
+        procedure :: LightingOff => lighting_off
     end type
 
     interface
@@ -112,12 +123,43 @@ module vtkProperty_m
             type(c_ptr), value :: p
             real(c_double) :: v
         end function
+
+        subroutine set_point_size_c(p,v) bind(c, name="vtkProperty_SetPointSize")
+            import c_ptr, c_double
+            type(c_ptr), value :: p
+            real(c_double), value :: v
+        end subroutine
+        function get_point_size_c(p) bind(c, name="vtkProperty_GetPointSize") result(v)
+            import c_ptr, c_double
+            type(c_ptr), value :: p
+            real(c_double) :: v
+        end function
         subroutine visual_setambient_c(p,v) bind(c, name="vtkProperty_SetAmbient")
             import c_ptr, c_double
             type(c_ptr), value :: p
             real(c_double), value :: v
         end subroutine
         function visual_getambient_c(p) bind(c, name="vtkProperty_GetAmbient") result(v)
+            import c_ptr, c_double
+            type(c_ptr), value :: p
+            real(c_double) :: v
+        end function
+        subroutine visual_setspecular_c(p,v) bind(c, name="vtkProperty_SetSpecular")
+            import c_ptr, c_double
+            type(c_ptr), value :: p
+            real(c_double), value :: v
+        end subroutine
+        function visual_getspecular_c(p) bind(c, name="vtkProperty_GetSpecular") result(v)
+            import c_ptr, c_double
+            type(c_ptr), value :: p
+            real(c_double) :: v
+        end function
+        subroutine visual_setspecular_power_c(p,v) bind(c, name="vtkProperty_SetSpecularPower")
+            import c_ptr, c_double
+            type(c_ptr), value :: p
+            real(c_double), value :: v
+        end subroutine
+        function visual_getspecular_power_c(p) bind(c, name="vtkProperty_GetSpecularPower") result(v)
             import c_ptr, c_double
             type(c_ptr), value :: p
             real(c_double) :: v
@@ -132,6 +174,24 @@ module vtkProperty_m
             type(c_ptr), value :: p
             real(c_double) :: v
         end function
+        subroutine set_lighting_c(p, enabled) bind(c, name="vtkProperty_SetLighting")
+            import :: c_ptr, c_int
+            type(c_ptr), value :: p
+            integer(c_int), value :: enabled
+        end subroutine
+        function get_lighting_c(p) bind(c, name="vtkProperty_GetLighting") result(enabled)
+            import :: c_ptr, c_int
+            type(c_ptr), value :: p
+            integer(c_int) :: enabled
+        end function
+        subroutine lighting_on_c(p) bind(c, name="vtkProperty_LightingOn")
+            import :: c_ptr
+            type(c_ptr), value :: p
+        end subroutine
+        subroutine lighting_off_c(p) bind(c, name="vtkProperty_LightingOff")
+            import :: c_ptr
+            type(c_ptr), value :: p
+        end subroutine
     end interface
 contains
     subroutine property_new(this)
@@ -237,6 +297,19 @@ contains
 
         v = real(get_line_width_c(this%GetInternalHandle()),rp)
     end function
+
+    subroutine set_point_size(this,v)
+        class(vtkProperty), intent(inout) :: this
+        real(rp), intent(in) :: v
+
+        call set_point_size_c(this%GetInternalHandle(), real(v,c_double))
+    end subroutine
+
+    real(rp) function get_point_size(this) result(v)
+        class(vtkProperty), intent(in) :: this
+
+        v = real(get_point_size_c(this%GetInternalHandle()),rp)
+    end function
     subroutine visual_setambient(this,v)
         class(vtkProperty), intent(inout) :: this
         real(rp), intent(in) :: v
@@ -249,6 +322,34 @@ contains
         v = 0._rp
         if (c_associated(this%GetInternalHandle())) &
             v = real(visual_getambient_c(this%GetInternalHandle()),rp)
+    end function
+
+    subroutine visual_setspecular(this,v)
+        class(vtkProperty), intent(inout) :: this
+        real(rp), intent(in) :: v
+        if (c_associated(this%GetInternalHandle())) &
+            call visual_setspecular_c(this%GetInternalHandle(),real(v,c_double))
+    end subroutine
+
+    real(rp) function visual_getspecular(this) result(v)
+        class(vtkProperty), intent(in) :: this
+        v = 0._rp
+        if (c_associated(this%GetInternalHandle())) &
+            v = real(visual_getspecular_c(this%GetInternalHandle()),rp)
+    end function
+
+    subroutine visual_setspecular_power(this,v)
+        class(vtkProperty), intent(inout) :: this
+        real(rp), intent(in) :: v
+        if (c_associated(this%GetInternalHandle())) &
+            call visual_setspecular_power_c(this%GetInternalHandle(),real(v,c_double))
+    end subroutine
+
+    real(rp) function visual_getspecular_power(this) result(v)
+        class(vtkProperty), intent(in) :: this
+        v = 0._rp
+        if (c_associated(this%GetInternalHandle())) &
+            v = real(visual_getspecular_power_c(this%GetInternalHandle()),rp)
     end function
 
     subroutine visual_setdiffuse(this,v)
@@ -265,4 +366,30 @@ contains
             v = real(visual_getdiffuse_c(this%GetInternalHandle()),rp)
     end function
 
+
+    subroutine set_lighting(this, enabled)
+        class(vtkProperty), intent(inout) :: this
+        logical, intent(in) :: enabled
+
+        if (.not. c_associated(this%GetInternalHandle())) return
+        call set_lighting_c(this%GetInternalHandle(), int(merge(1, 0, enabled), c_int))
+    end subroutine
+
+    logical function get_lighting(this) result(enabled)
+        class(vtkProperty), intent(in) :: this
+
+        enabled = .false.
+        if (.not. c_associated(this%GetInternalHandle())) return
+        enabled = get_lighting_c(this%GetInternalHandle()) /= 0
+    end function
+
+    subroutine lighting_on(this)
+        class(vtkProperty), intent(inout) :: this
+        if (c_associated(this%GetInternalHandle())) call lighting_on_c(this%GetInternalHandle())
+    end subroutine
+
+    subroutine lighting_off(this)
+        class(vtkProperty), intent(inout) :: this
+        if (c_associated(this%GetInternalHandle())) call lighting_off_c(this%GetInternalHandle())
+    end subroutine
 end module vtkProperty_m

@@ -1,5 +1,11 @@
 # Changelog / Değişiklik günlüğü
 
+## v0.1.9-beta
+
+- Mesh cleanup, connectivity, mass properties, mesh quality, display controls, stream tracing and point/cell picking.
+- Ağ temizleme, bağlantılı bölgeler, kütle özellikleri, ağ kalitesi, görüntü ayarları, akım çizgileri ve nokta/hücre seçimi.
+- [Release notes / Sürüm notları](docs/RELEASE_NOTES_v0.1.9-beta.md)
+
 ## v0.1.8-beta
 
 - Surface I/O, normal and edge filters, time-dependent sampling, integration, gradients, mesh deformation and custom labels. [Release notes](docs/RELEASE_NOTES_v0.1.8-beta.md)
