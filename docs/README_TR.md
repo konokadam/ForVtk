@@ -6,10 +6,9 @@
 
 # ForVtk v0.1.9-beta
 
+ForVtk, VTK 9.6 (Visualization Toolkit) için nesne yönelimli Fortran bağları sunarak bilimsel görselleştirme, ağ işleme ve sayısal veri analizinin doğrudan Fortran üzerinden gerçekleştirilmesini sağlar.
+
 Ağ kalitesi, yüzey analizi, görüntü ayarları, akım çizgileri ve etkileşimli seçim. [Sürüm notları](RELEASE_NOTES_v0.1.9-beta.md) · [Doğrulama](VALIDATION.md)
-
-
-VTK 9.6 için nesne yönelimli Fortran binding. Native VTK isimleri önceliklidir; ForVtk önekli yardımcılar projeye özgüdür.
 
 ## VTK Hakkında
 
@@ -33,7 +32,6 @@ Nightly API referansı, doğrulanan VTK 9.6 sürümünden farklılık gösterebi
 - Düz ve gradyan arka plan, threshold, yansıma ve 2B/3B eksenler. Bkz. [arka plan](BACKGROUND.md), [threshold](THRESHOLD.md), [yansıma](REFLECTION.md) ve [eksenler](AXIS.md).
 - STL ve PLY okuma/yazma, OBJ okuma ve VTP dönüşümü, yüzey normalleri ve kenar sınıflandırması.
 - Windows x64 Release testlerinde bağımsız 151/151, SOURCE 29/29 ve SDK 29/29 sonuçları alındı.
-
 
 
 ## Kütüphane mimarisi

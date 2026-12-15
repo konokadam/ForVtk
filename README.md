@@ -6,8 +6,9 @@ English | [Türkçe](docs/README_TR.md)
 
 # ForVtk v0.1.9-beta
 
-Mesh quality, surface analysis, display controls, stream tracing and interactive picking. [Release notes](docs/RELEASE_NOTES_v0.1.9-beta.md) · [Validation](docs/VALIDATION.md)
+ForVtk provides object-oriented Fortran bindings for VTK 9.6 (Visualization Toolkit), enabling scientific visualization, mesh processing and numerical data analysis directly from Fortran.
 
+Mesh quality, surface analysis, display controls, stream tracing and interactive picking. [Release notes](docs/RELEASE_NOTES_v0.1.9-beta.md) · [Validation](docs/VALIDATION.md)
 
 ## About VTK
 
