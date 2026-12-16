@@ -19,8 +19,6 @@
 /bg07_evidence.json
 /docs/BG-07_SCREENSHOT_EVIDENCE.json
 /docs_archive/
-/tools/bg01_native_inventory.py
-/tools/cleanup_development_docs.ps1
 
 /sdk/
 /check-source/
@@ -29,3 +27,4 @@
 __pycache__/
 *.pyc
 /docs/development/
+/tools/

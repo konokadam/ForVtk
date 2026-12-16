@@ -8,7 +8,7 @@
 
 ForVtk, VTK 9.6 (Visualization Toolkit) için nesne yönelimli Fortran bağları sunarak bilimsel görselleştirme, ağ işleme ve sayısal veri analizinin doğrudan Fortran üzerinden gerçekleştirilmesini sağlar.
 
-Ağ kalitesi, yüzey analizi, görüntü ayarları, akım çizgileri ve etkileşimli seçim. [Sürüm notları](RELEASE_NOTES_v0.1.9-beta.md) · [Doğrulama](VALIDATION.md)
+[Sürüm notları](RELEASE_NOTES_v0.1.9-beta.md) · [Doğrulama](VALIDATION.md)
 
 ## VTK Hakkında
 
