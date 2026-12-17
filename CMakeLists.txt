@@ -72,8 +72,6 @@ add_library(forvtk SHARED
   src/vtkEnSightGoldReader_bridge.cpp
   src/vtkPLYRGB_bridge.cpp
   src/vtkOBJExporter_bridge.cpp
-  src/ForVtkVectorFixture_bridge.cpp
-  src/ForVtkDemoScalars_bridge.cpp
   src/vtkPointData_bridge.cpp
   src/ForVtkParallelPiecePipeline_bridge.cpp
   src/ForVtkDisplayHotkeys_bridge.cpp
@@ -179,8 +177,6 @@ add_library(forvtk_fortran STATIC
   src/vtkDataSet_m.f90
   src/vtk_generic_array_abi_m.f90
   src/vtkDataArray_m.f90
-  src/vtk_vector_fixture_abi_m.f90
-  src/ForVtkVectorFixture_m.f90
   src/vtk_precision_m.f90
   src/vtkCellType_m.f90
   src/vtkMapper_m.f90
@@ -223,7 +219,6 @@ add_library(forvtk_fortran STATIC
   src/ForVtkMouseInteractor_m.f90
   src/ForVtkDisplayHotkeys_m.f90
   src/ForVtkLifecycleDiagnostics_m.f90
-  src/ForVtkDemoScalars_m.f90
   src/vtkLookupTable_m.f90
   src/vtkScalarBarActor_m.f90
   src/ForVtkScalarHotkeys_m.f90
@@ -464,6 +459,13 @@ if(FORVTK_BUILD_XML_REGRESSION)
 endif()
 if(FORVTK_BUILD_XML_REGRESSION)
   include(cmake/XmlRegression.cmake)
+  if(BUILD_TESTING AND TARGET example_scalar_bar)
+    add_test(NAME test_scalar_bar_fields COMMAND example_scalar_bar --check)
+  endif()
+  if(BUILD_TESTING AND TARGET example_multicomponent_dataarray)
+    add_test(NAME test_multicomponent_dataarray COMMAND example_multicomponent_dataarray)
+  endif()
+
   add_executable(test_feature_angle tests/test_feature_angle.f90)
   target_link_libraries(test_feature_angle PRIVATE ForVtk::fortran)
   set_target_properties(test_feature_angle PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PROJECT_BINARY_DIR}/bin")

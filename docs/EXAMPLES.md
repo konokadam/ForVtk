@@ -79,3 +79,27 @@ CMake targets only. See [SLICE.md](SLICE.md).
 | `example_camera_interactive` | [source](../examples/example_camera_interactive.f90) | Keys 1–8, Fortran callback / Tuşlarla yön seçimi |
 
 CMake targets only. See [CAMERA.md](CAMERA.md).
+
+## Vector arrays / Vektör dizileri
+
+`example_multicomponent_dataarray` builds a three-component `Velocity` array with
+`vtkDoubleArray%InsertNextTuple`. It retrieves the array by name through
+`vtkPointData%GetArray` and checks both tuples and all six components through
+`vtkDataArray` after releasing the original array and point data.
+
+Örnek, üç bileşenli hız dizisini Fortran tarafında oluşturur. İlk iki nesne
+serbest bırakıldıktan sonra `vtkDataArray` üzerinden (1, 2, 3) ve (-4, 5.5, 6)
+vektörlerini ve her bileşeni ayrı ayrı denetler.
+
+`ctest --test-dir check-core -C Release -V -R "^test_multicomponent_dataarray$"`
+
+## Scalar bar / Skaler renk çubuğu
+
+`example_scalar_bar` creates temperature and pressure arrays in Fortran using
+`vtkDoubleArray` and `vtkPointData%AddArray`. Choose 1 for temperature or 2 for
+pressure. Use `--check` to verify both arrays without opening a window.
+
+Sıcaklık için 1, basınç için 2 seçin. `--check` seçeneği dört noktadaki
+sekiz değeri pencere açmadan doğrular.
+
+`ctest --test-dir check-core -C Release -V -R "^test_scalar_bar_fields$"`

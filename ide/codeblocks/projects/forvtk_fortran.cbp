@@ -28,7 +28,6 @@
     <Unit filename="../../../src/vtk_ply_rgb_abi_m.f90" />
     <Unit filename="../../../src/vtk_precision_m.f90" />
     <Unit filename="../../../src/vtk_stl_abi_m.f90" />
-    <Unit filename="../../../src/vtk_vector_fixture_abi_m.f90" />
     <Unit filename="../../../src/vtkCellType_m.f90" />
     <Unit filename="../../../src/vtkDataObject_m.f90" />
     <Unit filename="../../../src/vtkDataSetAttributes_m.f90" />
@@ -42,7 +41,6 @@
     <Unit filename="../../../src/vtkPoints_m.f90" />
     <Unit filename="../../../src/vtkProperty_m.f90" />
     <Unit filename="../../../src/vtkStringArray_m.f90" />
-    <Unit filename="../../../src/ForVtkVectorFixture_m.f90" />
     <Unit filename="../../../src/vtkAbstractArray_m.f90" />
     <Unit filename="../../../src/vtkScalarBarActor_m.f90" />
     <Unit filename="../../../src/vtkCellData_m.f90" />
@@ -70,7 +68,6 @@
     <Unit filename="../../../src/vtkAxisActor_m.f90" />
     <Unit filename="../../../src/vtkAxesActor_m.f90" />
     <Unit filename="../../../src/vtkAxisActor2D_m.f90" />
-    <Unit filename="../../../src/ForVtkDemoScalars_m.f90" />
     <Unit filename="../../../src/vtkCellDataToPointData_m.f90" />
     <Unit filename="../../../src/vtkContourFilter_m.f90" />
     <Unit filename="../../../src/vtkDataExtraction_m.f90" />

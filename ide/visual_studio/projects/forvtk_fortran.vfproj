@@ -19,7 +19,6 @@
   <Files>
     <Filter Name="Source Files">
       <File RelativePath="..\..\..\src\ForVtkDataExtraction_m.f90" />
-      <File RelativePath="..\..\..\src\ForVtkDemoScalars_m.f90" />
       <File RelativePath="..\..\..\src\ForVtkDisplayHotkeys_m.f90" />
       <File RelativePath="..\..\..\src\ForVtkEnSightGoldVariables_m.f90" />
       <File RelativePath="..\..\..\src\ForVtkLifecycleDiagnostics_m.f90" />
@@ -28,7 +27,6 @@
       <File RelativePath="..\..\..\src\ForVtkScalarHotkeys_m.f90" />
       <File RelativePath="..\..\..\src\ForVtkStructuredExtraction_m.f90" />
       <File RelativePath="..\..\..\src\ForVtkStructuredFields_m.f90" />
-      <File RelativePath="..\..\..\src\ForVtkVectorFixture_m.f90" />
       <File RelativePath="..\..\..\src\vtk_dataset_access_abi_m.f90" />
       <File RelativePath="..\..\..\src\vtk_ensight_abi_m.f90" />
       <File RelativePath="..\..\..\src\vtk_ensight_variables_abi_m.f90" />
@@ -46,7 +44,6 @@
       <File RelativePath="..\..\..\src\vtk_precision_m.f90" />
       <File RelativePath="..\..\..\src\vtk_stl_abi_m.f90" />
       <File RelativePath="..\..\..\src\vtk_structured_common_m.f90" />
-      <File RelativePath="..\..\..\src\vtk_vector_fixture_abi_m.f90" />
       <File RelativePath="..\..\..\src\vtkAbstractArray_m.f90" />
       <File RelativePath="..\..\..\src\vtkActor_m.f90" />
       <File RelativePath="..\..\..\src\vtkCellData_m.f90" />

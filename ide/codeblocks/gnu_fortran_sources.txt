@@ -14,7 +14,6 @@ vtk_ply_abi_m.f90
 vtk_ply_rgb_abi_m.f90
 vtk_precision_m.f90
 vtk_stl_abi_m.f90
-vtk_vector_fixture_abi_m.f90
 vtkCellType_m.f90
 vtkDataObject_m.f90
 vtkDataSetAttributes_m.f90
@@ -28,7 +27,6 @@ vtkLookupTable_m.f90
 vtkPoints_m.f90
 vtkProperty_m.f90
 vtkStringArray_m.f90
-ForVtkVectorFixture_m.f90
 vtkAbstractArray_m.f90
 vtkScalarBarActor_m.f90
 vtkCellData_m.f90
@@ -45,7 +43,6 @@ vtkUnstructuredGrid_m.f90
 vtkMeshQuality_m.f90
 vtkThreshold_m.f90
 vtkReflectionFilter_m.f90
-ForVtkDemoScalars_m.f90
 vtkCellDataToPointData_m.f90
 vtkContourFilter_m.f90
 vtkDataExtraction_m.f90

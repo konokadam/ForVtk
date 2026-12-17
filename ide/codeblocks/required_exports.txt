@@ -1,4 +1,3 @@
-ForVtkDemoScalars_Apply
 ForVtkLifecycleDiagnostics_Report
 ForVtkOBJExportState_New
 ForVtkOBJExportState_SetFilePrefix
@@ -134,7 +133,6 @@ fv_ld2_components
 fv_ld2_get_array
 fv_ld2_pointdata
 fv_ld2_tuples
-fv_ld3_make_velocity_array
 fv_mb_count
 fv_mb_get
 fv_mb_get_name

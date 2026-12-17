@@ -61,8 +61,6 @@
     <ClCompile Include="..\..\..\src\vtkEnSightGoldReader_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkPLYRGB_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkOBJExporter_bridge.cpp" />
-    <ClCompile Include="..\..\..\src\ForVtkVectorFixture_bridge.cpp" />
-    <ClCompile Include="..\..\..\src\ForVtkDemoScalars_bridge.cpp" />
     <ClCompile Include="..\..\..\src\vtkPointData_bridge.cpp" />
     <ClCompile Include="..\..\..\src\ForVtkParallelPiecePipeline_bridge.cpp" />
     <ClCompile Include="..\..\..\src\ForVtkDisplayHotkeys_bridge.cpp" />
